@@ -153,6 +153,25 @@
   #tip { position: fixed; z-index: 30; pointer-events: none; background: #06101f; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; color: var(--muted); display: none; max-width: 240px; }
   #tip b { color: var(--text); }
 
+  .ptabs { display: flex; gap: 4px; margin-top: 18px; border-bottom: 1px solid var(--line); }
+  .ptabs button { background: transparent; color: var(--muted); border-radius: 0; padding: 12px 18px; font-size: 17px; font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .ptabs button:hover { color: var(--text); }
+  .ptabs button.on { color: var(--text); border-bottom-color: var(--red); }
+  .donut { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; padding: 6px 0; }
+  .donut svg { width: 190px; height: 190px; flex: none; }
+  .donut .dn { font-family: var(--display); font-weight: 700; font-size: 19px; fill: var(--text); }
+  .donut .dl { font-size: 9px; fill: var(--muted); }
+  .dleg { display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--muted); }
+  .dleg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  .dleg b { color: var(--text); margin-left: 6px; }
+  .ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .in { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 30px -22px rgba(0,0,0,.9); }
+  .in p { margin: 0 0 8px; font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .in small { color: var(--muted); font-size: 13px; display: block; border-top: 1px solid var(--line); padding-top: 8px; }
+  .in small b { color: var(--text); }
+  .dotm { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .in.good .dotm { background: var(--win); } .in.bad .dotm { background: #e9b949; }
+  .row.kv { padding: 11px 16px; } .row.kv .nm { font-weight: 400; font-size: 16px; color: var(--muted); } .row.kv b { font-size: 16px; }
   /* ---------- Tableaux ---------- */
   .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 12px 30px -22px rgba(0,0,0,.9); }
   table { width: 100%; border-collapse: collapse; font-size: 15px; white-space: nowrap; }
@@ -698,6 +717,68 @@ function formChart(raw) {
     <div class="formchart grow">${cols}</div></div>`;
 }
 
+// Anneau victoires / défaites / défaites en prolongation, avec le % de victoires au centre.
+function recordDonut(c) {
+  const tot = c.w + c.l + c.otl;
+  if (!tot) return "";
+  const parts = [[c.w, "var(--win)", "victoires"], [c.l, "var(--loss)", "défaites"], [c.otl, "#e9b949", "défaites en prolongation"]];
+  let off = 0, arcs = "";
+  for (const [n, color, lab] of parts) {
+    if (!n) continue;
+    const len = n / tot * 100, gap = tot === n ? 0 : 0.800;                 // petit espace entre les sections
+    arcs += `<circle cx="60" cy="60" r="46" fill="none" stroke="${color}" stroke-width="14" pathLength="100" stroke-dasharray="${Math.max(0.500, len - gap)} ${100 - Math.max(0.500, len - gap)}" stroke-dashoffset="${-off}"
+      data-tip="${esc(`<b>${n} ${lab}</b><br>${(n / tot * 100).toFixed(1)} % des ${tot} matchs`)}"></circle>`;
+    off += len;
+  }
+  return `<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="${c.w} victoires, ${c.l} défaites, ${c.otl} défaites en prolongation"><g transform="rotate(-90 60 60)">${arcs}</g>
+      <text x="60" y="60" text-anchor="middle" class="dn">${c.winPct.toFixed(1)} %</text><text x="60" y="76" text-anchor="middle" class="dl">${tot} matchs</text></svg>
+    <div class="dleg"><span><i style="background:var(--win)"></i>Victoires <b>${c.w}</b></span><span><i style="background:var(--loss)"></i>Défaites <b>${c.l}</b></span><span><i style="background:#e9b949"></i>Déf. en prolongation <b>${c.otl}</b></span></div></div>`;
+}
+
+// Analyse automatique : quelques constats tirés des stats du club, des joueurs et des derniers matchs.
+function clubInsights(c, sk, gl, matches, clubId) {
+  const out = [];           // [bon ?, phrase, libellé, valeur]
+  if (c && c.gp >= 5) {
+    const d = (c.gf - c.ga) / c.gp;
+    out.push([d >= 0, d >= 1 ? "Le club domine au pointage" : d >= 0 ? "Le club marque plus qu'il n'accorde" : "Le club accorde plus de buts qu'il n'en marque", "Écart de buts par match", (d > 0 ? "+" : "") + d.toFixed(2)]);
+  }
+  const shooters = (sk || []).filter(p => p.shots >= 20).sort((x, y) => y.g - x.g);
+  if (shooters[0]) {
+    const p = shooters[0], pc = p.g / p.shots * 100;
+    if (pc >= 25) out.push([true, `${p.name} est un marqueur d'élite`, "% de tir", pc.toFixed(1)]);
+    else if (pc < 12) out.push([false, `${p.name} manque de finition`, "% de tir", pc.toFixed(1)]);
+  }
+  const goalie = (gl || []).filter(g => g.gp >= 3).sort((x, y) => y.gp - x.gp)[0];
+  if (goalie) {
+    if (goalie.svPct >= 0.720) out.push([true, "Le gardien principal donne une chance au club", "% d'arrêts", goalie.svPct.toFixed(3)]);
+    else if (goalie.svPct < 0.680) out.push([false, "Le gardien principal en arrache", "% d'arrêts", goalie.svPct.toFixed(3)]);
+  }
+  const ms = (matches || []).filter(m => m.clubs && m.clubs[clubId]);
+  if (ms.length >= 3) {
+    let take = 0, give = 0, sf = 0, sa = 0;
+    for (const m of ms) {
+      const me = m.clubs[clubId], opp = m.clubs[String(me.opponentClubId)] || {};
+      take += teamSum((m.players || {})[clubId], "sktakeaways"); give += teamSum((m.players || {})[clubId], "skgiveaways");
+      sf += num(me.shots); sa += num(opp.shots);
+    }
+    if (give > 0) { const r = take / give; if (r >= 1) out.push([true, "Le club protège bien la rondelle", "Récupérations par revirement", r.toFixed(2)]); else if (r < 0.600) out.push([false, "Le club perd trop souvent la rondelle", "Récupérations par revirement", r.toFixed(2)]); }
+    if (sf + sa > 0) { const d = (sf - sa) / ms.length; out.push([d >= 0, d >= 0 ? "Le club tire plus que ses adversaires" : "Le club se fait dominer aux tirs", "Écart de tirs par match", (d > 0 ? "+" : "") + d.toFixed(1)]); }
+  }
+  if (c) {
+    let w = 0, n = 0;
+    for (let i = 0; i < 10; i++) { const sc = c.raw["recentScore" + i]; if (sc && /^\d+-\d+$/.test(sc) && sc !== "0-0") { const [o, m] = sc.split("-").map(Number); n++; if (m > o) w++; } }
+    if (n >= 5) { if (w / n >= 0.700) out.push([true, "Le club est sur une lancée", `Victoires, ${n} derniers matchs`, w]); else if (w / n <= 0.300) out.push([false, "Le club traverse une mauvaise passe", `Victoires, ${n} derniers matchs`, w]); }
+  }
+  if (!out.length) return "";
+  return `<h2>Analyse ChelZone</h2><div class="ins">` + out.slice(0, 6).map(i =>
+    `<div class="in ${i[0] ? "good" : "bad"}"><p><span class="dotm" aria-hidden="true"></span>${esc(i[1])}</p><small>${esc(i[2])} <b>${esc(i[3])}</b></small></div>`).join("") + `</div>`;
+}
+
+const statList = (title, rows) => {
+  rows = rows.filter(r => r[1] !== undefined && r[1] !== null && r[1] !== "");
+  return rows.length ? `<div><h2>${title}</h2><div class="rows">` + rows.map(r => `<div class="row kv"><span class="nm">${r[0]}</span><b>${esc(r[1])}</b></div>`).join("") + `</div></div>` : "";
+};
+
 async function viewClub(id, name, openMatch, openType) {
   // Lien sans nom (ex. depuis « Forme récente ») : on va chercher le nom du club.
   if (!name) {
@@ -722,13 +803,27 @@ async function viewClub(id, name, openMatch, openType) {
         <a href="#/comparer/${enc(name || "")}"><button class="ghost">Comparer à un autre club</button></a>
       </div>
     </div>
-    <div id="form"></div>
-    <h2>Matchs</h2>
-    <div class="tabs" id="tabs">${MATCH_TYPES.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
-    <div id="matches"></div><div class="center" id="more"></div>
-    <p id="hist" class="muted small"></p>
-    <h2>Patineurs</h2><div id="sk">${loading("Chargement des joueurs…")}</div>
-    <h2>Gardiens</h2><div id="gl"></div>`;
+    <div class="ptabs" id="ptabs" role="tablist"><button data-p="club" role="tab">Club</button><button data-p="joueurs" role="tab">Joueurs</button><button data-p="matchs" role="tab">Matchs</button></div>
+    <section id="p-club">
+      <div class="two"><div id="over"></div><div id="insights"></div></div>
+      <div id="form"></div>
+      <div class="two" id="lists"></div>
+    </section>
+    <section id="p-joueurs" hidden>
+      <h2>Patineurs</h2><div id="sk">${loading("Chargement des joueurs…")}</div>
+      <h2>Gardiens</h2><div id="gl"></div>
+    </section>
+    <section id="p-matchs" hidden>
+      <div class="tabs" id="tabs" style="margin-top:22px">${MATCH_TYPES.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
+      <div id="matches"></div><div class="center" id="more"></div>
+      <p id="hist" class="muted small"></p>
+    </section>`;
+
+  // Onglets de la page
+  const ptabs = document.querySelectorAll("#ptabs button");
+  const showTab = t => { ptabs.forEach(b => { const on = b.dataset.p === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); $("p-" + b.dataset.p).hidden = !on; }); };
+  ptabs.forEach(b => b.onclick = () => showTab(b.dataset.p));
+  showTab(openMatch ? "matchs" : "club");
 
   const favBtn = $("fav");
   const drawFav = () => { const on = isFav(id); favBtn.textContent = on ? "★ Dans mes clubs" : "☆ Ajouter à mes clubs"; favBtn.classList.toggle("on", on); };
@@ -736,39 +831,41 @@ async function viewClub(id, name, openMatch, openType) {
   $("share").onclick = () => copyLink(location.href.split("#")[0] + clubLink(id, name));
 
   // Fiche du club (via la recherche par nom, puis on garde le bon numéro de club)
-  (async () => {
+  const recP = (async () => {
     const rec = $("rec");
     try {
       const found = name ? clubList(await api("clubs/search", { clubName: name })) : [];
       const c = found.find(x => x.id === String(id));
-      if (!c) { rec.innerHTML = `<p class="muted">EA n'a pas renvoyé la fiche de ce club. Les matchs et les joueurs restent disponibles plus bas.</p>`; return; }
+      if (!c) { rec.innerHTML = `<p class="muted">EA n'a pas renvoyé la fiche de ce club. Les joueurs et les matchs restent disponibles dans les onglets.</p>`; return null; }
       const r = c.raw;
       if (c.division !== "") $("meta").textContent = `Division ${c.division}, club nº ${id}`;
       const big = document.querySelector(".clubhead .top .crest");
       if (big && big.tagName !== "IMG" && CRESTS[String(id)]) big.outerHTML = crest(id, name, 92);
       const board = [["Victoires", c.w], ["Défaites", c.l], ["Déf. prol.", c.otl], ["% vict.", c.winPct.toFixed(1)],
         ["Buts pour", c.gf], ["Buts contre", c.ga], ["Diff.", (c.diff > 0 ? "+" : "") + c.diff], ["Points", c.points === "" ? "–" : c.points]];
-      const facts = [["Saisons", r.seasons], ["Titres", r.titlesWon], ["Meilleure division", r.bestDivision], ["Promotions", r.promotions],
-        ["Relégations", r.relegations], ["Titres de ligue", r.leaguesWon], ["Buts par match", c.gfpg.toFixed(2)], ["Buts contre par match", c.gapg.toFixed(2)]]
-        .filter(f => f[1] !== undefined && f[1] !== null && f[1] !== "");
-      const tot = c.w + c.l + c.otl;
-      const seg = (n, cls, lab) => n ? `<div class="${cls}" style="flex:${n}" data-tip="${esc(`<b>${n} ${lab}</b><br>${(n / tot * 100).toFixed(1)} % des ${tot} matchs`)}">${n / tot > 0.08 ? n : ""}</div>` : "";
-      rec.innerHTML = `<div class="board">` + board.map(t => `<div><b>${esc(t[1])}</b><span>${t[0]}</span></div>`).join("") + `</div>
-        ${tot ? `<div class="split" style="margin-top:12px" role="img" aria-label="${c.w} victoires, ${c.l} défaites, ${c.otl} défaites en prolongation">${seg(c.w, "w", "victoires")}${seg(c.l, "l", "défaites")}${seg(c.otl, "o", "défaites en prolongation")}</div>
-        <div class="legend" style="margin:8px 0 0"><span><i style="background:var(--win)"></i>Victoires</span><span><i style="background:var(--loss)"></i>Défaites</span><span><i style="background:#8ea0bf"></i>Défaites en prolongation</span></div>` : ""}
-        <div class="facts">` + facts.map(f => `<span>${f[0]} <b>${esc(f[1])}</b></span>`).join("") + `</div>`;
+      rec.innerHTML = `<div class="board">` + board.map(t => `<div><b>${esc(t[1])}</b><span>${t[0]}</span></div>`).join("") + `</div>`;
+      $("over").innerHTML = `<h2>Aperçu</h2><div class="panel">${recordDonut(c)}</div>`;
       $("form").innerHTML = formChart(r);
-    } catch (err) { rec.innerHTML = errorBox(err); }
+      const prev = (r.prevSeasonWins !== undefined) ? `${num(r.prevSeasonWins)}-${num(r.prevSeasonLosses)}-${num(r.prevSeasonOtl)}` : "";
+      $("lists").innerHTML =
+        statList("Palmarès", [["Titres", r.titlesWon], ["Groupes de division gagnés", r.divGroupsWon], ["Titres de ligue", r.leaguesWon], ["Coupes gagnées", r.totalCupsWon], ["Finales de coupe jouées", r.clubfinalsplayed]]) +
+        statList("Classement et division", [["Saisons", r.seasons], ["Division actuelle", c.division], ["Meilleure division", r.bestDivision], ["Meilleur total de points", r.bestPoints],
+          ["Maintiens en division", r.holds], ["Promotions", r.promotions], ["Relégations", r.relegations], ["Fiche de la saison précédente", prev],
+          ["Buts par match", c.gfpg.toFixed(2)], ["Buts contre par match", c.gapg.toFixed(2)]]);
+      return c;
+    } catch (err) { rec.innerHTML = errorBox(err); return null; }
   })();
 
   // Joueurs
-  (async () => {
+  const memP = (async () => {
     try {
-      const { sk, gl } = memberRows(await api("members/stats", { clubId: id }));
+      const rows = memberRows(await api("members/stats", { clubId: id }));
       const link = n => playerLink(id, name, n);
-      mountTable($("sk"), SK_COLS, sk, "pts", link);
-      mountTable($("gl"), GL_COLS, gl, "gp", link);
-    } catch (err) { $("sk").innerHTML = errorBox(err); }
+      mountTable($("sk"), SK_COLS, rows.sk, "pts", link);
+      mountTable($("gl"), GL_COLS, rows.gl, "gp", link);
+      ptabs[1].textContent = `Joueurs (${new Set([...rows.sk, ...rows.gl].map(p => p.name)).size})`;
+      return rows;
+    } catch (err) { $("sk").innerHTML = errorBox(err); return { sk: [], gl: [] }; }
   })();
 
   // Matchs + historique
@@ -793,12 +890,18 @@ async function viewClub(id, name, openMatch, openType) {
       wireMatches(box);
       const target = openMatch && box.querySelector(".match.open");
       if (reset && target) target.scrollIntoView({ block: "center" });
-    } catch (err) { if (reset) box.innerHTML = errorBox(err); else more.innerHTML = errorBox(err); }
+      return list;
+    } catch (err) { if (reset) box.innerHTML = errorBox(err); else more.innerHTML = errorBox(err); return []; }
   };
   const tabs = document.querySelectorAll("#tabs button");
   const mark = () => tabs.forEach(b => b.classList.toggle("on", b.dataset.t === type));
   tabs.forEach(b => b.onclick = () => { type = b.dataset.t; openMatch = null; mark(); loadPage(true); });
-  mark(); loadPage(true);
+  mark();
+  const matchP = loadPage(true);
+
+  // Analyse : une fois la fiche, les joueurs et les matchs chargés.
+  const [c, mem, ms] = await Promise.all([recP, memP, matchP]);
+  if ($("insights")) $("insights").innerHTML = clubInsights(c, mem.sk, mem.gl, ms, String(id));
 }
 
 // =====================================================================

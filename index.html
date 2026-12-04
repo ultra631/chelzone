@@ -194,12 +194,9 @@
   .lform input[type=date] { background: var(--bg); border: 2px solid var(--line); color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 16px; font-family: inherit; color-scheme: dark; }
   .lform fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0 0; padding: 10px 14px; } .lform legend { font-weight: 600; padding: 0 6px; } .lform label.chk { font-weight: 400; margin-top: 6px; }
   button:disabled { opacity: .55; cursor: default; }
-  .adm { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 640px; }
-  .adm summary { cursor: pointer; color: var(--muted); font-weight: 600; width: fit-content; padding: 6px 0; }
-  .adm summary:hover, .adm[open] summary { color: var(--text); }
-  .adm .search input { flex: 1; min-width: 0; }
-  .adm .note { margin-top: 12px; }
-  @media (max-width: 560px) { .adm .search { flex-direction: column; } }
+  .pfilter { max-width: 640px; margin: 4px 0 16px; } .pfilter input { font-size: 16px; padding: 11px 14px; }
+  .sorts { margin: -4px 0 12px; } .sorts button { font-size: 13px; padding: 6px 12px; }
+  @media (max-width: 560px) { .pfilter { flex-wrap: wrap; } .pfilter input { flex: 1 1 100%; } }
   .ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .in { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 30px -22px rgba(0,0,0,.9); }
   .in p { margin: 0 0 8px; font-weight: 600; font-size: 16px; line-height: 1.3; }
@@ -480,10 +477,13 @@ const EN = {
   "Code de modification": "Edit code", "Au moins 4 caractères, à garder pour toi": "At least 4 characters, keep it to yourself", "Le code choisi à la création": "The code chosen at creation",
   "Ce code sert à modifier la ligue plus tard. Il ne peut pas être récupéré si tu l'oublies.": "This code is used to edit the league later. It cannot be recovered if you forget it.",
   "Le code administrateur n'est pas encore configuré dans le Worker (variable secrète ADMIN_CODE)": "The admin code is not set up in the Worker yet (ADMIN_CODE secret variable)",
-  "Administrateur": "Administrator", "Recalculer le classement": "Recalculate the ranking", "Recalcul en cours…": "Recalculating…",
-  "Recompte tous les matchs déjà enregistrés par ChelZone. Chaque match est compté une seule fois.": "Recounts every game ChelZone has already recorded. Each game is counted only once.",
-  "Le recalcul n'a pas abouti. L'ancien classement est resté en place.": "The recalculation did not finish. The previous ranking is still in place.",
-  "Le classement des joueurs demande la base de données": "The player ranking requires the database",
+  "Les meilleurs joueurs de World of Chel, parmi les clubs que ChelZone connaît.": "The best World of Chel players, among the clubs ChelZone knows.",
+  "Totaux complets de chaque joueur chez EA, tous clubs confondus.": "Each player's full EA totals, across all their clubs.",
+  "Le classement se prépare. Les premiers joueurs arrivent dans une dizaine de minutes.": "The ranking is being built. The first players will show up in about ten minutes.",
+  "De nouveaux clubs s'ajoutent toutes les 10 minutes.": "New clubs are added every 10 minutes.",
+  "Aucun joueur classé pour l'instant.": "No ranked players yet.", "Aucun joueur classé dans ces clubs pour l'instant.": "No ranked players in these clubs yet.",
+  "Filtrer": "Filter", "Effacer": "Clear", "Afficher la suite": "Show more", "Pos": "Pos",
+  "Filtrer par début de nom de club, ex. DHL": "Filter by start of club name, e.g. DHL", "Filtrer par début de nom de club": "Filter by start of club name",
   "Code administrateur": "Admin code", "Réservé à l'administrateur du site": "Reserved for the site administrator",
   "Créer la ligue": "Create league", "Enregistrer": "Save", "Annuler": "Cancel", "Ligue créée": "League created", "Ligue enregistrée": "League saved",
   // Alertes
@@ -517,7 +517,9 @@ const EN_RULES = [
   [/^(\d+) clubs, matchs (.+) depuis le (.+)\. (\d+) matchs? comptés?\.$/, (m, n, t, d, c) => `${n} clubs, ${t.split(" et ").map(x => TYPE_EN[x] || x).join(" and ")} games since ${d}. ${plural(c, "game", "games")} counted.`],
   [/^(\d+) joueurs? suivis?(?: depuis le (.+?))?\. Minimum de 3 matchs\. Seuls les matchs des clubs consultés sur ChelZone sont comptés : ce n'est pas un classement officiel d'EA\.$/,
     (m, n, d) => `${plural(n, "player", "players")} tracked${d ? " since " + d : ""}. Minimum of 3 games. Only games from clubs viewed on ChelZone are counted: this is not an official EA ranking.`],
-  [/^Classement recalculé : (\d+) joueurs? dans (\d+) matchs?\.$/, (m, a, b) => `Ranking recalculated: ${plural(a, "player", "players")} in ${plural(b, "game", "games")}.`],
+  [/^(\d+) joueurs? dans (\d+) clubs?\.$/, (m, a, b) => `${plural(a, "player", "players")} in ${plural(b, "club", "clubs")}.`],
+  [/^Minimum de (\d+) matchs\.$/, "Minimum of $1 games."], [/^Dernière mise à jour : (.+)$/, "Last updated: $1"],
+  [/^(\d+) clubs? dont le nom commence par « (.+) »\.$/, (m, a, q) => `${plural(a, "club", "clubs")} whose name starts with "${q}".`],
   [/^Les (\d+) derniers matchs enregistrés, du plus ancien au plus récent\.$/, "The last $1 recorded games, oldest to newest."],
   [/^Division (\S+), club nº (\d+)$/, "Division $1, club #$2"], [/^Club nº (\d+)$/, "Club #$1"], [/^club nº (\d+)$/, "club #$1"],
   [/^(\d+) parties$/, (m, n) => plural(n, "game", "games")], [/^(\d+) visites?$/, (m, n) => plural(n, "view", "views")],
@@ -1435,46 +1437,56 @@ function rankList(data) {
 const rankRowSeason = c => `<a class="row" href="${clubLink(c.id, c.name)}"><span class="rk">${c.pos}</span>${crest(c.id, c.name, 34)}<span class="nm">${esc(c.name)}</span>
   ${c.raw.currentDivision !== undefined ? `<span class="pillb ex">Div. ${esc(c.raw.currentDivision)}</span>` : ""}<span class="ex">${c.w}-${c.l}-${c.otl}</span><span class="rec">${esc(c.pts)}<small> pts</small></span></a>`;
 
+const rankState = { sk: "pts", gl: "svp", club: "", moreSk: false, moreGl: false };   // tris et filtre gardés pendant la visite
 async function viewRanking(kind) {
   setTitle("Classement");
-  app.innerHTML = `<h1>Classement</h1><p class="sub">${kind === "joueurs" ? "Les meilleurs joueurs parmi les matchs enregistrés par ChelZone." : "Les 100 meilleurs clubs selon EA."}</p>
+  app.innerHTML = `<h1>Classement</h1><p class="sub">${kind === "joueurs" ? "Les meilleurs joueurs de World of Chel, parmi les clubs que ChelZone connaît." : "Les 100 meilleurs clubs selon EA."}</p>
     <div class="tabs"><a href="#/classement"><button class="${kind === "saison" ? "on" : ""}">Classement de saison</button></a><a href="#/classement/clubs"><button class="${kind === "clubs" ? "on" : ""}">Cote des clubs</button></a><a href="#/classement/joueurs"><button class="${kind === "joueurs" ? "on" : ""}">Joueurs</button></a></div>
     <div id="out">${loading("Chargement du classement…")}</div>`;
   const out = $("out");
   if (kind === "joueurs") {
-    const draw = async fresh => {
-    try {
-      const d = await api("players/top", fresh ? { t: Date.now() } : null);
-      if (!d.stored) { out.innerHTML = `<div class="note">Le classement des joueurs demande la base de données du Worker.</div>`; return; }
-      const pl = p => `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>`;
-      const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.club_id, p.club)}" class="muted">${esc(p.club || "–")}</a></td>`;
-      const sk = d.skaters || [], gl = d.goalies || [];
-      const since = d.since ? " depuis le " + new Date(d.since * 1000).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : "";
-      out.innerHTML = `<p class="muted small">${num(d.players)} joueur${num(d.players) > 1 ? "s" : ""} suivi${num(d.players) > 1 ? "s" : ""}${since}. Minimum de 3 matchs. Seuls les matchs des clubs consultés sur ChelZone sont comptés : ce n'est pas un classement officiel d'EA.</p>
-        <h2>Patineurs</h2>${sk.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Joueur</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>PTS/PJ</th><th>+/-</th><th>Tirs</th><th>MÉ</th></tr></thead><tbody>` +
-          sk.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(p)}</td>${cl(p)}<td>${p.gp}</td><td>${p.g}</td><td>${p.a}</td><td class="lead">${p.g + p.a}</td><td>${((p.g + p.a) / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.shots}</td><td>${p.hits}</td></tr>`).join("") + `</tbody></table></div>`
-          : `<p class="muted">Pas encore assez de matchs enregistrés. Le classement se remplit à mesure que des clubs sont consultés.</p>`}
-        <h2>Gardiens</h2>${gl.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Gardien</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>V</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>Moy.</th><th>% arr.</th></tr></thead><tbody>` +
-          gl.map((g, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(g)}</td>${cl(g)}<td>${g.glgp}</td><td>${g.glw}</td><td>${g.sv}</td><td>${g.sh}</td><td>${g.ga}</td><td>${(g.ga / g.glgp).toFixed(2)}</td><td class="lead">${(g.sv / g.sh).toFixed(3)}</td></tr>`).join("") + `</tbody></table></div>`
-          : `<p class="muted">Pas encore assez de matchs enregistrés.</p>`}`;
-    } catch (err) { out.innerHTML = errorBox(err); }
-    };
-    // Réservé à l'administrateur : recompter tous les matchs déjà enregistrés.
-    out.insertAdjacentHTML("afterend", `<details class="adm"><summary>Administrateur</summary>
-      <p class="muted small">Recompte tous les matchs déjà enregistrés par ChelZone. Chaque match est compté une seule fois.</p>
-      <form id="rbf" class="search"><input type="password" id="rbc" maxlength="80" autocomplete="off" value="${esc(adminCode)}" placeholder="Code administrateur" aria-label="Code administrateur"><button id="rbb">Recalculer le classement</button></form>
-      <div id="rbmsg"></div></details>`);
-    $("rbf").onsubmit = async e => {
-      e.preventDefault();
-      const btn = $("rbb"), msg = $("rbmsg");
-      adminCode = $("rbc").value; btn.disabled = true; btn.textContent = "Recalcul en cours…"; msg.innerHTML = "";
+    const SKS = [["pts", "Points"], ["g", "Buts"], ["a", "Passes"], ["ppg", "Points par match"]];
+    const GLS = [["svp", "% d'arrêts"], ["w", "Victoires"], ["gaa", "Moyenne"], ["so", "Blanchissages"]];
+    const st = rankState;
+    const draw = async () => {
+      out.style.opacity = out.querySelector("table") ? ".5" : "";
       try {
-        const r = await apiPost("players/rebuild", { admin: adminCode });
-        msg.innerHTML = `<div class="note">Classement recalculé : ${num(r.players)} joueur${num(r.players) > 1 ? "s" : ""} dans ${num(r.matches)} match${num(r.matches) > 1 ? "s" : ""}.</div>`;
-        await draw(true);
-      } catch (ex) { msg.innerHTML = `<div class="note err">${esc(ex.message)}</div>`; }
-      btn.disabled = false; btn.textContent = "Recalculer le classement";
+        const d = await api("players/top", st.club ? { sk: st.sk, gl: st.gl, club: st.club } : { sk: st.sk, gl: st.gl });
+        if (!out.isConnected) return;                    // le visiteur a changé de page entre-temps
+        if (!d.stored) { out.style.opacity = ""; out.innerHTML = `<div class="note">Le classement des joueurs demande la base de données du Worker.</div>`; return; }
+        const pl = p => `<a href="${playerLink(p.c, p.cn, p.n)}">${esc(p.n)}</a>`;
+        const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.c, p.cn)}" class="muted">${esc(p.cn || "–")}</a></td>`;
+        const on = (k, cur) => k === cur ? ' class="lead"' : "";
+        const chips = (list, cur, attr) => `<div class="tabs sorts">` + list.map(([k, label]) => `<button type="button" data-${attr}="${k}" class="${k === cur ? "on" : ""}">${label}</button>`).join("") + `</div>`;
+        const sk = d.skaters || [], gl = d.goalies || [], m = d.meta;
+        const skShow = st.moreSk ? sk : sk.slice(0, 50), glShow = st.moreGl ? gl : gl.slice(0, 25);
+        let note;
+        if (st.club) note = `<span>${num(d.matched)} club${num(d.matched) > 1 ? "s" : ""} dont le nom commence par « ${esc(st.club)} ».</span> <span>Minimum de ${num(d.min)} matchs.</span>`;
+        else if (!m) note = `<span>Le classement se prépare. Les premiers joueurs arrivent dans une dizaine de minutes.</span>`;
+        else note = `<span>${num(m.players)} joueur${num(m.players) > 1 ? "s" : ""} dans ${num(m.scanned)} club${num(m.scanned) > 1 ? "s" : ""}.</span> <span>Minimum de ${num(d.min)} matchs.</span> <span>Dernière mise à jour : ${esc(dateFr(Math.floor(num(m.ts) / 1000)))}</span>`
+          + (num(m.scanned) < num(m.clubs) ? ` <span>De nouveaux clubs s'ajoutent toutes les 10 minutes.</span>` : "");
+        const empty = st.club ? "Aucun joueur classé dans ces clubs pour l'instant." : "Aucun joueur classé pour l'instant.";
+        out.style.opacity = "";
+        out.innerHTML = `<p class="muted small">Totaux complets de chaque joueur chez EA, tous clubs confondus. ${note}</p>
+          <h2>Patineurs</h2>${chips(SKS, st.sk, "sk")}${sk.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Joueur</th><th style="text-align:left" class="hm">Club</th><th class="hm">Pos</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>PTS/PJ</th><th>+/-</th><th>Tirs</th><th>MÉ</th></tr></thead><tbody>` +
+            skShow.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(p)}</td>${cl(p)}<td class="hm">${esc(pos(p.p))}</td><td>${p.gp}</td><td${on("g", st.sk)}>${p.g}</td><td${on("a", st.sk)}>${p.a}</td><td${on("pts", st.sk)}>${p.pts}</td><td${on("ppg", st.sk)}>${(p.pts / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.sh}</td><td>${p.ht}</td></tr>`).join("") + `</tbody></table></div>` +
+            (sk.length > skShow.length ? `<div class="actions"><button type="button" class="ghost" id="moresk">Afficher la suite</button></div>` : "")
+            : `<p class="muted">${empty}</p>`}
+          <h2>Gardiens</h2>${chips(GLS, st.gl, "gl")}${gl.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Gardien</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>V</th><th>D</th><th>DP</th><th>% arr.</th><th>Moy.</th><th>BL</th></tr></thead><tbody>` +
+            glShow.map((g, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(g)}</td>${cl(g)}<td>${g.gp}</td><td${on("w", st.gl)}>${g.w}</td><td>${g.l}</td><td>${g.ot}</td><td${on("svp", st.gl)}>${(g.sv / g.sh).toFixed(3)}</td><td${on("gaa", st.gl)}>${num(g.gaa).toFixed(2)}</td><td${on("so", st.gl)}>${g.so}</td></tr>`).join("") + `</tbody></table></div>` +
+            (gl.length > glShow.length ? `<div class="actions"><button type="button" class="ghost" id="moregl">Afficher la suite</button></div>` : "")
+            : `<p class="muted">${empty}</p>`}`;
+        out.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { st.sk = b.dataset.sk; draw(); });
+        out.querySelectorAll("[data-gl]").forEach(b => b.onclick = () => { st.gl = b.dataset.gl; draw(); });
+        if ($("moresk")) $("moresk").onclick = () => { st.moreSk = true; draw(); };
+        if ($("moregl")) $("moregl").onclick = () => { st.moreGl = true; draw(); };
+      } catch (err) { out.style.opacity = ""; out.innerHTML = errorBox(err); }
     };
+    // Filtre : seulement les clubs dont le nom commence par ces lettres (ex. tous les clubs d'une ligue).
+    out.insertAdjacentHTML("beforebegin", `<form id="pf" class="search pfilter"><input type="text" id="pq" maxlength="40" value="${esc(st.club)}" placeholder="Filtrer par début de nom de club, ex. DHL" aria-label="Filtrer par début de nom de club"><button>Filtrer</button><button type="button" class="ghost" id="pclear"${st.club ? "" : " hidden"}>Effacer</button></form>`);
+    const setClub = v => { st.club = v; st.moreSk = st.moreGl = false; $("pq").value = v; $("pclear").hidden = !v; draw(); };
+    $("pf").onsubmit = e => { e.preventDefault(); const v = $("pq").value.trim().toLowerCase(); if (v.length === 1) { toast("Écris au moins 2 lettres."); return; } setClub(v); };
+    $("pclear").onclick = () => setClub("");
     await draw();
     return;
   }

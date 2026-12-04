@@ -194,6 +194,12 @@
   .lform input[type=date] { background: var(--bg); border: 2px solid var(--line); color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 16px; font-family: inherit; color-scheme: dark; }
   .lform fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0 0; padding: 10px 14px; } .lform legend { font-weight: 600; padding: 0 6px; } .lform label.chk { font-weight: 400; margin-top: 6px; }
   button:disabled { opacity: .55; cursor: default; }
+  .adm { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 640px; }
+  .adm summary { cursor: pointer; color: var(--muted); font-weight: 600; width: fit-content; padding: 6px 0; }
+  .adm summary:hover, .adm[open] summary { color: var(--text); }
+  .adm .search input { flex: 1; min-width: 0; }
+  .adm .note { margin-top: 12px; }
+  @media (max-width: 560px) { .adm .search { flex-direction: column; } }
   .ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .in { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 30px -22px rgba(0,0,0,.9); }
   .in p { margin: 0 0 8px; font-weight: 600; font-size: 16px; line-height: 1.3; }
@@ -473,6 +479,11 @@ const EN = {
   "Nom d'un club à ajouter": "Name of a club to add", "Ajouter": "Add", "Ajouté": "Added", "Retirer": "Remove", "Maximum de 32 clubs": "Maximum of 32 clubs",
   "Code de modification": "Edit code", "Au moins 4 caractères, à garder pour toi": "At least 4 characters, keep it to yourself", "Le code choisi à la création": "The code chosen at creation",
   "Ce code sert à modifier la ligue plus tard. Il ne peut pas être récupéré si tu l'oublies.": "This code is used to edit the league later. It cannot be recovered if you forget it.",
+  "Le code administrateur n'est pas encore configuré dans le Worker (variable secrète ADMIN_CODE)": "The admin code is not set up in the Worker yet (ADMIN_CODE secret variable)",
+  "Administrateur": "Administrator", "Recalculer le classement": "Recalculate the ranking", "Recalcul en cours…": "Recalculating…",
+  "Recompte tous les matchs déjà enregistrés par ChelZone. Chaque match est compté une seule fois.": "Recounts every game ChelZone has already recorded. Each game is counted only once.",
+  "Le recalcul n'a pas abouti. L'ancien classement est resté en place.": "The recalculation did not finish. The previous ranking is still in place.",
+  "Le classement des joueurs demande la base de données": "The player ranking requires the database",
   "Code administrateur": "Admin code", "Réservé à l'administrateur du site": "Reserved for the site administrator",
   "Créer la ligue": "Create league", "Enregistrer": "Save", "Annuler": "Cancel", "Ligue créée": "League created", "Ligue enregistrée": "League saved",
   // Alertes
@@ -506,6 +517,7 @@ const EN_RULES = [
   [/^(\d+) clubs, matchs (.+) depuis le (.+)\. (\d+) matchs? comptés?\.$/, (m, n, t, d, c) => `${n} clubs, ${t.split(" et ").map(x => TYPE_EN[x] || x).join(" and ")} games since ${d}. ${plural(c, "game", "games")} counted.`],
   [/^(\d+) joueurs? suivis?(?: depuis le (.+?))?\. Minimum de 3 matchs\. Seuls les matchs des clubs consultés sur ChelZone sont comptés : ce n'est pas un classement officiel d'EA\.$/,
     (m, n, d) => `${plural(n, "player", "players")} tracked${d ? " since " + d : ""}. Minimum of 3 games. Only games from clubs viewed on ChelZone are counted: this is not an official EA ranking.`],
+  [/^Classement recalculé : (\d+) joueurs? dans (\d+) matchs?\.$/, (m, a, b) => `Ranking recalculated: ${plural(a, "player", "players")} in ${plural(b, "game", "games")}.`],
   [/^Les (\d+) derniers matchs enregistrés, du plus ancien au plus récent\.$/, "The last $1 recorded games, oldest to newest."],
   [/^Division (\S+), club nº (\d+)$/, "Division $1, club #$2"], [/^Club nº (\d+)$/, "Club #$1"], [/^club nº (\d+)$/, "club #$1"],
   [/^(\d+) parties$/, (m, n) => plural(n, "game", "games")], [/^(\d+) visites?$/, (m, n) => plural(n, "view", "views")],
@@ -1430,8 +1442,9 @@ async function viewRanking(kind) {
     <div id="out">${loading("Chargement du classement…")}</div>`;
   const out = $("out");
   if (kind === "joueurs") {
+    const draw = async fresh => {
     try {
-      const d = await api("players/top");
+      const d = await api("players/top", fresh ? { t: Date.now() } : null);
       if (!d.stored) { out.innerHTML = `<div class="note">Le classement des joueurs demande la base de données du Worker.</div>`; return; }
       const pl = p => `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>`;
       const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.club_id, p.club)}" class="muted">${esc(p.club || "–")}</a></td>`;
@@ -1445,6 +1458,24 @@ async function viewRanking(kind) {
           gl.map((g, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(g)}</td>${cl(g)}<td>${g.glgp}</td><td>${g.glw}</td><td>${g.sv}</td><td>${g.sh}</td><td>${g.ga}</td><td>${(g.ga / g.glgp).toFixed(2)}</td><td class="lead">${(g.sv / g.sh).toFixed(3)}</td></tr>`).join("") + `</tbody></table></div>`
           : `<p class="muted">Pas encore assez de matchs enregistrés.</p>`}`;
     } catch (err) { out.innerHTML = errorBox(err); }
+    };
+    // Réservé à l'administrateur : recompter tous les matchs déjà enregistrés.
+    out.insertAdjacentHTML("afterend", `<details class="adm"><summary>Administrateur</summary>
+      <p class="muted small">Recompte tous les matchs déjà enregistrés par ChelZone. Chaque match est compté une seule fois.</p>
+      <form id="rbf" class="search"><input type="password" id="rbc" maxlength="80" autocomplete="off" value="${esc(adminCode)}" placeholder="Code administrateur" aria-label="Code administrateur"><button id="rbb">Recalculer le classement</button></form>
+      <div id="rbmsg"></div></details>`);
+    $("rbf").onsubmit = async e => {
+      e.preventDefault();
+      const btn = $("rbb"), msg = $("rbmsg");
+      adminCode = $("rbc").value; btn.disabled = true; btn.textContent = "Recalcul en cours…"; msg.innerHTML = "";
+      try {
+        const r = await apiPost("players/rebuild", { admin: adminCode });
+        msg.innerHTML = `<div class="note">Classement recalculé : ${num(r.players)} joueur${num(r.players) > 1 ? "s" : ""} dans ${num(r.matches)} match${num(r.matches) > 1 ? "s" : ""}.</div>`;
+        await draw(true);
+      } catch (ex) { msg.innerHTML = `<div class="note err">${esc(ex.message)}</div>`; }
+      btn.disabled = false; btn.textContent = "Recalculer le classement";
+    };
+    await draw();
     return;
   }
   try {

@@ -72,13 +72,18 @@
 
   /* ---------- Écusson et listes de clubs ---------- */
   .crest { flex: none; display: block; }
+  img.crest.real { object-fit: contain; }
   .rows { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 12px 30px -22px rgba(0,0,0,.9); margin-top: 14px; }
   .row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; color: var(--text); border-bottom: 1px solid var(--line); }
   .row:last-child { border-bottom: 0; }
   a.row:hover { background: var(--panel2); text-decoration: none; }
   .row .nm { flex: 1; min-width: 0; font-weight: 600; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .rec { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: .5px; }
-  .row .ex { color: var(--muted); font-size: 14px; min-width: 62px; text-align: right; }
+  .row .ex { color: var(--muted); font-size: 14px; }
+  .pillb { font-size: 13px; font-weight: 600; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .row .rec { min-width: 96px; text-align: right; }
+  .cmpbtn { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; color: var(--link) !important; font-weight: 600; }
+  .cmpbtn:hover { border-color: var(--link); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 6px; color: var(--text); font-weight: 600; }
   a.chip:hover { border-color: var(--muted); text-decoration: none; }
@@ -204,7 +209,7 @@
     .two { grid-template-columns: 1fr; }
     .rink { border-radius: 36px; padding: 32px 14px; }
     .rink .circle { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
-    .row .ex { display: none; }
+    .row .ex { display: none; } .row .rec { min-width: 0; }
     .board { grid-template-columns: repeat(4, 1fr); } .board b { font-size: 25px; } .board span { font-size: 12px; }
     .match .when .sh { display: none; } .match .score { font-size: 26px; } .match .head { gap: 9px; padding: 10px; }
     .cmp th, .cmp td { padding: 8px 6px; font-size: 14px; }
@@ -335,11 +340,48 @@ function initials(name) {
   if (!w.length) return "?";
   return (w.length >= 2 ? w.slice(0, 3).map(x => x[0]).join("") : w[0].slice(0, 2)).toUpperCase();
 }
-function crest(id, name, size = 34) {
+// Écusson généré (initiales + couleurs du club). Sert aussi de solution de rechange si le vrai logo ne charge pas.
+function crestSvg(id, name, size = 34) {
   const c = clubColors(id), full = initials(name), t = size < 40 ? full.slice(0, 2) : full, fs = t.length >= 3 ? 14 : 19;
   return `<svg class="crest" width="${size}" height="${Math.round(size * 1.150)}" viewBox="0 0 40 46" aria-hidden="true">
     <path d="M3 3h34v21c0 9.500-7.300 15.800-17 19C10.300 39.800 3 33.500 3 24z" fill="${c.a}" stroke="${c.b}" stroke-width="3" stroke-linejoin="round"/>
     <text x="20" y="${t.length >= 3 ? 26 : 27.500}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="${fs}" fill="#fff">${esc(t)}</text></svg>`;
+}
+
+// Vrais logos du jeu : EA indique quel logo chaque club a choisi, et héberge les images.
+const CREST_BASE = "https://media.contentapi.ea.com/content/dam/eacom/nhl/pro-clubs/";
+const crestUrl = k => k[0] === "c" ? CREST_BASE + "custom-crests/" + k.slice(1) + ".png" : CREST_BASE + "crests/t" + k.slice(1) + ".png";
+const CRESTS = store.get("crests", {});          // numéro de club -> logo connu (ex. "c27|t266")
+const BAD_CRESTS = new Set();                    // images qui n'ont pas chargé pendant cette visite
+let crestSaveTimer = null;
+function crestKey(d) {
+  if (!d) return "";
+  const k = d.customKit || {}, ca = String(k.crestAssetId ?? ""), t = String(d.teamId ?? "");
+  const keys = [];
+  if (/^\d+$/.test(ca) && ca !== "0") keys.push("c" + ca);
+  if (/^\d+$/.test(t) && t !== "0") keys.push("t" + t);
+  if (String(k.isCustomTeam) !== "1") keys.reverse();          // vraie équipe : le logo de l'équipe d'abord
+  return keys.join("|");
+}
+function learnCrest(id, key) {
+  id = String(id);
+  if (!key || !/^[ct]\d+(\|[ct]\d+)?$/.test(key) || CRESTS[id] === key) return;
+  CRESTS[id] = key;
+  clearTimeout(crestSaveTimer);
+  crestSaveTimer = setTimeout(() => { const ids = Object.keys(CRESTS); if (ids.length > 600) for (const x of ids.slice(0, ids.length - 600)) delete CRESTS[x]; store.set("crests", CRESTS); }, 500);
+}
+function crestFail(img) {
+  BAD_CRESTS.add(img.dataset.k);
+  const next = (img.dataset.rest || "").split("|").filter(k => k && !BAD_CRESTS.has(k))[0];
+  if (next) { img.dataset.k = next; img.dataset.rest = ""; img.src = crestUrl(next); return; }
+  img.outerHTML = crestSvg(img.dataset.id, img.dataset.name, Number(img.dataset.size));
+}
+function crest(id, name, size = 34) {
+  const keys = (CRESTS[String(id)] || "").split("|").filter(k => k && !BAD_CRESTS.has(k));
+  if (!keys.length) return crestSvg(id, name, size);
+  const h = Math.round(size * 1.150);
+  return `<img class="crest real" src="${crestUrl(keys[0])}" width="${size}" height="${h}" alt="" loading="lazy" referrerpolicy="no-referrer"
+    data-k="${keys[0]}" data-rest="${keys.slice(1).join("|")}" data-id="${esc(id)}" data-name="${esc(name)}" data-size="${size}" onerror="crestFail(this)">`;
 }
 
 // Transforme la réponse de recherche d'EA en liste simple.
@@ -350,6 +392,7 @@ function clubList(data) {
     const w = num(pick(c, ["wins"])), l = num(pick(c, ["losses"])), otl = num(pick(c, ["otl"])), t = num(pick(c, ["ties"]));
     const gp = num(pick(c, ["gamesPlayed", "totalGames"])) || (w + l + otl + t);
     const gf = num(pick(c, ["goals", "goalsFor"])), ga = num(pick(c, ["goalsAgainst"]));
+    learnCrest(pick(c, ["clubId"], pick(c.clubInfo, ["clubId"])), crestKey(c.clubInfo));
     return { id: String(pick(c, ["clubId"], pick(c.clubInfo, ["clubId"]))), name: pick(c, ["name"], pick(c.clubInfo, ["name"], "?")),
       w, l, otl, gp, gf, ga, diff: gf - ga, winPct: gp ? (w / gp * 100) : 0,
       gfpg: gp ? gf / gp : 0, gapg: gp ? ga / gp : 0,
@@ -359,7 +402,8 @@ function clubList(data) {
 const clubLink = (id, name) => "#/club/" + enc(id) + "/" + enc(name || "");
 const playerLink = (clubId, clubName, gamertag) => "#/joueur/" + enc(clubId) + "/" + enc(clubName || "") + "/" + enc(gamertag);
 const clubRow = c => `<a class="row" href="${clubLink(c.id, c.name)}">${crest(c.id, c.name, 38)}<span class="nm">${esc(c.name)}</span>
-  <span class="ex">${c.division !== "" ? "Div. " + esc(c.division) : ""}</span><span class="ex">${c.gp} PJ</span><span class="rec">${c.w}-${c.l}-${c.otl}</span></a>`;
+  ${c.division !== "" ? `<span class="pillb">Div. ${esc(c.division)}</span>` : ""}${c.points !== "" ? `<span class="pillb ex">${esc(c.points)} pts</span>` : ""}
+  <span class="rec">${c.w}-${c.l}-${c.otl}</span><span class="cmpbtn ex" role="link" tabindex="0" data-cmp="${esc(c.name)}">Comparer</span></a>`;
 const clubChip = c => `<a class="chip" href="${clubLink(c.id, c.name)}">${crest(c.id, c.name, 24)}${esc(c.name)}</a>`;
 
 // =====================================================================
@@ -403,7 +447,7 @@ function viewHome() {
     try {
       if (mode === "club") {
         const clubs = clubList(await api("clubs/search", { clubName: text }));
-        out.innerHTML = clubs.length ? `<div class="rows">${clubs.map(clubRow).join("")}</div>`
+        out.innerHTML = clubs.length ? `<p class="muted small" style="margin:16px 0 0">${clubs.length} club${clubs.length > 1 ? "s" : ""} trouvé${clubs.length > 1 ? "s" : ""}</p><div class="rows" style="margin-top:8px">${clubs.map(clubRow).join("")}</div>`
           : `<p class="muted" style="margin-top:14px">Aucun club ne s'appelle « ${esc(text)} ». Essaie avec moins de lettres.</p>`;
       } else {
         const data = await api("members/search", { memberName: text });
@@ -413,6 +457,8 @@ function viewHome() {
       }
     } catch (err) { out.innerHTML = errorBox(err); }
   };
+  // Bouton « Comparer » dans une ligne de résultat.
+  out.addEventListener("click", e => { const b = e.target.closest("[data-cmp]"); if (b) { e.preventDefault(); location.hash = "#/comparer/" + enc(b.dataset.cmp); } });
 
   // Clubs populaires et derniers matchs (seulement si l'historique est activé sur le Worker).
   (async () => {
@@ -420,6 +466,7 @@ function viewHome() {
       const d = await api("home");
       if (!$("live") || !d || !d.stored) return;
       const pop = (d.popular || []).filter(c => c.name), lat = d.latest || [];
+      pop.forEach(c => learnCrest(c.id, c.crest)); learnFromMatches(lat);
       if (!pop.length && !lat.length) return;
       $("live").innerHTML = `<div class="two">
         ${pop.length ? `<div><h2>Les plus consultés</h2><div class="rows">` + pop.map(c =>
@@ -523,14 +570,20 @@ async function loadMatches(clubId, type, limit, offset, view) {
   try {
     const p = { clubId, matchType: type, limit, offset };
     if (view) p.view = 1;
-    return await api("history", p);
+    const d = await api("history", p);
+    learnFromMatches(d.matches);
+    return d;
   } catch (err) {
     if (err.status !== 404) throw err;                 // ancien Worker sans la route "history"
     const data = await api("clubs/matches", { clubIds: clubId, matchType: type });
     const list = Array.isArray(data) ? data : [];
+    learnFromMatches(list);
     return { stored: false, total: list.length, matches: offset ? [] : list };
   }
 }
+
+// Retient le logo de chaque club vu dans une liste de matchs.
+function learnFromMatches(list) { for (const m of list || []) for (const [cid, c] of Object.entries(m.clubs || {})) learnCrest(cid, crestKey(c.details)); }
 
 const teamSum = (players, key) => Object.values(players || {}).reduce((s, p) => s + num(p[key]), 0);
 
@@ -652,6 +705,7 @@ async function viewClub(id, name, openMatch, openType) {
     try {
       const info = await api("clubs/info", { clubIds: id });
       const n = pick(info && info[id], ["name"]);
+      learnCrest(id, crestKey(info && info[id]));
       if (n) { location.replace(clubLink(id, n)); return; }
     } catch (e) {}
   }
@@ -690,6 +744,8 @@ async function viewClub(id, name, openMatch, openType) {
       if (!c) { rec.innerHTML = `<p class="muted">EA n'a pas renvoyé la fiche de ce club. Les matchs et les joueurs restent disponibles plus bas.</p>`; return; }
       const r = c.raw;
       if (c.division !== "") $("meta").textContent = `Division ${c.division}, club nº ${id}`;
+      const big = document.querySelector(".clubhead .top .crest");
+      if (big && big.tagName !== "IMG" && CRESTS[String(id)]) big.outerHTML = crest(id, name, 92);
       const board = [["Victoires", c.w], ["Défaites", c.l], ["Déf. prol.", c.otl], ["% vict.", c.winPct.toFixed(1)],
         ["Buts pour", c.gf], ["Buts contre", c.ga], ["Diff.", (c.diff > 0 ? "+" : "") + c.diff], ["Points", c.points === "" ? "–" : c.points]];
       const facts = [["Saisons", r.seasons], ["Titres", r.titlesWon], ["Meilleure division", r.bestDivision], ["Promotions", r.promotions],

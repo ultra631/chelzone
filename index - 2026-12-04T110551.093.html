@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChelZone — Stats EASHL / World of Chel</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #131c2e; --panel2: #1a2640; --line: #26344f;
+    --text: #e8eef9; --muted: #8fa1bf; --accent: #4cc9f0; --accent2: #f72585;
+    --win: #3ddc97; --loss: #ff5d73; --gold: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.45; }
+  a { color: var(--accent); text-decoration: none; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.95);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .bar { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: .5px; color: var(--text); }
+  .logo span { color: var(--accent); }
+  nav { margin-left: auto; display: flex; gap: 14px; font-size: 14px; }
+  nav a { color: var(--muted); font-weight: 600; }
+  nav a.on { color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .search { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line);
+    color: var(--text); padding: 13px 14px; border-radius: 10px; font-size: 16px; outline: none; }
+  input[type=text]:focus { border-color: var(--accent); }
+  button { background: var(--accent); color: #04121c; border: 0; font-weight: 700; font-size: 15px;
+    padding: 12px 18px; border-radius: 10px; cursor: pointer; }
+  button.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: block; color: var(--text); }
+  a.card:hover { border-color: var(--accent); }
+  .card .name { font-weight: 700; font-size: 17px; }
+  .card .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .tile .v { font-size: 22px; font-weight: 800; }
+  .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+  th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--panel); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; cursor: pointer; user-select: none; }
+  th.sorted { color: var(--accent); }
+  tr:last-child td { border-bottom: 0; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tabs button { background: var(--panel2); color: var(--muted); border: 1px solid var(--line); padding: 8px 12px; font-size: 13px; }
+  .tabs button.on { background: var(--accent); color: #04121c; border-color: var(--accent); }
+  .match { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+  .match .head { display: flex; align-items: center; gap: 10px; padding: 12px; cursor: pointer; }
+  .badge { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+  .badge.W { background: rgba(61,220,151,.15); color: var(--win); }
+  .badge.L { background: rgba(255,93,115,.15); color: var(--loss); }
+  .match .vs { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .match .score { font-weight: 800; font-size: 17px; }
+  .match .when { color: var(--muted); font-size: 12px; }
+  .match .body { display: none; padding: 0 12px 12px; }
+  .match.open .body { display: block; }
+  .match h3 { font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+  .note { background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+    padding: 12px 14px; border-radius: 10px; color: var(--text); font-size: 14px; margin: 14px 0; }
+  .err { border-left-color: var(--loss); }
+  .muted { color: var(--muted); }
+  .cmp td:nth-child(2), .cmp th:nth-child(2) { text-align: center; color: var(--muted); }
+  .cmp td.best { color: var(--win); font-weight: 800; }
+  .spin { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent);
+    border-radius: 50%; animation: r 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  details { margin-top: 24px; color: var(--muted); font-size: 13px; }
+  pre { background: #070c16; padding: 12px; border-radius: 10px; overflow: auto; max-height: 320px; font-size: 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#/">CHEL<span>ZONE</span></a>
+    <nav>
+      <a href="#/" id="nav-home">Recherche</a>
+      <a href="#/comparer" id="nav-cmp">Comparer</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.</footer>
+
+<script>
+// =====================================================================
+//  CONFIGURATION — la seule chose à changer
+// =====================================================================
+const CONFIG = {
+  API_BASE: "https://chelzone.dompierrekevin70.workers.dev",   // adresse de ton Worker Cloudflare
+  PLATFORM: "common-gen5"
+};
+
+// =====================================================================
+//  OUTILS
+// =====================================================================
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+// Retourne la première clé qui existe dans l'objet (les noms de champs d'EA varient).
+const pick = (o, keys, def = "") => { if (!o) return def; for (const k of keys) if (o[k] !== undefined && o[k] !== null && o[k] !== "") return o[k]; return def; };
+const fmt = (v, d = 0) => (v === "" || v === undefined || v === null) ? "–" : (d ? num(v).toFixed(d) : String(v));
+const POS = { center:"C", leftWing:"AG", rightWing:"AD", defenseMen:"D", leftDefense:"DG", rightDefense:"DD", goalie:"G", "0":"G","1":"DD","2":"DG","3":"AD","4":"AG","5":"C" };
+const pos = p => POS[p] || (p ? String(p).slice(0, 3).toUpperCase() : "–");
+const loading = t => `<p class="muted"><span class="spin"></span>${esc(t)}</p>`;
+const errorBox = e => `<div class="note err"><b>Impossible de charger les données.</b><br>${esc(e.message || e)}</div>`;
+
+async function api(route, params) {
+  const url = new URL(CONFIG.API_BASE.replace(/\/+$/, "") + "/api/" + route);
+  url.searchParams.set("platform", CONFIG.PLATFORM);
+  for (const [k, v] of Object.entries(params || {})) url.searchParams.set(k, v);
+  const res = await fetch(url);
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const st = data && data.eaStatus ? " (EA : " + data.eaStatus + ")" : "";
+    throw new Error(((data && data.error) || ("Erreur " + res.status)) + st);
+  }
+  return data;
+}
+
+// Transforme la réponse de recherche d'EA en liste simple.
+function clubList(data) {
+  if (!data) return [];
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  return arr.filter(c => c && typeof c === "object" && (c.clubId || c.name)).map(c => {
+    const w = num(pick(c, ["wins"])), l = num(pick(c, ["losses"])), otl = num(pick(c, ["otl"])), t = num(pick(c, ["ties"]));
+    const gp = num(pick(c, ["gamesPlayed", "totalGames"])) || (w + l + otl + t);
+    const gf = num(pick(c, ["goals", "goalsFor"])), ga = num(pick(c, ["goalsAgainst"]));
+    return { id: String(pick(c, ["clubId"], pick(c.clubInfo, ["clubId"]))), name: pick(c, ["name"], pick(c.clubInfo, ["name"], "?")),
+      w, l, otl, gp, gf, ga, diff: gf - ga, winPct: gp ? (w / gp * 100) : 0,
+      gfpg: gp ? gf / gp : 0, gapg: gp ? ga / gp : 0,
+      division: pick(c, ["currentDivision", "division"]), points: pick(c, ["points", "rankingPoints"]),
+      rank: pick(c, ["rank"]), raw: c };
+  });
+}
+const clubLink = c => "#/club/" + encodeURIComponent(c.id) + "/" + encodeURIComponent(c.name);
+
+// =====================================================================
+//  PAGE : RECHERCHE
+// =====================================================================
+function viewHome() {
+  app.innerHTML = `
+    <h1>Trouve un club EASHL</h1>
+    <p class="sub">Fiche, alignement, stats des joueurs et derniers matchs de n'importe quel club World of Chel.</p>
+    ${setupNote()}
+    <form class="search" id="f">
+      <input type="text" id="q" placeholder="Nom du club…" autocomplete="off" maxlength="40">
+      <button>Chercher</button>
+    </form>
+    <div id="out"></div>`;
+  const f = document.getElementById("f"), q = document.getElementById("q"), out = document.getElementById("out");
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const name = q.value.trim();
+    if (name.length < 2) { out.innerHTML = `<p class="muted">Écris au moins 2 lettres.</p>`; return; }
+    out.innerHTML = loading("Recherche en cours…");
+    try {
+      const clubs = clubList(await api("clubs/search", { clubName: name }));
+      if (!clubs.length) { out.innerHTML = `<p class="muted">Aucun club trouvé pour « ${esc(name)} ».</p>`; return; }
+      out.innerHTML = `<div class="grid">` + clubs.map(c => `
+        <a class="card" href="${clubLink(c)}">
+          <div class="name">${esc(c.name)}</div>
+          <div class="meta">${c.w}-${c.l}-${c.otl} · ${c.gp} PJ${c.division !== "" ? " · Div. " + esc(c.division) : ""}</div>
+        </a>`).join("") + `</div>`;
+    } catch (err) { out.innerHTML = errorBox(err); }
+  };
+  q.focus();
+}
+function setupNote() {
+  return CONFIG.API_BASE.includes("TON-WORKER")
+    ? `<div class="note"><b>Configuration à faire :</b> remplace <code>TON-WORKER</code> dans <code>CONFIG.API_BASE</code> (en haut du script) par l'adresse de ton Worker Cloudflare.</div>` : "";
+}
+
+// =====================================================================
+//  PAGE : CLUB
+// =====================================================================
+const SK_COLS = [
+  ["name", "Joueur", 0], ["pos", "Pos", 0], ["gp", "PJ", 0], ["g", "B", 0], ["a", "A", 0], ["pts", "PTS", 0],
+  ["ppg", "PTS/PJ", 2], ["pm", "+/-", 0], ["pim", "PUN", 0], ["shots", "Tirs", 0], ["hits", "MÉ", 0], ["passPct", "% Passe", 1]
+];
+const GL_COLS = [["name", "Gardien", 0], ["gp", "PJ", 0], ["w", "V", 0], ["l", "D", 0], ["svPct", "% Arr.", 3], ["gaa", "Moy.", 2], ["so", "BL", 0]];
+
+function memberRows(data) {
+  const list = (data && (data.members || data)) || [];
+  const arr = Array.isArray(list) ? list : Object.values(list);
+  const sk = [], gl = [];
+  for (const m of arr) {
+    if (!m || typeof m !== "object") continue;
+    const name = pick(m, ["name", "playername", "skplayername"], "?");
+    const skgp = num(pick(m, ["skgp"])), glgp = num(pick(m, ["glgp"]));
+    const gp = skgp || (glgp ? 0 : num(pick(m, ["gamesplayed", "gamesPlayed"])));
+    if (gp > 0) {
+      const g = num(pick(m, ["goals", "skgoals"])), a = num(pick(m, ["assists", "skassists"]));
+      const pts = num(pick(m, ["points", "skpoints"])) || g + a;
+      sk.push({ name, pos: pos(pick(m, ["favoritePosition", "position"])), gp, g, a, pts, ppg: gp ? pts / gp : 0,
+        pm: num(pick(m, ["plusmin", "skplusmin"])), pim: num(pick(m, ["pim", "skpim"])),
+        shots: num(pick(m, ["shots", "skshots"])), hits: num(pick(m, ["hits", "skhits"])),
+        passPct: num(pick(m, ["passpct", "skpasspct"])) });
+    }
+    if (glgp > 0) {
+      gl.push({ name, gp: glgp, w: num(pick(m, ["glwins"])), l: num(pick(m, ["gllosses"])),
+        svPct: num(pick(m, ["glsavepct"])), gaa: num(pick(m, ["glgaa"])), so: num(pick(m, ["glso"])) });
+    }
+  }
+  return { sk, gl };
+}
+
+function table(cols, rows, sortKey, id) {
+  const sorted = [...rows].sort((x, y) => typeof x[sortKey] === "string" ? String(x[sortKey]).localeCompare(y[sortKey]) : y[sortKey] - x[sortKey]);
+  return `<div class="wrap"><table data-id="${id}"><thead><tr>` +
+    cols.map(c => `<th data-k="${c[0]}" class="${c[0] === sortKey ? "sorted" : ""}">${c[1]}</th>`).join("") +
+    `</tr></thead><tbody>` +
+    sorted.map(r => `<tr>` + cols.map(c => `<td>${typeof r[c[0]] === "string" ? esc(r[c[0]]) : fmt(r[c[0]], c[2])}</td>`).join("") + `</tr>`).join("") +
+    `</tbody></table></div>`;
+}
+function mountTable(el, cols, rows, defKey, id) {
+  let key = defKey;
+  const draw = () => {
+    el.innerHTML = rows.length ? table(cols, rows, key, id) : `<p class="muted">Aucune donnée.</p>`;
+    el.querySelectorAll("th").forEach(th => th.onclick = () => { key = th.dataset.k; draw(); });
+  };
+  draw();
+}
+
+const MATCH_TYPES = [["gameType5", "Saison"], ["gameType10", "Séries"], ["club_private", "Privés"]];
+
+function matchPlayers(players) {
+  const rows = Object.values(players || {}).filter(p => p && typeof p === "object");
+  if (!rows.length) return `<p class="muted">Détails indisponibles.</p>`;
+  return `<div class="wrap"><table><thead><tr><th>Joueur</th><th>Pos</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>Tirs</th><th>MÉ</th><th>Arr.</th></tr></thead><tbody>` +
+    rows.map(p => {
+      const g = num(pick(p, ["skgoals"])), a = num(pick(p, ["skassists"]));
+      const isG = pos(pick(p, ["position"])) === "G";
+      return `<tr><td>${esc(pick(p, ["playername", "name"], "?"))}</td><td>${pos(pick(p, ["position"]))}</td><td>${g}</td><td>${a}</td><td>${g + a}</td>
+        <td>${fmt(pick(p, ["skplusmin"]))}</td><td>${fmt(pick(p, ["skshots"]))}</td><td>${fmt(pick(p, ["skhits"]))}</td>
+        <td>${isG ? fmt(pick(p, ["glsaves"])) + "/" + fmt(pick(p, ["glshots"])) : "–"}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+}
+
+function matchCard(m, clubId) {
+  const clubs = m.clubs || {};
+  const me = clubs[clubId] || {};
+  const oppId = String(pick(me, ["opponentClubId"], Object.keys(clubs).find(k => k !== clubId) || ""));
+  const opp = clubs[oppId] || {};
+  const myScore = num(pick(me, ["score", "goals"])), oppScore = num(pick(opp, ["score", "goals"]));
+  const res = myScore > oppScore ? "W" : "L";
+  const oppName = pick(opp.details, ["name"], "Adversaire");
+  const myName = pick(me.details, ["name"], "Club");
+  const ts = num(pick(m, ["timestamp"]));
+  const when = ts ? new Date(ts * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  const players = m.players || {};
+  return `<div class="match">
+    <div class="head">
+      <div class="badge ${res}">${res === "W" ? "V" : "D"}</div>
+      <div class="vs">vs ${oppId ? `<a href="#/club/${encodeURIComponent(oppId)}/${encodeURIComponent(oppName)}" onclick="event.stopPropagation()">${esc(oppName)}</a>` : esc(oppName)}
+        <div class="when">${esc(when)} · Tirs ${fmt(pick(me, ["shots"]))}-${fmt(pick(opp, ["shots"]))}</div></div>
+      <div class="score">${myScore}–${oppScore}</div>
+    </div>
+    <div class="body">
+      <h3>${esc(myName)}</h3>${matchPlayers(players[clubId])}
+      <h3>${esc(oppName)}</h3>${matchPlayers(players[oppId])}
+    </div>
+  </div>`;
+}
+
+async function viewClub(id, name) {
+  app.innerHTML = `<h1>${esc(name || "Club")}</h1><p class="sub">Club n° ${esc(id)}</p>
+    <div id="rec">${loading("Chargement de la fiche…")}</div>
+    <h2>Derniers matchs</h2>
+    <div class="tabs" id="tabs">${MATCH_TYPES.map((t, i) => `<button data-t="${t[0]}" class="${i ? "" : "on"}">${t[1]}</button>`).join("")}</div>
+    <div id="matches"></div>
+    <h2>Patineurs</h2><div id="sk">${loading("Chargement des joueurs…")}</div>
+    <h2>Gardiens</h2><div id="gl"></div>
+    <details><summary>Données brutes (pour déboguer)</summary><pre id="raw"></pre></details>`;
+  const raw = {};
+  const showRaw = () => { const el = document.getElementById("raw"); if (el) el.textContent = JSON.stringify(raw, null, 1).slice(0, 20000); };
+
+  // Fiche du club (via la recherche par nom, puis on garde le bon numéro de club)
+  (async () => {
+    const rec = document.getElementById("rec");
+    try {
+      const found = name ? clubList(await api("clubs/search", { clubName: name })) : [];
+      const c = found.find(x => x.id === String(id));
+      if (!c) { rec.innerHTML = `<p class="muted">Fiche indisponible pour ce club.</p>`; return; }
+      raw.club = c.raw; showRaw();
+      const tiles = [["Fiche", `${c.w}-${c.l}-${c.otl}`], ["PJ", c.gp], ["% Vict.", c.winPct.toFixed(1)], ["Buts pour", c.gf],
+        ["Buts contre", c.ga], ["Diff.", (c.diff > 0 ? "+" : "") + c.diff], ["Division", c.division === "" ? "–" : c.division], ["Points", c.points === "" ? "–" : c.points]];
+      rec.innerHTML = `<div class="tiles">` + tiles.map(t => `<div class="tile"><div class="v">${esc(t[1])}</div><div class="l">${t[0]}</div></div>`).join("") +
+        `</div><p style="margin-top:12px"><a href="#/comparer/${encodeURIComponent(c.name)}"><button class="ghost">Comparer avec un autre club</button></a></p>`;
+    } catch (err) { rec.innerHTML = errorBox(err); }
+  })();
+
+  // Joueurs
+  (async () => {
+    try {
+      const data = await api("members/stats", { clubId: id });
+      raw.membres = (data && data.members ? data.members.slice(0, 2) : data); showRaw();
+      const { sk, gl } = memberRows(data);
+      mountTable(document.getElementById("sk"), SK_COLS, sk, "pts", "sk");
+      mountTable(document.getElementById("gl"), GL_COLS, gl, "gp", "gl");
+    } catch (err) { document.getElementById("sk").innerHTML = errorBox(err); }
+  })();
+
+  // Matchs
+  const box = document.getElementById("matches");
+  const loadMatches = async type => {
+    box.innerHTML = loading("Chargement des matchs…");
+    try {
+      const data = await api("clubs/matches", { clubIds: id, matchType: type });
+      const list = Array.isArray(data) ? data : [];
+      if (list[0]) { raw.match = list[0]; showRaw(); }
+      box.innerHTML = list.length ? list.map(m => matchCard(m, String(id))).join("") : `<p class="muted">Aucun match récent dans cette catégorie.</p>`;
+      box.querySelectorAll(".match .head").forEach(h => h.onclick = () => h.parentElement.classList.toggle("open"));
+    } catch (err) { box.innerHTML = errorBox(err); }
+  };
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); loadMatches(b.dataset.t);
+  });
+  loadMatches(MATCH_TYPES[0][0]);
+}
+
+// =====================================================================
+//  PAGE : COMPARER
+// =====================================================================
+function viewCompare(preA) {
+  app.innerHTML = `<h1>Comparer deux clubs</h1><p class="sub">Écris le nom exact de chaque club.</p>
+    <form id="f">
+      <div class="search" style="margin-bottom:8px"><input type="text" id="a" placeholder="Club A" value="${esc(preA || "")}" maxlength="40"></div>
+      <div class="search"><input type="text" id="b" placeholder="Club B" maxlength="40"><button>Comparer</button></div>
+    </form><div id="out"></div>`;
+  const out = document.getElementById("out");
+  const best = (name, list) => list.find(c => c.name.toLowerCase() === name.toLowerCase()) || list[0];
+  document.getElementById("f").onsubmit = async e => {
+    e.preventDefault();
+    const a = document.getElementById("a").value.trim(), b = document.getElementById("b").value.trim();
+    if (a.length < 2 || b.length < 2) { out.innerHTML = `<p class="muted">Écris les deux noms.</p>`; return; }
+    out.innerHTML = loading("Comparaison en cours…");
+    try {
+      const [ra, rb] = await Promise.all([api("clubs/search", { clubName: a }), api("clubs/search", { clubName: b })]);
+      const ca = best(a, clubList(ra)), cb = best(b, clubList(rb));
+      if (!ca || !cb) { out.innerHTML = `<p class="muted">Club introuvable : ${esc(!ca ? a : b)}.</p>`; return; }
+      // [libellé, clé, décimales, plus bas = meilleur]
+      const rows = [["Parties jouées", "gp", 0], ["Victoires", "w", 0], ["Défaites", "l", 0, true], ["Déf. en prol.", "otl", 0, true],
+        ["% Victoires", "winPct", 1], ["Buts pour", "gf", 0], ["Buts contre", "ga", 0, true], ["Différentiel", "diff", 0],
+        ["Buts pour / PJ", "gfpg", 2], ["Buts contre / PJ", "gapg", 2, true]];
+      out.innerHTML = `<div class="wrap" style="margin-top:16px"><table class="cmp"><thead><tr>
+        <th><a href="${clubLink(ca)}">${esc(ca.name)}</a></th><th></th><th><a href="${clubLink(cb)}">${esc(cb.name)}</a></th></tr></thead><tbody>` +
+        rows.map(r => {
+          const x = ca[r[1]], y = cb[r[1]], aWin = r[3] ? x < y : x > y, bWin = r[3] ? y < x : y > x;
+          return `<tr><td class="${aWin ? "best" : ""}">${fmt(x, r[2])}</td><td>${r[0]}</td><td class="${bWin ? "best" : ""}">${fmt(y, r[2])}</td></tr>`;
+        }).join("") + `</tbody></table></div>`;
+    } catch (err) { out.innerHTML = errorBox(err); }
+  };
+}
+
+// =====================================================================
+//  NAVIGATION
+// =====================================================================
+function router() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  document.getElementById("nav-home").classList.toggle("on", parts[0] !== "comparer");
+  document.getElementById("nav-cmp").classList.toggle("on", parts[0] === "comparer");
+  window.scrollTo(0, 0);
+  if (parts[0] === "club" && parts[1]) viewClub(parts[1], parts.slice(2).join("/"));
+  else if (parts[0] === "comparer") viewCompare(parts[1]);
+  else viewHome();
+}
+window.addEventListener("hashchange", router);
+router();
+</script>
+</body>
+</html>

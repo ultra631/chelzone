@@ -6,6 +6,10 @@
 <title>ChelZone — Stats EASHL / World of Chel</title>
 <meta name="description" content="Stats de clubs et de joueurs EASHL / World of Chel : fiches, matchs, historique, classements et ligues.">
 <meta name="theme-color" content="#0a0f1c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ChelZone">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChelZone">
 <meta property="og:title" content="ChelZone — Stats EASHL / World of Chel">
@@ -44,6 +48,8 @@
   .logo img { width: 44px; height: 44px; flex: none; display: block; }
   nav { margin-left: auto; display: flex; gap: 18px; }
   nav a[hidden] { display: none; }
+  #nav-lang { border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 13px; align-self: center; color: var(--text); }
+  #nav-lang:hover { border-color: var(--muted); }
   nav a { color: var(--muted); font-weight: 600; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
   nav a:hover { text-decoration: none; color: var(--text); }
   nav a.on { color: var(--text); border-bottom-color: var(--red); }
@@ -279,11 +285,13 @@
       <a href="#/classement" id="nav-rank">Classement</a>
       <a href="#/ligues" id="nav-lg">Ligues</a>
       <a href="#/comparer" id="nav-cmp">Comparer</a>
+      <a href="#" id="nav-lang" translate="no" role="button"></a>
     </nav>
   </div>
 </header>
 <main id="app"></main>
-<footer>Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.</footer>
+<footer><span id="foot">Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.</span>
+  <div><button class="ghost" id="install" hidden style="margin-top:12px">Installer l'application</button></div></footer>
 <div id="toast"></div><div id="tip" role="status"></div>
 
 <script>
@@ -312,14 +320,15 @@ const POS = { center:"C", leftWing:"AG", rightWing:"AD", defenseMen:"D", leftDef
 const pos = p => POS[p] || (p ? String(p).slice(0, 3).toUpperCase() : "–");
 const loading = t => `<p class="muted"><span class="spin"></span>${esc(t)}</p>`;
 const errorBox = e => `<div class="note err"><b>Les données ne se chargent pas.</b><br>${esc(e.message || e)}<br><span class="muted small">Recharge la page dans une minute. Si ça continue, EA est peut-être en panne.</span></div>`;
-const dateFr = ts => ts ? new Date(ts * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-const dayFr = ts => ts ? new Date(ts * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "short" }) : "";
+const dateFr = ts => ts ? new Date(ts * 1000).toLocaleDateString(LOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+const dayFr = ts => ts ? new Date(ts * 1000).toLocaleDateString(LOC, { day: "numeric", month: "short" }) : "";
 const tiles = arr => `<div class="tiles">` + arr.map(t => `<div class="tile"><div class="v">${esc(t[1])}</div><div class="l">${t[0]}</div></div>`).join("") + `</div>`;
 
+const setTitle = t => { document.title = (t ? trExact(t) + " — " : "") + "ChelZone"; };
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1800); }
 async function copyLink(url) {
   try { await navigator.clipboard.writeText(url); toast("Lien copié"); }
-  catch (e) { window.prompt("Copie ce lien :", url); }
+  catch (e) { window.prompt(trExact("Copie ce lien :"), url); }
 }
 
 // Infobulle des graphiques : tout élément avec data-tip.
@@ -341,6 +350,237 @@ const store = {
   get(k, def) { try { const v = JSON.parse(localStorage.getItem("cz_" + k)); return v ?? def; } catch (e) { return def; } },
   set(k, v) { try { localStorage.setItem("cz_" + k, JSON.stringify(v)); } catch (e) {} }
 };
+// =====================================================================
+//  LANGUE : français ou anglais
+//  Le site est écrit en français. En mode anglais, chaque texte affiché est
+//  remplacé par sa traduction (table EN + règles EN_RULES) au moment où il apparaît.
+// =====================================================================
+const LANG = (() => { const v = store.get("lang", null); if (v === "fr" || v === "en") return v; return String(navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en"; })();
+const LOC = LANG === "fr" ? "fr-CA" : "en-CA";
+document.documentElement.lang = LANG;
+const EN = {
+  // Menu, accueil
+  "Recherche": "Search", "Mon club": "My club", "Classement": "Rankings", "Ligues": "Leagues", "Comparer": "Compare", "ChelZone, accueil": "ChelZone, home",
+  "Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.": "Independent site, not affiliated with Electronic Arts. Public EASHL data.",
+  "Installer l'application": "Install the app",
+  "Stats EASHL / World of Chel": "EASHL / World of Chel stats",
+  "Trouve n'importe quel club de Chel": "Find any Chel club",
+  "Fiches, joueurs, matchs détaillés et historique EASHL.": "EASHL records, players, detailed games and history.",
+  "Club": "Club", "Joueur": "Player", "Chercher": "Search", "Nom du club": "Club name", "Gamertag du joueur": "Player gamertag",
+  "Écris au moins 2 lettres.": "Type at least 2 letters.", "Recherche en cours…": "Searching…", "Recherche…": "Searching…",
+  "Mes clubs": "My clubs", "Consultés récemment": "Recently viewed", "Mon joueur": "My player", "Mon joueur :": "My player:",
+  "Meilleurs clubs de la saison": "Top clubs this season", "Voir le classement complet": "See the full rankings",
+  "Les plus consultés": "Most viewed", "Derniers matchs enregistrés": "Latest recorded games",
+  "Chargement de ton club…": "Loading your club…", "Ses derniers matchs": "Latest games", "Ouvrir la page du club": "Open the club page",
+  "Fiche": "Record", "Division": "Division", "Points de classement": "Ranking points", "Saison en cours": "Current season", "Points de saison": "Season points",
+  "Voir sa fiche et ses matchs": "See profile and games", "Vu avec": "Seen with",
+  "EA ne dit pas dans quel club joue un joueur. Le lien vers son club apparaît une fois qu'un de ses matchs a été enregistré sur ChelZone.": "EA does not say which club a player is on. The link to their club appears once one of their games has been recorded on ChelZone.",
+  // Erreurs et chargement
+  "Les données ne se chargent pas.": "The data won't load.",
+  "Recharge la page dans une minute. Si ça continue, EA est peut-être en panne.": "Reload the page in a minute. If it keeps happening, EA may be down.",
+  "Chargement…": "Loading…", "Chargement du club…": "Loading club…", "Chargement de la fiche…": "Loading record…", "Chargement des joueurs…": "Loading players…",
+  "Chargement des matchs…": "Loading games…", "Chargement des stats…": "Loading stats…", "Chargement du classement…": "Loading rankings…",
+  "Chargement des ligues…": "Loading leagues…", "Chargement de la ligue…": "Loading league…", "Comparaison en cours…": "Comparing…",
+  "Lien copié": "Link copied", "Copie ce lien :": "Copy this link:",
+  // Club
+  "Victoires": "Wins", "Défaites": "Losses", "Déf. prol.": "OT losses", "% vict.": "Win %", "Buts pour": "Goals for", "Buts contre": "Goals against", "Diff.": "Diff.", "Points": "Points",
+  "Définir comme mon club": "Set as my club", "✓ C'est mon club": "✓ This is my club", "☆ Ajouter à mes clubs": "☆ Add to my clubs", "★ Dans mes clubs": "★ In my clubs",
+  "Copier le lien": "Copy link", "Comparer à un autre club": "Compare with another club",
+  "Ton club est enregistré": "Your club is saved", "Club retiré": "Club removed",
+  "Joueurs": "Players", "Matchs": "Games",
+  "Aperçu": "Overview", "Déf. en prolongation": "Overtime losses",
+  "Du premier match de la saison au plus récent. Une victoire vaut 2 points, une défaite en prolongation 1 point.": "From the first game of the season to the latest. A win is worth 2 points, an overtime loss 1 point.",
+  "La saison vient de commencer : aucun match joué pour l'instant.": "The season has just started: no games played yet.",
+  "Matchs joués": "Games played",
+  "Analyse ChelZone": "ChelZone insights",
+  "Le club domine au pointage": "The club dominates on the scoreboard", "Le club marque plus qu'il n'accorde": "The club scores more than it allows",
+  "Le club accorde plus de buts qu'il n'en marque": "The club allows more goals than it scores", "Écart de buts par match": "Goal diff per game",
+  "% de tir": "Shooting %", "Le gardien principal donne une chance au club": "The main goalie gives the club a chance",
+  "Le gardien principal en arrache": "The main goalie is struggling", "% d'arrêts": "Save %",
+  "Le club protège bien la rondelle": "The club protects the puck well", "Le club perd trop souvent la rondelle": "The club turns the puck over too often",
+  "Récupérations par revirement": "Takeaways per giveaway", "Le club tire plus que ses adversaires": "The club outshoots its opponents",
+  "Le club se fait dominer aux tirs": "The club gets outshot", "Écart de tirs par match": "Shot diff per game",
+  "Le club est sur une lancée": "The club is on a roll", "Le club traverse une mauvaise passe": "The club is in a slump",
+  "Forme récente": "Recent form",
+  "Palmarès": "Honours", "Titres": "Titles", "Groupes de division gagnés": "Division groups won", "Titres de ligue": "League titles", "Coupes gagnées": "Cups won", "Finales de coupe jouées": "Cup finals played",
+  "Classement et division": "Ranking and division", "Saisons": "Seasons", "Division actuelle": "Current division", "Meilleure division": "Best division", "Meilleur total de points": "Best points",
+  "Maintiens en division": "Division holds", "Promotions": "Promotions", "Relégations": "Relegations", "Fiche de la saison précédente": "Last season record",
+  "Buts par match": "Goals per game", "Buts contre par match": "Goals against per game",
+  "EA n'a pas renvoyé la fiche de ce club. Les joueurs et les matchs restent disponibles dans les onglets.": "EA did not return this club's record. Players and games are still available in the tabs.",
+  "Patineurs": "Skaters", "Gardiens": "Goalies", "Patineur": "Skater", "Gardien": "Goalie",
+  "Stats de base": "Basic stats", "Stats avancées": "Advanced stats",
+  "BG : buts gagnants. AN : buts en avantage numérique. % MAJ : mises au jeu gagnées. Récup. : récupérations. Rev. : revirements. INT : interceptions. TB : tirs bloqués. TG : temps de glace en minutes.":
+    "GWG: game-winning goals. PPG: power-play goals. FO %: faceoffs won. TK: takeaways. GV: giveaways. INT: interceptions. BLK: blocked shots. TOI: time on ice in minutes.",
+  "Personne n'a encore joué à cette position.": "Nobody has played this position yet.",
+  "Saison": "Season", "Séries": "Playoffs", "Privés": "Private",
+  "Aucun match joué dans cette catégorie.": "No games played in this category.", "EA ne garde que les derniers matchs de chaque club.": "EA only keeps each club's latest games.",
+  "Voir plus de matchs": "Show more games",
+  // Match
+  "Comparaison": "Comparison", "Tirs": "Shots", "Mises en échec": "Hits", "Mises au jeu gagnées": "Faceoffs won", "Passes réussies": "Passes completed",
+  "Temps en zone offensive": "Time on attack", "Avantage numérique": "Power play", "Minutes de punition": "Penalty minutes",
+  "Étoiles du match, calculées par ChelZone": "Stars of the game, calculated by ChelZone", "Copier le lien du match": "Copy game link",
+  "EA n'a pas fourni le détail des joueurs pour ce match.": "EA did not provide player details for this game.",
+  "Abandon": "Forfeit", "A quitté": "Left", "Adversaire": "Opponent", "Victoire": "Win", "Défaite": "Loss",
+  // Abréviations des tableaux
+  "PJ": "GP", "PTS/PJ": "PTS/GP", "PUN": "PIM", "MÉ": "Hits", "% passe": "Pass %", "% tir": "Sh %", "% arr.": "Sv %", "Moy.": "GAA", "BL": "SO", "BC": "GA", "BP": "GF",
+  "MAJ": "FO", "Récup.": "TK", "Rev.": "GV", "TB": "BLK", "TG": "TOI", "BG": "GWG", "AN": "PPG", "% MAJ": "FO %", "TG/match": "TOI/GP", "Rés.": "Res.", "Rang": "Rank",
+  "Cote": "Rating", "% AN": "PP %", "% DN": "PK %", "BP/match": "GF/GP", "BC/match": "GA/GP", "Tirs/match": "Shots/GP", "Arrêts": "Saves", "Passes": "Assists",
+  "AG": "LW", "AD": "RW", "Date": "Date", "Type": "Type",
+  // Joueur
+  "Joueur de": "Player for", "C'est moi": "That's me", "✓ C'est moi": "✓ That's me", "Ton joueur est enregistré": "Your player is saved", "Joueur retiré": "Player removed",
+  "Nom du joueur": "Player name", "Position préférée": "Favourite position", "Parties jouées": "Games played", "Parties": "Games", "Buts": "Goals",
+  "Points par match": "Points per game", "Punitions": "Penalty min.", "% de passe": "Pass %", "Défaites en prolongation": "Overtime losses",
+  "Moyenne": "GAA", "Blanchissages": "Shutouts", "Buts accordés": "Goals against", "Tirs reçus": "Shots against",
+  "Ce joueur n'est pas un membre actuel du club (invité ou ancien membre). Ses matchs enregistrés sont plus bas.": "This player is not a current member of the club (guest or former member). Their recorded games are below.",
+  "Attaque": "Offence", "Buts gagnants": "Game-winning goals", "Buts en avantage numérique": "Power-play goals", "Buts en désavantage numérique": "Short-handed goals",
+  "Tours du chapeau": "Hat tricks", "Buts en échappée": "Breakaway goals", "Tirs par match": "Shots per game", "% de tirs cadrés": "Shots on net %", "Déviations": "Deflections",
+  "Jeu": "Play", "Récupérations": "Takeaways", "Revirements": "Giveaways", "Interceptions": "Interceptions", "Tirs bloqués": "Blocked shots", "Feintes réussies": "Dekes made",
+  "Punitions provoquées": "Penalties drawn", "Avec le club": "With the club", "Fiche de ses matchs": "Record in their games", "% de victoires comme patineur": "Win % as a skater",
+  "Temps de glace par match": "Time on ice per game", "Matchs quittés avant la fin": "Games left early",
+  "Détail du gardien": "Goalie details", "Fiche comme gardien": "Record as goalie", "Arrêts sur échappée": "Breakaway saves", "Tirs de pénalité arrêtés": "Penalty shots saved",
+  "Périodes blanchies": "Shutout periods", "Harponnages": "Poke checks",
+  "Arrêts et buts accordés par match": "Saves and goals against per game", "Ses matchs avec ce club": "Games with this club",
+  "Aucun match enregistré pour ce joueur avec ce club.": "No recorded games for this player with this club.",
+  // Classement
+  "Les 100 meilleurs clubs selon EA.": "The top 100 clubs according to EA.", "Les meilleurs joueurs parmi les matchs enregistrés par ChelZone.": "The best players among the games recorded by ChelZone.",
+  "Classement de saison": "Season rankings", "Cote des clubs": "Club rating",
+  "Classé selon la cote du club, calculée par EA à partir des résultats.": "Ranked by club rating, calculated by EA from results.",
+  "Classé selon les points de classement accumulés au fil des saisons.": "Ranked by ranking points earned over the seasons.",
+  "EA n'a pas renvoyé de classement pour le moment.": "EA has not returned any rankings for now.",
+  "Le classement des joueurs demande la base de données du Worker.": "Player rankings require the Worker database.",
+  "Pas encore assez de matchs enregistrés.": "Not enough recorded games yet.",
+  "Pas encore assez de matchs enregistrés. Le classement se remplit à mesure que des clubs sont consultés.": "Not enough recorded games yet. The rankings fill up as clubs are viewed.",
+  // Comparer
+  "Comparer deux clubs": "Compare two clubs", "Écris le nom exact de chaque club.": "Type the exact name of each club.", "Premier club": "First club", "Deuxième club": "Second club",
+  "Écris le nom des deux clubs.": "Type both club names.", "% de victoires": "Win %", "Différentiel": "Goal diff", "Buts pour par match": "Goals for per game",
+  "En vert, le club qui a l'avantage sur chaque ligne.": "In green, the club with the edge on each line.",
+  "Face-à-face": "Head-to-head", "Aucun match enregistré entre ces deux clubs pour l'instant.": "No recorded games between these two clubs yet.",
+  // Ligues
+  "Le classement, les meneurs et les résultats de chaque ligue se calculent tout seuls à partir des matchs de ses clubs.": "Each league's standings, leaders and results are calculated automatically from its clubs' games.",
+  "Aucune ligue pour l'instant.": "No leagues yet.", "La création de ligues est fermée pour l'instant.": "League creation is closed for now.",
+  "La création de ligues est fermée au public pour l'instant.": "League creation is closed to the public for now.",
+  "Les ligues demandent la base de données du Worker (liaison D1 nommée DB).": "Leagues require the Worker database (D1 binding named DB).",
+  "Meneurs": "Leaders", "Classement mis à jour": "Standings updated", "Modifier la ligue": "Edit league", "Créer une ligue": "Create a league",
+  "2 points par victoire, 1 point par défaite en prolongation. Seuls les matchs entre deux clubs de la ligue comptent.": "2 points per win, 1 point per overtime loss. Only games between two clubs in the league count.",
+  "2 points par victoire, 1 point par défaite en prolongation. Seuls les matchs entre deux clubs de la ligue comptent. Aucun match enregistré pour l'instant : ils apparaîtront après les prochaines parties.":
+    "2 points per win, 1 point per overtime loss. Only games between two clubs in the league count. No recorded games yet: they will appear after the next games.",
+  "Aucun match compté pour l'instant.": "No games counted yet.",
+  "Entre le code de modification choisi à la création.": "Enter the edit code chosen at creation.",
+  "Choisis les clubs. ChelZone suit ensuite leurs matchs et calcule le classement.": "Pick the clubs. ChelZone then tracks their games and calculates the standings.",
+  "Nom de la ligue": "League name", "Ex. Ligue du jeudi": "E.g. Thursday League", "Compter les matchs à partir du": "Count games starting from", "Types de matchs comptés": "Game types counted",
+  "Matchs privés (recommandé pour une ligue)": "Private games (recommended for a league)", "Matchs de saison": "Season games", "Matchs de séries": "Playoff games",
+  "Clubs de la ligue": "League clubs", "Aucun club ajouté. Cherche un club ci-dessous.": "No clubs added. Search for a club below.",
+  "Nom d'un club à ajouter": "Name of a club to add", "Ajouter": "Add", "Ajouté": "Added", "Retirer": "Remove", "Maximum de 32 clubs": "Maximum of 32 clubs",
+  "Code de modification": "Edit code", "Au moins 4 caractères, à garder pour toi": "At least 4 characters, keep it to yourself", "Le code choisi à la création": "The code chosen at creation",
+  "Ce code sert à modifier la ligue plus tard. Il ne peut pas être récupéré si tu l'oublies.": "This code is used to edit the league later. It cannot be recovered if you forget it.",
+  "Code administrateur": "Admin code", "Réservé à l'administrateur du site": "Reserved for the site administrator",
+  "Créer la ligue": "Create league", "Enregistrer": "Save", "Annuler": "Cancel", "Ligue créée": "League created", "Ligue enregistrée": "League saved",
+  // Alertes
+  "Alertes Discord": "Discord alerts",
+  "Un message arrive dans ton salon Discord après chaque match d'un club : pointage, tirs, meilleur marqueur et lien vers le match.": "A message lands in your Discord channel after each of a club's games: score, shots, top scorer and a link to the game.",
+  "Voir les alertes en place": "See current alerts", "Ajouter une alerte": "Add an alert", "Aucun club choisi. Cherche-le ci-dessous.": "No club selected. Search for it below.",
+  "Choisir": "Select", "Adresse du webhook Discord": "Discord webhook URL",
+  "Dans Discord : paramètres du salon, Intégrations, Webhooks, Nouveau webhook, puis Copier l'URL du webhook. Un message d'essai est envoyé pour confirmer.": "In Discord: channel settings, Integrations, Webhooks, New Webhook, then Copy Webhook URL. A test message is sent to confirm.",
+  "Ajouter l'alerte": "Add alert", "Aucune alerte en place.": "No alerts yet.", "Choisis d'abord un club.": "Select a club first.",
+  "Alerte retirée": "Alert removed", "Alerte ajoutée, message d'essai envoyé": "Alert added, test message sent",
+  // Messages du Worker
+  "Cette adresse n'est pas un webhook Discord valide": "This is not a valid Discord webhook URL", "Cette ligue n'existe pas": "This league does not exist",
+  "Choisis au moins un type de match": "Pick at least one game type", "Club invalide": "Invalid club", "Clubs invalides": "Invalid clubs", "Code administrateur invalide": "Invalid admin code",
+  "Demande illisible": "Unreadable request", "Discord a refusé le message d'essai. Vérifie l'adresse du webhook.": "Discord rejected the test message. Check the webhook URL.",
+  "EA a refusé la demande": "EA rejected the request", "EA ne répond pas (délai dépassé)": "EA is not responding (timed out)", "Historique indisponible": "History unavailable",
+  "L'alerte n'a pas pu être enregistrée": "The alert could not be saved", "La ligue n'a pas pu être enregistrée": "The league could not be saved",
+  "Le code de modification doit avoir au moins 4 caractères": "The edit code must be at least 4 characters", "Le nom de la ligue doit avoir au moins 3 caractères": "The league name must be at least 3 characters",
+  "Le nombre maximal de ligues est atteint": "The maximum number of leagues has been reached", "Les alertes demandent la base de données": "Alerts require the database",
+  "Les ligues demandent la base de données": "Leagues require the database", "Ligue indisponible": "League unavailable", "Ligue invalide": "Invalid league",
+  "Mauvais code de modification": "Wrong edit code", "Méthode non permise": "Method not allowed", "Route inconnue": "Unknown route", "Réponse EA illisible": "Unreadable EA response",
+  "Une ligue compte de 2 à 32 clubs": "A league has 2 to 32 clubs", "clubId invalide": "Invalid clubId", "matchType invalide": "Invalid matchType"
+};
+const plural = (n, one, many) => n + " " + (Number(n) === 1 ? one : many);
+const TYPE_EN = { "privés": "private", "saison": "season", "séries": "playoff" };
+// Phrases avec des nombres ou des noms : règles complètes (toute la phrase).
+const EN_RULES = [
+  [/^(\d+) victoires? sur les (\d+) derniers matchs\. La hauteur des barres montre l'écart de buts\. Le match le plus récent est à droite\.$/, (m, a, b) => `${plural(a, "win", "wins")} in the last ${b} games. Bar height shows the goal difference. The most recent game is on the right.`],
+  [/^(\d+) matchs? enregistrés? : (.+) (\d+) victoires?, (.+) (\d+)\.$/, (m, n, a, x, b, y) => `${plural(n, "game", "games")} recorded: ${a} ${plural(x, "win", "wins")}, ${b} ${y}.`],
+  [/^(\d+) matchs? enregistrés?(?: depuis le (.+))?\.$/, (m, n, d) => `${plural(n, "game", "games")} recorded${d ? " since " + d : ""}.`],
+  [/^(\d+) clubs? trouvés?$/, (m, n) => plural(n, "club", "clubs") + " found"],
+  [/^(\d+) clubs, matchs (.+) depuis le (.+)\. (\d+) matchs? comptés?\.$/, (m, n, t, d, c) => `${n} clubs, ${t.split(" et ").map(x => TYPE_EN[x] || x).join(" and ")} games since ${d}. ${plural(c, "game", "games")} counted.`],
+  [/^(\d+) joueurs? suivis?(?: depuis le (.+?))?\. Minimum de 3 matchs\. Seuls les matchs des clubs consultés sur ChelZone sont comptés : ce n'est pas un classement officiel d'EA\.$/,
+    (m, n, d) => `${plural(n, "player", "players")} tracked${d ? " since " + d : ""}. Minimum of 3 games. Only games from clubs viewed on ChelZone are counted: this is not an official EA ranking.`],
+  [/^Les (\d+) derniers matchs enregistrés, du plus ancien au plus récent\.$/, "The last $1 recorded games, oldest to newest."],
+  [/^Division (\S+), club nº (\d+)$/, "Division $1, club #$2"], [/^Club nº (\d+)$/, "Club #$1"], [/^club nº (\d+)$/, "club #$1"],
+  [/^(\d+) parties$/, (m, n) => plural(n, "game", "games")], [/^(\d+) visites?$/, (m, n) => plural(n, "view", "views")],
+  [/^Joueurs \((\d+)\)$/, "Players ($1)"], [/^Matchs \((\d+)\)$/, "Games ($1)"],
+  [/^(.+) est un marqueur d'élite$/, "$1 is an elite scorer"], [/^(.+) manque de finition$/, "$1 struggles to finish"],
+  [/^Victoires, (\d+) derniers matchs$/, "Wins, last $1 games"],
+  [/^Aucun club ne s'appelle « (.*) »\. Essaie avec moins de lettres\.$/, 'No club is named "$1". Try fewer letters.'], [/^Aucun club ne s'appelle « (.*) »\.$/, 'No club is named "$1".'],
+  [/^Aucun club trouvé pour « (.*) »\.$/, 'No club found for "$1".'], [/^Aucun joueur trouvé pour « (.*) »\. Vérifie le gamertag exact\.$/, 'No player found for "$1". Check the exact gamertag.'],
+  [/^V (\d+–\d+)$/, "W $1"], [/^D (\d+–\d+)$/, "L $1"],
+  [/^, (\d+) B, (\d+) A, (\d+) tirs$/, ", $1 G, $2 A, $3 shots"], [/^, (\d+) arrêts sur (\d+) tirs$/, ", $1 saves on $2 shots"], [/^, (\d+) tirs contre (\d+)$/, ", $1 shots to $2"],
+  [/^(.+) \(EA : (\d+)\)$/, (m, a, b) => (EN[a] || a) + " (EA: " + b + ")"], [/^Route inconnue : (.+)$/, "Unknown route: $1"],
+  [/^Erreur (\d+)$/, "Error $1"],
+  [/^(-?\d+(?:\.\d+)?) %$/, "$1%"], [/^(\d+\/\d+) \((\d+(?:\.\d+)?) %\)$/, "$1 ($2%)"], [/^(\d+-\d+) \((\d+(?:\.\d+)?) %\)$/, "$1 ($2%)"]
+];
+// Infobulles et descriptions (attributs) : remplacements de morceaux.
+const EN_SUB = [
+  [/(\d+(?:\.\d+)?) % des (\d+) matchs/g, "$1% of $2 games"],
+  [/(\d+) défaites? en prolongation/g, (m, n) => plural(n, "overtime loss", "overtime losses")], [/(\d+) défaites?/g, (m, n) => plural(n, "loss", "losses")], [/(\d+) victoires?/g, (m, n) => plural(n, "win", "wins")],
+  [/Défaite en prolongation/g, "Overtime loss"], [/Victoire/g, "Win"], [/Défaite/g, "Loss"],
+  [/Différentiel/g, "Goal diff"], [/Clique pour voir l'adversaire/g, "Click to see the opponent"], [/Match (\d+) de la saison/g, "Game $1 of the season"],
+  [/ contre /g, " vs "], [/Arrêts <b>/g, "Saves <b>"], [/Buts accordés <b>/g, "Goals against <b>"], [/Buts <b>/g, "Goals <b>"], [/Passes <b>/g, "Assists <b>"]
+];
+const L = (fr, en) => LANG === "en" ? en : fr;       // pour les rares textes dessinés (SVG) que le traducteur ne voit pas
+const trExact = t => (LANG === "en" && EN[t] !== undefined) ? EN[t] : t;
+function trString(text, isAttr) {
+  const core = text.trim();
+  if (!core) return null;
+  let out = EN[core];
+  if (out === undefined) {
+    out = core;
+    for (const [re, rp] of EN_RULES) out = out.replace(re, rp);
+    if (isAttr) for (const [re, rp] of EN_SUB) out = out.replace(re, rp);
+    if (out === core) return null;
+  }
+  return text.replace(core, () => out);
+}
+// Données venant d'EA (noms de clubs, gamertags) : jamais traduites.
+const NO_TR = 'a[href^="#/club/"], a[href^="#/joueur/"], a[href^="#/ligue/"], [translate="no"], .row:not(.kv) > .nm, .cn, .latest .t > span, .clubhead h1';
+const WLD = { V: "W", D: "L", DP: "OTL", B: "G" };
+function trNode(n) {
+  const el = n.parentElement;
+  if (!el || el.closest("svg, script, style") || el.matches(NO_TR)) return;
+  if (el.dataset && el.dataset.en) { if (n.nodeValue.trim() && n.nodeValue.trim() !== el.dataset.en) n.nodeValue = el.dataset.en; return; }   // traduction propre à cet endroit
+  const core = n.nodeValue.trim();
+  if (WLD[core]) {                                    // V / D / DP / B : seulement comme résultat ou en-tête de colonne
+    if ((core !== "B" && el.matches(".badge, .sp, .fc b")) || el.tagName === "TH") n.nodeValue = n.nodeValue.replace(core, WLD[core]);
+    return;
+  }
+  const out = trString(n.nodeValue);
+  if (out !== null && out !== n.nodeValue) n.nodeValue = out;
+}
+const TR_ATTRS = ["placeholder", "title", "aria-label", "data-tip"];
+function trAttr(el, a) { const v = el.getAttribute(a); if (!v) return; const out = trString(v, true); if (out !== null && out !== v) el.setAttribute(a, out); }
+function trTree(root) {
+  if (root.nodeType === 3) { trNode(root); return; }
+  if (root.nodeType !== 1) return;
+  for (const a of TR_ATTRS) if (root.hasAttribute(a)) trAttr(root, a);
+  root.querySelectorAll("[placeholder], [title], [aria-label], [data-tip]").forEach(el => { for (const a of TR_ATTRS) if (el.hasAttribute(a)) trAttr(el, a); });
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(trNode);
+}
+if (LANG === "en") {
+  new MutationObserver(muts => {
+    for (const m of muts) {
+      if (m.type === "childList") m.addedNodes.forEach(trTree);
+      else if (m.type === "characterData") trNode(m.target);
+      else if (m.type === "attributes") trAttr(m.target, m.attributeName);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
+  trTree(document.body);
+}
+(() => { const b = document.getElementById("nav-lang"); b.textContent = LANG === "fr" ? "EN" : "FR"; b.setAttribute("aria-label", LANG === "fr" ? "Switch to English" : "Passer au français");
+  b.onclick = e => { e.preventDefault(); store.set("lang", LANG === "fr" ? "en" : "fr"); location.reload(); }; })();
+
 const favs = () => store.get("favs", []);
 const isFav = id => favs().some(f => f.id === String(id));
 function toggleFav(id, name) {
@@ -469,6 +709,7 @@ const clubChip = c => `<a class="chip" href="${clubLink(c.id, c.name)}">${crest(
 //  PAGE : ACCUEIL / RECHERCHE
 // =====================================================================
 function viewHome() {
+  setTitle("Stats EASHL / World of Chel");
   let mode = store.get("mode", "club");
   const f = favs(), rec = store.get("recent", []);
   app.innerHTML = `
@@ -514,7 +755,9 @@ function viewHome() {
       } else {
         const data = await api("members/search", { memberName: text });
         const list = (data && data.members) || [];
-        out.innerHTML = list.length ? playerSearchCards(list)
+        let seen = [];
+        try { seen = ((await api("players/find", { name: text })) || {}).players || []; } catch (e) {}
+        out.innerHTML = list.length ? playerSearchCards(list, seen)
           : `<p class="muted" style="margin-top:14px">Aucun joueur trouvé pour « ${esc(text)} ». Vérifie le gamertag exact.</p>`;
       }
     } catch (err) { out.innerHTML = errorBox(err); }
@@ -526,7 +769,7 @@ function viewHome() {
   (async () => {
     const mc = store.get("myclub", null), mp = store.get("myplayer", null), el = $("mine");
     if (!el || (!mc && !mp)) return;
-    const playerChip = mp ? `<a class="chip" style="padding-left:14px" href="${playerLink(mp.clubId, mp.clubName, mp.gamertag)}">Mon joueur : ${esc(mp.gamertag)}</a>` : "";
+    const playerChip = mp ? `<a class="chip" style="padding-left:14px" href="${playerLink(mp.clubId, mp.clubName, mp.gamertag)}"><span>Mon joueur :</span><span translate="no">${esc(mp.gamertag)}</span></a>` : "";
     if (!mc) { el.innerHTML = `<h2>Mon joueur</h2><div class="chips">${playerChip}</div>`; return; }
     el.innerHTML = `<h2>Mon club</h2><div class="panel">${loading("Chargement de ton club…")}</div>`;
     const [st, hi] = await Promise.allSettled([api("clubs/seasonalStats", { clubIds: mc.id }), loadMatches(mc.id, "gameType5", 3, 0)]);
@@ -547,7 +790,7 @@ function viewHome() {
         <span class="nm">${esc(on)}</span><span class="ex">${esc(dayFr(num(m.timestamp)))}</span><span class="rec">${a}–${b}</span></a>`;
     }).join("");
     el.innerHTML = `<h2>Mon club</h2><div class="panel">
-      <a href="${clubLink(mc.id, mc.name)}" style="display:flex;align-items:center;gap:14px;color:var(--text)">${crest(mc.id, mc.name, 56)}<span style="font-family:var(--display);font-weight:800;font-size:32px;line-height:1.05">${esc(mc.name)}</span></a>
+      <a href="${clubLink(mc.id, mc.name)}" style="display:flex;align-items:center;gap:14px;color:var(--text)">${crest(mc.id, mc.name, 56)}<span translate="no" style="font-family:var(--display);font-weight:800;font-size:32px;line-height:1.05">${esc(mc.name)}</span></a>
       ${board}
       ${rows ? `<h3>Ses derniers matchs</h3><div class="rows" style="margin-top:0;box-shadow:none">${rows}</div>` : ""}
       <div class="actions"><a href="${clubLink(mc.id, mc.name)}"><button class="ghost">Ouvrir la page du club</button></a>${playerChip}</div></div>`;
@@ -570,7 +813,7 @@ function viewHome() {
       if (!$("lgs") || !d || !d.stored) return;
       const list = (d.leagues || []).slice(0, 8);
       if (!list.length) return;
-      $("lgs").innerHTML = `<h2>Ligues</h2><div class="chips">` + list.map(l => `<a class="chip" style="padding-left:14px" href="#/ligue/${enc(l.id)}">${esc(l.name)}<span class="muted" style="font-weight:400">${num(l.count)} clubs</span></a>`).join("") + `</div>`;
+      $("lgs").innerHTML = `<h2>Ligues</h2><div class="chips">` + list.map(l => `<a class="chip" style="padding-left:14px" href="#/ligue/${enc(l.id)}"><span translate="no">${esc(l.name)}</span><span class="muted" style="font-weight:400">${num(l.count)} clubs</span></a>`).join("") + `</div>`;
     } catch (e) {}
   })();
 
@@ -601,8 +844,11 @@ function latestRow(m) {
     <span class="t r"><span>${esc(bn)}</span>${crest(b, bn, 26)}</span></a>`;
 }
 
-function playerSearchCards(list) {
-  return list.map(m => {
+function playerSearchCards(list, seen) {
+  let anyUnknown = false;
+  const cards = list.map(m => {
+    const gt = String(pick(m, ["name"], "")), known = (seen || []).find(p => String(p.name).toLowerCase() === gt.toLowerCase());
+    if (!known) anyUnknown = true;
     const g = num(pick(m, ["skgoals", "goals"])), a = num(pick(m, ["skassists", "assists"]));
     const glgp = num(m.glgp), skgp = num(m.lwgp) + num(m.rwgp) + num(m.cgp) + num(m.dgp);
     const total = num(pick(m, ["gamesplayed"])) || (glgp + skgp);
@@ -614,12 +860,15 @@ function playerSearchCards(list) {
     const goalie = glgp ? `<h3>Gardien</h3>` + tiles([["Parties", glgp], ["Arrêts", saves], ["Buts contre", ga], ["Tirs reçus", saves + ga],
       ["% d'arrêts", (sv > 1 ? sv / 100 : sv).toFixed(3)], ["Moyenne", num(m.glgaa).toFixed(2)], ["Blanchissages", fmt(m.glso)]]) : "";
     return `<div class="pcard">
-      <div class="name">${esc(pick(m, ["name"], "?"))}</div>
-      <div class="facts" style="margin-top:6px">${proName ? `<span>Nom du joueur <b>${esc(proName)}</b></span>` : ""}<span>Position préférée <b>${pos(fav)}</b></span><span>Parties jouées <b>${total}</b></span>
+      <div class="name" translate="no">${esc(pick(m, ["name"], "?"))}</div>
+      <div class="facts" style="margin-top:6px">${proName ? `<span>Nom du joueur <b translate="no">${esc(proName)}</b></span>` : ""}<span>Position préférée <b>${pos(fav)}</b></span><span>Parties jouées <b>${total}</b></span>
         ${posList.map(p => `<span>${p[0]} <b>${num(p[1])}</b></span>`).join("")}</div>
       ${fav === "goalie" ? goalie + skater : skater + goalie}
+      ${known ? `<div class="actions"><a href="${playerLink(known.club_id, known.club, known.name)}"><button class="ghost">Voir sa fiche et ses matchs</button></a>
+        <a href="${clubLink(known.club_id, known.club)}" class="chip">${crest(known.club_id, known.club, 24)}<span>Vu avec</span><span translate="no">${esc(known.club || "")}</span></a></div>` : ""}
     </div>`;
-  }).join("") + `<p class="muted small">EA ne dit pas dans quel club joue un joueur trouvé par gamertag. Pour ses matchs, ouvre son club et clique sur son nom.</p>`;
+  }).join("");
+  return cards + (anyUnknown ? `<p class="muted small">EA ne dit pas dans quel club joue un joueur. Le lien vers son club apparaît une fois qu'un de ses matchs a été enregistré sur ChelZone.</p>` : "");
 }
 
 // =====================================================================
@@ -628,6 +877,10 @@ function playerSearchCards(list) {
 const SK_COLS = [
   ["name", "Joueur", 0], ["pos", "Pos", 0], ["gp", "PJ", 0], ["g", "B", 0], ["a", "A", 0], ["pts", "PTS", 0],
   ["ppg", "PTS/PJ", 2], ["pm", "+/-", 0], ["pim", "PUN", 0], ["shots", "Tirs", 0], ["hits", "MÉ", 0], ["passPct", "% passe", 1]
+];
+const SK_ADV = [
+  ["name", "Joueur", 0], ["pos", "Pos", 0], ["gp", "PJ", 0], ["gwg", "BG", 0], ["ppgl", "AN", 0], ["shotPct", "% tir", 1], ["fop", "% MAJ", 1],
+  ["take", "Récup.", 0], ["give", "Rev.", 0], ["intc", "INT", 0], ["bs", "TB", 0], ["toi", "TG/match", 0]
 ];
 const GL_COLS = [["name", "Gardien", 0], ["gp", "PJ", 0], ["w", "V", 0], ["l", "D", 0], ["svPct", "% arr.", 3], ["gaa", "Moy.", 2], ["so", "BL", 0]];
 
@@ -647,7 +900,10 @@ function memberRows(data) {
       sk.push({ name, pos: pos(pick(m, ["favoritePosition", "position"])), gp, g, a, pts, ppg: gp ? pts / gp : 0,
         pm: num(pick(m, ["plusmin", "skplusmin"])), pim: num(pick(m, ["pim", "skpim"])),
         shots: num(pick(m, ["shots", "skshots"])), hits: num(pick(m, ["hits", "skhits"])),
-        passPct: num(pick(m, ["passpct", "skpasspct"])), raw: m });
+        passPct: num(pick(m, ["passpct", "skpasspct"])),
+        gwg: num(pick(m, ["gwg", "skgwg"])), ppgl: num(pick(m, ["ppg", "skppg"])), shotPct: num(pick(m, ["shotpct", "skshotpct"])) || (num(pick(m, ["shots", "skshots"])) ? g / num(pick(m, ["shots", "skshots"])) * 100 : 0), fop: num(pick(m, ["fop", "skfop"])),
+        take: num(pick(m, ["takeaways", "sktakeaways"])), give: num(pick(m, ["giveaways", "skgiveaways"])), intc: num(pick(m, ["interceptions", "skinterceptions"])),
+        bs: num(pick(m, ["bs", "skbs"])), toi: gp ? Math.round(num(pick(m, ["sktoi", "toi"])) / gp) : 0, adv: m.takeaways !== undefined || m.sktakeaways !== undefined, raw: m });
     }
     if (glgp > 0) {
       const sv = num(pick(m, ["glsavepct"]));
@@ -765,13 +1021,13 @@ function matchCard(m, clubId, open) {
     </div>
     <div class="body">
       <h3>Comparaison</h3>
-      <div class="wrap"><table class="cmp"><thead><tr><th>${esc(myName)}</th><th></th><th>${esc(oppName)}</th></tr></thead><tbody>` +
+      <div class="wrap"><table class="cmp"><thead><tr><th translate="no">${esc(myName)}</th><th></th><th translate="no">${esc(oppName)}</th></tr></thead><tbody>` +
       rows.map(r => `<tr><td class="${r[1] > r[2] ? "best" : ""}">${esc(r[3] ?? r[1])}</td><td>${r[0]}</td><td class="${r[2] > r[1] ? "best" : ""}">${esc(r[4] ?? r[2])}</td></tr>`).join("") +
       `</tbody></table></div>
       ${stars.length ? `<h3>Étoiles du match, calculées par ChelZone</h3><div class="stars">` + stars.map((s, i) =>
-        `<div class="star"><b>${"★".repeat(3 - i)}</b>${esc(s.name)}<small>${esc(s.club)}, ${esc(s.line)}</small></div>`).join("") + `</div>` : ""}
-      <h3>${esc(myName)}</h3>${matchPlayers(pm, clubId, myName)}
-      <h3>${esc(oppName)}</h3>${matchPlayers(po, oppId, oppName)}
+        `<div class="star"><b>${"★".repeat(3 - i)}</b><span translate="no">${esc(s.name)}</span><small><span translate="no">${esc(s.club)}</span><span>, ${esc(s.line)}</span></small></div>`).join("") + `</div>` : ""}
+      <h3 translate="no">${esc(myName)}</h3>${matchPlayers(pm, clubId, myName)}
+      <h3 translate="no">${esc(oppName)}</h3>${matchPlayers(po, oppId, oppName)}
       <div class="actions"><button class="ghost" data-copy="${esc(link)}">Copier le lien du match</button></div>
     </div>
   </div>`;
@@ -826,7 +1082,7 @@ function recordDonut(c) {
     off += len;
   }
   return `<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="${c.w} victoires, ${c.l} défaites, ${c.otl} défaites en prolongation"><g transform="rotate(-90 60 60)">${arcs}</g>
-      <text x="60" y="60" text-anchor="middle" class="dn">${c.winPct.toFixed(1)} %</text><text x="60" y="76" text-anchor="middle" class="dl">${tot} matchs</text></svg>
+      <text x="60" y="60" text-anchor="middle" class="dn">${c.winPct.toFixed(1)}${L(" %", "%")}</text><text x="60" y="76" text-anchor="middle" class="dl">${tot} ${L("matchs", "games")}</text></svg>
     <div class="dleg"><span><i style="background:var(--win)"></i>Victoires <b>${c.w}</b></span><span><i style="background:var(--loss)"></i>Défaites <b>${c.l}</b></span><span><i style="background:#e9b949"></i>Déf. en prolongation <b>${c.otl}</b></span></div></div>`;
 }
 
@@ -900,6 +1156,7 @@ async function viewClub(id, name, openMatch, openType) {
     } catch (e) {}
   }
   addRecent(id, name);
+  setTitle(name || "Club");
   const col = clubColors(id);
   app.innerHTML = `
     <div class="banner" style="--ca:${col.a};--cb:${col.b};--cd:${col.d}"><b aria-hidden="true">${esc(initials(name))}</b><i></i><i></i></div>
@@ -920,7 +1177,7 @@ async function viewClub(id, name, openMatch, openType) {
       <div class="two" id="lists"></div>
     </section>
     <section id="p-joueurs" hidden>
-      <h2>Patineurs</h2><div id="sk">${loading("Chargement des joueurs…")}</div>
+      <h2>Patineurs</h2><div class="tabs" id="skmode"></div><div id="sk">${loading("Chargement des joueurs…")}</div><p class="muted small" id="sklegend"></p>
       <h2>Gardiens</h2><div id="gl"></div>
     </section>
     <section id="p-matchs" hidden>
@@ -985,9 +1242,19 @@ async function viewClub(id, name, openMatch, openType) {
   // Joueurs
   const memP = (async () => {
     try {
-      const rows = memberRows(await api("members/stats", { clubId: id }));
+      let mdata;
+      try { mdata = await api("members/career/stats", { clubId: id }); } catch (e) { mdata = await api("members/stats", { clubId: id }); }
+      const rows = memberRows(mdata);
       const link = n => playerLink(id, name, n);
       mountTable($("sk"), SK_COLS, rows.sk, "pts", link);
+      if (rows.sk.some(p => p.adv)) {                       // bascule stats de base / avancées
+        $("skmode").innerHTML = `<button data-v="base" class="on">Stats de base</button><button data-v="adv">Stats avancées</button>`;
+        $("skmode").querySelectorAll("button").forEach(b => b.onclick = () => {
+          $("skmode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+          if (b.dataset.v === "adv") mountTable($("sk"), SK_ADV, rows.sk, "take", link); else mountTable($("sk"), SK_COLS, rows.sk, "pts", link);
+          $("sklegend").textContent = b.dataset.v === "adv" ? "BG : buts gagnants. AN : buts en avantage numérique. % MAJ : mises au jeu gagnées. Récup. : récupérations. Rev. : revirements. INT : interceptions. TB : tirs bloqués. TG : temps de glace en minutes." : "";
+        });
+      }
       mountTable($("gl"), GL_COLS, rows.gl, "gp", link);
       ptabs[1].textContent = `Joueurs (${new Set([...rows.sk, ...rows.gl].map(p => p.name)).size})`;
       return rows;
@@ -1009,7 +1276,7 @@ async function viewClub(id, name, openMatch, openType) {
       shown += list.length;
       if (!shown) box.innerHTML = `<p class="muted">Aucun match joué dans cette catégorie.</p>`;
       hist.textContent = data.stored
-        ? `${data.total} match${data.total > 1 ? "s" : ""} enregistré${data.total > 1 ? "s" : ""}${data.oldest ? " depuis le " + new Date(data.oldest * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" }) : ""}.`
+        ? `${data.total} match${data.total > 1 ? "s" : ""} enregistré${data.total > 1 ? "s" : ""}${data.oldest ? " depuis le " + new Date(data.oldest * 1000).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : ""}.`
         : (shown ? "EA ne garde que les derniers matchs de chaque club." : "");
       more.innerHTML = data.stored && shown < data.total ? `<button class="ghost" id="morebtn">Voir plus de matchs</button>` : "";
       if ($("morebtn")) $("morebtn").onclick = () => { more.innerHTML = loading("Chargement…"); loadPage(false); };
@@ -1075,8 +1342,9 @@ function playerDetails(r, isSk, isGl) {
 }
 
 async function viewPlayer(clubId, clubName, gamertag) {
-  app.innerHTML = `<h1>${esc(gamertag)}</h1>
-    <p class="sub">Joueur de <a href="${clubLink(clubId, clubName)}">${esc(clubName || "club nº " + clubId)}</a></p>
+  setTitle(gamertag);
+  app.innerHTML = `<h1 translate="no">${esc(gamertag)}</h1>
+    <p class="sub"><span>Joueur de</span> <a href="${clubLink(clubId, clubName)}">${esc(clubName || "club nº " + clubId)}</a></p>
     <div id="stats">${loading("Chargement des stats…")}</div>
     <div id="chart"></div>
     <h2>Ses matchs avec ce club</h2><div id="log">${loading("Chargement des matchs…")}</div>
@@ -1098,7 +1366,7 @@ async function viewPlayer(clubId, clubName, gamertag) {
       const raw = (s || g).raw;
       const proName = pick(raw, ["skplayername"]);
       const posList = [["AG", raw.lwgp], ["C", raw.cgp], ["AD", raw.rwgp], ["D", raw.dgp], ["G", raw.glgp]].filter(p => num(p[1]) > 0);
-      let html = `<div class="facts" style="margin:0 0 6px">${proName ? `<span>Nom du joueur <b>${esc(proName)}</b></span>` : ""}
+      let html = `<div class="facts" style="margin:0 0 6px">${proName ? `<span>Nom du joueur <b translate="no">${esc(proName)}</b></span>` : ""}
         <span>Position préférée <b>${pos(pick(raw, ["favoritePosition"]))}</b></span>${posList.map(p => `<span>${p[0]} <b>${num(p[1])} parties</b></span>`).join("")}</div>`;
       const skHtml = s ? `<h3>Patineur</h3>` + tiles([["Parties", s.gp], ["Buts", s.g], ["Passes", s.a], ["Points", s.pts], ["Points par match", s.ppg.toFixed(2)],
         ["+/-", s.pm], ["Punitions", s.pim], ["Tirs", s.shots], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
@@ -1156,10 +1424,29 @@ const rankRowSeason = c => `<a class="row" href="${clubLink(c.id, c.name)}"><spa
   ${c.raw.currentDivision !== undefined ? `<span class="pillb ex">Div. ${esc(c.raw.currentDivision)}</span>` : ""}<span class="ex">${c.w}-${c.l}-${c.otl}</span><span class="rec">${esc(c.pts)}<small> pts</small></span></a>`;
 
 async function viewRanking(kind) {
-  app.innerHTML = `<h1>Classement</h1><p class="sub">Les 100 meilleurs clubs selon EA.</p>
-    <div class="tabs"><a href="#/classement"><button class="${kind === "saison" ? "on" : ""}">Classement de saison</button></a><a href="#/classement/clubs"><button class="${kind === "clubs" ? "on" : ""}">Cote des clubs</button></a></div>
+  setTitle("Classement");
+  app.innerHTML = `<h1>Classement</h1><p class="sub">${kind === "joueurs" ? "Les meilleurs joueurs parmi les matchs enregistrés par ChelZone." : "Les 100 meilleurs clubs selon EA."}</p>
+    <div class="tabs"><a href="#/classement"><button class="${kind === "saison" ? "on" : ""}">Classement de saison</button></a><a href="#/classement/clubs"><button class="${kind === "clubs" ? "on" : ""}">Cote des clubs</button></a><a href="#/classement/joueurs"><button class="${kind === "joueurs" ? "on" : ""}">Joueurs</button></a></div>
     <div id="out">${loading("Chargement du classement…")}</div>`;
   const out = $("out");
+  if (kind === "joueurs") {
+    try {
+      const d = await api("players/top");
+      if (!d.stored) { out.innerHTML = `<div class="note">Le classement des joueurs demande la base de données du Worker.</div>`; return; }
+      const pl = p => `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>`;
+      const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.club_id, p.club)}" class="muted">${esc(p.club || "–")}</a></td>`;
+      const sk = d.skaters || [], gl = d.goalies || [];
+      const since = d.since ? " depuis le " + new Date(d.since * 1000).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : "";
+      out.innerHTML = `<p class="muted small">${num(d.players)} joueur${num(d.players) > 1 ? "s" : ""} suivi${num(d.players) > 1 ? "s" : ""}${since}. Minimum de 3 matchs. Seuls les matchs des clubs consultés sur ChelZone sont comptés : ce n'est pas un classement officiel d'EA.</p>
+        <h2>Patineurs</h2>${sk.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Joueur</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>PTS/PJ</th><th>+/-</th><th>Tirs</th><th>MÉ</th></tr></thead><tbody>` +
+          sk.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(p)}</td>${cl(p)}<td>${p.gp}</td><td>${p.g}</td><td>${p.a}</td><td class="lead">${p.g + p.a}</td><td>${((p.g + p.a) / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.shots}</td><td>${p.hits}</td></tr>`).join("") + `</tbody></table></div>`
+          : `<p class="muted">Pas encore assez de matchs enregistrés. Le classement se remplit à mesure que des clubs sont consultés.</p>`}
+        <h2>Gardiens</h2>${gl.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Gardien</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>V</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>Moy.</th><th>% arr.</th></tr></thead><tbody>` +
+          gl.map((g, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(g)}</td>${cl(g)}<td>${g.glgp}</td><td>${g.glw}</td><td>${g.sv}</td><td>${g.sh}</td><td>${g.ga}</td><td>${(g.ga / g.glgp).toFixed(2)}</td><td class="lead">${(g.sv / g.sh).toFixed(3)}</td></tr>`).join("") + `</tbody></table></div>`
+          : `<p class="muted">Pas encore assez de matchs enregistrés.</p>`}`;
+    } catch (err) { out.innerHTML = errorBox(err); }
+    return;
+  }
   try {
     const list = rankList(await api(kind === "clubs" ? "clubRankLeaderboard" : "seasonRankLeaderboard"));
     if (!list.length) { out.innerHTML = `<p class="muted">EA n'a pas renvoyé de classement pour le moment.</p>`; return; }
@@ -1217,6 +1504,7 @@ function leagueCompute(lg, matches) {
 }
 
 async function viewLeagues() {
+  setTitle("Ligues");
   app.innerHTML = `<h1>Ligues</h1><p class="sub">Le classement, les meneurs et les résultats de chaque ligue se calculent tout seuls à partir des matchs de ses clubs.</p>
     <div id="out">${loading("Chargement des ligues…")}</div>`;
   try {
@@ -1234,15 +1522,16 @@ async function viewLeague(id) {
   let d;
   try { d = await api("league", { id }); } catch (err) { $("lghead").innerHTML = errorBox(err); return; }
   const lg = d.league;
+  setTitle(lg.name);
   const draw = data => {
     learnFromMatches(data.matches);
     const { table, skaters, goalies, games } = leagueCompute(lg, data.matches || []);
-    const since = new Date(lg.start).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" });
+    const since = new Date(lg.start).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
     const cell = (c, size) => `<a href="${clubLink(c.id, c.name)}" style="display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:600">${crest(c.id, c.name, size || 30)}<span class="cn">${esc(c.name)}</span></a>`;
     const pl = p => `<a href="${playerLink(p.clubId, p.club, p.name)}">${esc(p.name)}</a>`;
-    app.innerHTML = `<h1>${esc(lg.name)}</h1>
+    app.innerHTML = `<h1 translate="no">${esc(lg.name)}</h1>
       <p class="sub">${lg.clubs.length} clubs, matchs ${lg.types.map(t => (TYPE_NAMES[t] || t).toLowerCase()).join(" et ")} depuis le ${since}. ${games.length} match${games.length > 1 ? "s" : ""} compté${games.length > 1 ? "s" : ""}.</p>
-      <div class="ptabs" id="ptabs" role="tablist"><button data-p="table" role="tab">Classement</button><button data-p="lead" role="tab">Meneurs</button><button data-p="games" role="tab">Matchs (${games.length})</button></div>
+      <div class="ptabs" id="ptabs" role="tablist"><button data-p="table" role="tab" data-en="Standings">Classement</button><button data-p="lead" role="tab">Meneurs</button><button data-p="games" role="tab">Matchs (${games.length})</button></div>
       <section id="p-table">
         <div class="wrap" style="margin-top:20px"><table><thead><tr><th>Rang</th><th style="text-align:left">Club</th><th>PTS</th><th>PJ</th><th>V</th><th>D</th><th>DP</th><th>BP</th><th>BC</th><th>Diff.</th></tr></thead><tbody>` +
         table.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${cell(t)}</td><td class="lead">${t.pts}</td><td>${t.gp}</td><td>${t.w}</td><td>${t.l}</td><td>${t.otl}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.diff > 0 ? "+" : ""}${t.diff}</td></tr>`).join("") + `</tbody></table></div>
@@ -1250,9 +1539,9 @@ async function viewLeague(id) {
       </section>
       <section id="p-lead" hidden>
         <h2>Patineurs</h2>${skaters.length ? `<div class="wrap"><table><thead><tr><th>Joueur</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>PTS/PJ</th><th>+/-</th><th>Tirs</th><th>MÉ</th></tr></thead><tbody>` +
-          skaters.slice(0, 30).map(p => `<tr><td>${pl(p)}</td><td style="text-align:left" class="muted hm">${esc(p.club)}</td><td>${p.gp}</td><td>${p.g}</td><td>${p.a}</td><td class="lead">${p.pts}</td><td>${(p.pts / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.shots}</td><td>${p.hits}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">Aucun match compté pour l'instant.</p>`}
+          skaters.slice(0, 30).map(p => `<tr><td>${pl(p)}</td><td style="text-align:left" class="muted hm" translate="no">${esc(p.club)}</td><td>${p.gp}</td><td>${p.g}</td><td>${p.a}</td><td class="lead">${p.pts}</td><td>${(p.pts / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.shots}</td><td>${p.hits}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">Aucun match compté pour l'instant.</p>`}
         <h2>Gardiens</h2>${goalies.length ? `<div class="wrap"><table><thead><tr><th>Gardien</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>V</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>Moy.</th><th>% arr.</th></tr></thead><tbody>` +
-          goalies.slice(0, 20).map(g => `<tr><td>${pl(g)}</td><td style="text-align:left" class="muted hm">${esc(g.club)}</td><td>${g.gp}</td><td>${g.w}</td><td>${g.sv}</td><td>${g.sh}</td><td>${g.ga}</td><td>${g.gaa.toFixed(2)}</td><td class="lead">${g.pct.toFixed(3)}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">Aucun match compté pour l'instant.</p>`}
+          goalies.slice(0, 20).map(g => `<tr><td>${pl(g)}</td><td style="text-align:left" class="muted hm" translate="no">${esc(g.club)}</td><td>${g.gp}</td><td>${g.w}</td><td>${g.sv}</td><td>${g.sh}</td><td>${g.ga}</td><td>${g.gaa.toFixed(2)}</td><td class="lead">${g.pct.toFixed(3)}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">Aucun match compté pour l'instant.</p>`}
       </section>
       <section id="p-games" hidden>
         ${games.length ? `<div class="rows" style="margin-top:20px">${games.slice(0, 100).map(latestRow).join("")}</div>` : `<p class="muted" style="margin-top:20px">Aucun match compté pour l'instant.</p>`}
@@ -1338,9 +1627,70 @@ async function viewLeagueForm(id) {
 }
 
 // =====================================================================
+//  PAGE : ALERTES DISCORD (administrateur)
+// =====================================================================
+let adminCode = "";      // gardé en mémoire le temps de la visite, jamais enregistré
+function viewAlerts() {
+  setTitle("Alertes Discord");
+  let chosen = null;
+  app.innerHTML = `<h1>Alertes Discord</h1>
+    <p class="sub">Un message arrive dans ton salon Discord après chaque match d'un club : pointage, tirs, meilleur marqueur et lien vers le match.</p>
+    <form id="af" class="lform">
+      <label>Code administrateur<input type="password" id="ac" maxlength="80" autocomplete="off" value="${esc(adminCode)}" placeholder="Réservé à l'administrateur du site"></label>
+      <div class="actions"><button type="button" class="ghost" id="alist">Voir les alertes en place</button></div>
+      <div id="acur"></div>
+      <h2>Ajouter une alerte</h2>
+      <label>Club</label>
+      <div id="achosen"><p class="muted small" style="margin:6px 0 0">Aucun club choisi. Cherche-le ci-dessous.</p></div>
+      <div class="search" style="margin-top:8px"><input type="text" id="aq" placeholder="Nom du club" maxlength="40" aria-label="Nom du club"><button type="button" class="ghost" id="asearch">Chercher</button></div>
+      <div id="ares"></div>
+      <label>Adresse du webhook Discord<input type="text" id="aw" maxlength="200" autocomplete="off" placeholder="https://discord.com/api/webhooks/…"></label>
+      <p class="muted small" style="margin:6px 0 0">Dans Discord : paramètres du salon, Intégrations, Webhooks, Nouveau webhook, puis Copier l'URL du webhook. Un message d'essai est envoyé pour confirmer.</p>
+      <div id="aerr"></div>
+      <div class="actions"><button id="asave">Ajouter l'alerte</button></div>
+    </form>`;
+  const err = $("aerr");
+  const drawList = alerts => {
+    $("acur").innerHTML = alerts.length ? `<div class="rows" style="margin-top:10px">` + alerts.map(a => `<div class="row">${crest(a.clubId, a.club, 30)}<span class="nm" translate="no">${esc(a.club || "Club " + a.clubId)}</span><span class="ex" translate="no">${esc(a.webhook)}</span><button type="button" class="ghost" data-del="${a.id}">Retirer</button></div>`).join("") + `</div>`
+      : `<p class="muted small" style="margin:10px 0 0">Aucune alerte en place.</p>`;
+    $("acur").querySelectorAll("[data-del]").forEach(b => b.onclick = () => send({ action: "remove", id: Number(b.dataset.del) }, "Alerte retirée"));
+  };
+  const send = async (body, okMsg) => {
+    adminCode = $("ac").value; err.innerHTML = "";
+    try { const r = await apiPost("alert", { ...body, admin: adminCode }); drawList(r.alerts || []); if (okMsg) toast(okMsg); return true; }
+    catch (ex) { err.innerHTML = `<div class="note err">${esc(ex.message)}</div>`; return false; }
+  };
+  $("alist").onclick = () => send({ action: "list" });
+  const search = async () => {
+    const text = $("aq").value.trim(), res = $("ares");
+    if (text.length < 2) { res.innerHTML = `<p class="muted small">Écris au moins 2 lettres.</p>`; return; }
+    res.innerHTML = loading("Recherche…");
+    try {
+      const found = clubList(await api("clubs/search", { clubName: text }));
+      res.innerHTML = found.length ? `<div class="rows" style="margin-top:8px">` + found.map((c, i) => `<div class="row">${crest(c.id, c.name, 30)}<span class="nm" translate="no">${esc(c.name)}</span><button type="button" class="ghost" data-pick="${i}">Choisir</button></div>`).join("") + `</div>`
+        : `<p class="muted small">Aucun club trouvé pour « ${esc(text)} ».</p>`;
+      res.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
+        chosen = found[Number(b.dataset.pick)]; res.innerHTML = "";
+        $("achosen").innerHTML = `<div class="rows" style="margin-top:6px"><div class="row">${crest(chosen.id, chosen.name, 30)}<span class="nm" translate="no">${esc(chosen.name)}</span></div></div>`;
+      });
+    } catch (ex) { res.innerHTML = errorBox(ex); }
+  };
+  $("asearch").onclick = search;
+  $("aq").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  $("af").onsubmit = async e => {
+    e.preventDefault();
+    if (!chosen) { err.innerHTML = `<div class="note err">Choisis d'abord un club.</div>`; return; }
+    const btn = $("asave"); btn.disabled = true;
+    if (await send({ action: "add", clubId: chosen.id, clubName: chosen.name, webhook: $("aw").value.trim() }, "Alerte ajoutée, message d'essai envoyé")) $("aw").value = "";
+    btn.disabled = false;
+  };
+}
+
+// =====================================================================
 //  PAGE : COMPARER
 // =====================================================================
 function viewCompare(preA) {
+  setTitle("Comparer deux clubs");
   app.innerHTML = `<h1>Comparer deux clubs</h1><p class="sub">Écris le nom exact de chaque club.</p>
     <form id="f" style="max-width:640px">
       <div class="search" style="margin-bottom:8px"><input type="text" id="a" placeholder="Premier club" value="${esc(preA || "")}" maxlength="40" aria-label="Premier club"></div>
@@ -1406,13 +1756,20 @@ function router() {
   if (parts[0] === "club" && parts[1]) viewClub(parts[1], parts[2] || "", parts[3] === "m" ? parts[4] : null, parts[3] === "m" ? parts[5] : null);
   else if (parts[0] === "joueur" && parts[1] && parts[3]) viewPlayer(parts[1], parts[2] || "", parts[3]);
   else if (parts[0] === "comparer") viewCompare(parts[1]);
-  else if (parts[0] === "classement") viewRanking(parts[1] === "clubs" ? "clubs" : "saison");
+  else if (parts[0] === "classement") viewRanking(parts[1] === "clubs" ? "clubs" : parts[1] === "joueurs" ? "joueurs" : "saison");
+  else if (parts[0] === "alertes") viewAlerts();
   else if (parts[0] === "ligues") viewLeagues();
   else if (parts[0] === "ligue" && parts[1] === "nouvelle") viewLeagueForm(null);
   else if (parts[0] === "ligue" && parts[1] && parts[2] === "modifier") viewLeagueForm(parts[1]);
   else if (parts[0] === "ligue" && parts[1]) viewLeague(parts[1]);
   else viewHome();
 }
+// Bouton « Installer l'application » : affiché seulement quand le navigateur le permet.
+let installEvent = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; $("install").hidden = false; });
+$("install").onclick = async () => { if (!installEvent) return; installEvent.prompt(); try { await installEvent.userChoice; } catch (e) {} installEvent = null; $("install").hidden = true; };
+window.addEventListener("appinstalled", () => { $("install").hidden = true; });
+
 window.addEventListener("hashchange", router);
 router();
 </script>

@@ -208,7 +208,7 @@ function memberRows(data) {
     }
     if (glgp > 0) {
       gl.push({ name, gp: glgp, w: num(pick(m, ["glwins"])), l: num(pick(m, ["gllosses"])),
-        svPct: num(pick(m, ["glsavepct"])), gaa: num(pick(m, ["glgaa"])), so: num(pick(m, ["glso"])) });
+        svPct: (v => v > 1 ? v / 100 : v)(num(pick(m, ["glsavepct"]))), gaa: num(pick(m, ["glgaa"])), so: num(pick(m, ["glso"])) });
     }
   }
   return { sk, gl };

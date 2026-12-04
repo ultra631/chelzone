@@ -49,6 +49,9 @@
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
   .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
   .tile .v { font-size: 22px; font-weight: 800; }
+  .pcard { margin-top: 14px; }
+  .pcard h3 { font-size: 13px; color: var(--muted); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .6px; }
+  .pcard .tile { background: var(--panel2); }
   .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .fact { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
@@ -261,15 +264,25 @@ function viewHome() {
 }
 
 function playerSearchTable(list) {
-  return `<div class="wrap" style="margin-top:14px"><table><thead><tr><th>Gamertag</th><th>Nom du joueur</th><th>Pos</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>MÉ</th><th>PJ gardien</th><th>Moy.</th></tr></thead><tbody>` +
-    list.map(m => {
-      const g = num(pick(m, ["skgoals", "goals"])), a = num(pick(m, ["skassists", "assists"]));
-      const glgp = num(pick(m, ["glgp"]));
-      return `<tr><td>${esc(pick(m, ["name"], "?"))}</td><td>${esc(pick(m, ["skplayername"], "–"))}</td><td>${pos(pick(m, ["favoritePosition"]))}</td>
-        <td>${fmt(pick(m, ["gamesplayed"]))}</td><td>${g}</td><td>${a}</td><td>${g + a}</td><td>${fmt(pick(m, ["skplusmin", "plusmin"]))}</td>
-        <td>${fmt(pick(m, ["skhits", "hits"]))}</td><td>${glgp || "–"}</td><td>${glgp ? fmt(pick(m, ["glgaa"]), 2) : "–"}</td></tr>`;
-    }).join("") + `</tbody></table></div>
-    <p class="muted small">EA ne dit pas dans quel club joue un joueur trouvé par gamertag. Pour sa fiche complète et ses matchs, ouvre son club et clique sur son nom.</p>`;
+  const tiles = arr => `<div class="tiles">` + arr.map(t => `<div class="tile"><div class="v">${esc(t[1])}</div><div class="l">${t[0]}</div></div>`).join("") + `</div>`;
+  return list.map(m => {
+    const g = num(pick(m, ["skgoals", "goals"])), a = num(pick(m, ["skassists", "assists"]));
+    const glgp = num(m.glgp), skgp = num(m.lwgp) + num(m.rwgp) + num(m.cgp) + num(m.dgp);
+    const total = num(pick(m, ["gamesplayed"])) || (glgp + skgp);
+    const fav = pick(m, ["favoritePosition"]), proName = pick(m, ["skplayername"]);
+    const sv = num(m.glsavepct), saves = num(m.glsaves), ga = num(m.glga);
+    const posList = [["AG", m.lwgp], ["C", m.cgp], ["AD", m.rwgp], ["D", m.dgp], ["G", m.glgp]].filter(p => num(p[1]) > 0);
+    const skater = skgp || g || a ? `<h3>Patineur</h3>` + tiles([["PJ", skgp || "–"], ["Buts", g], ["Passes", a], ["Points", g + a],
+      ["PTS/PJ", skgp ? ((g + a) / skgp).toFixed(2) : "–"], ["+/-", fmt(pick(m, ["skplusmin", "plusmin"]))], ["Punitions", fmt(pick(m, ["skpim", "pim"]))], ["Mises en échec", fmt(pick(m, ["skhits", "hits"]))]]) : "";
+    const goalie = glgp ? `<h3>Gardien</h3>` + tiles([["PJ", glgp], ["Arrêts", saves], ["Buts contre", ga], ["Tirs reçus", saves + ga],
+      ["% Arr.", (sv > 1 ? sv / 100 : sv).toFixed(3)], ["Moyenne", num(m.glgaa).toFixed(2)], ["Blanchissages", fmt(m.glso)]]) : "";
+    return `<div class="card pcard">
+      <div class="name">${esc(pick(m, ["name"], "?"))}${proName ? ` <span class="muted" style="font-weight:400">· ${esc(proName)}</span>` : ""}</div>
+      <div class="facts"><span class="fact">Position préférée : <b>${pos(fav)}</b></span><span class="fact">Parties jouées : <b>${total}</b></span>
+        ${posList.map(p => `<span class="fact">${p[0]} : <b>${num(p[1])} PJ</b></span>`).join("")}</div>
+      ${fav === "goalie" ? goalie + skater : skater + goalie}
+    </div>`;
+  }).join("") + `<p class="muted small">EA ne dit pas dans quel club joue un joueur trouvé par gamertag. Pour ses matchs, ouvre son club et clique sur son nom.</p>`;
 }
 
 // =====================================================================

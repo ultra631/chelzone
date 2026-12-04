@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChelZone — Stats EASHL / World of Chel</title>
-<meta name="description" content="Stats de clubs et de joueurs EASHL / World of Chel : fiches, matchs, historique et comparaisons.">
+<meta name="description" content="Stats de clubs et de joueurs EASHL / World of Chel : fiches, matchs, historique, classements et ligues.">
+<meta name="theme-color" content="#0a0f1c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChelZone">
+<meta property="og:title" content="ChelZone — Stats EASHL / World of Chel">
+<meta property="og:description" content="Clubs, joueurs, matchs détaillés, classements et ligues pour le hockey compétitif sur NHL.">
+<meta property="og:image" content="https://ultra631.github.io/chelzone/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ultra631.github.io/chelzone/partage.png">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEWZoq5TWWfP1uDVUVIhddMdIC8uN0chFhx9hpN/AABweYcga76BNz7itbsAAAAlh/MLFifi6/UFCxju9v4AADoLFicMFyUTOWcidtUKFSUKEB0KFCTBytQKFCQKFCUAAFULFSYPKUkaU5UWQ3gXSoYeZrg8RVS7xNARMlmyusUcW6Td5fAUIjcpkf+DjJgFGRryZcNIAAAAMHRSTlP9/P38/vv9Ev4C/v72/QD9+/38/gXPFP39kP0v/m5LA6/7/f39/fz+/f79/vz+/Qz5HAx+AAADiklEQVR42u1X12KrMAx1aMadjeKY6UIYIXv8/99dGWOQgZCm97WnT02iY1k6Gmbv/wn2TfCEYCOE+CrBZkP+EV/zwJNJHMeJ9MY4HhGIJHTBwA0TtN+8QCBDNIu4QYQc8f3zHsgUgHPIivxUluUp9zNQHEixeU6AruLpHPwyWLYI8izi4MrPeJC4aJ5Ta43fB45OPCeIIYLtchAnZA57t+gQhMCzYNh+eQ0yxSDGCFLgxXIEeI244wOz7aN8OYpDBPKRBwL9j07j9tcyAvc+TCAwftw+f1rm26LYntqg5EqXdiBbDyRwK/ylb7QIl6Ks1KAyifB+Ln4OELhRRk8/RLypBSTKTsEW6k/CgStslP5I/vSPWwol7fY/6S0WnrQ9kFYAtK/8h7P/GMAb4g/U6WC1AymQC2Ta/rYehoMEjaxZ40CbQb8+f70axvrv2wzSOhfMSKB1IH9ijwwTDp4VRI+kMABj33W9Nj+vGUBixKAJEpICfYHb2nE+9sfjkRncbuf6fAdITTF9g1YD2oHLZH7R2WtxMy7sOJGz9sBti1BHQOXdBmfrNgCyIySP5ODQtaztf61NAOymwHQSo9IQqC7udYBtYmLO/8DvaTWxTgyDrtarNtfYr1ZzbncEpmLYIYhp26rKfEcVYH39lEB9yWdnE4AbRwmKXjX2rkB+IvEDxwTgOINGgnYQYdoUUoRnkAGLE/Jo7J3LDCU4QIBpbLJQcCBRWrhKAOc2AOAShERITSlM1SStp7lQfb4RINpTgD6I6W5A2pmqheoSQhWpERDa7+e7GpPJbjIHPSLYeycNyylU09zrCmBlV+eEaz3VDYV25EAxoBdhSARgoxI0aWlVS50Shroe+Pw83FUwHybZbUvbXtum6Fc9nV8ck4CuA+oC71ZTtVyopgpi3+9KGniBpDNYBNC2rO5xAbZyEFUn39c4VmCzVq3NZELJ+5QAG8tMDaUo4n0QQTMym63dwD/gXw9FpsPb9FQ63p9sF9erWlKwU8ZSyuEFw+3coo8SJRI/XnGw8vhhzD6POt2mu+IIteKVj8wDVSXJ+JJ1V0tmMbSmXXE7qVZN8XRPxN9texRBfsHjw3t/aWeDizL4ZDFaBidfVUcqP7ls47Jb7dp+sc1xyzroVTtNXngvJCGZi6q23Vi++GLxkjh11YvDddMw8V5+M2mdCu/dE88eTQ/fTGS2bL6fvuP4B4XYCadzut3AAAAAAElFTkSuQmCC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +43,7 @@
   .logo:hover { text-decoration: none; }
   .logo img { width: 44px; height: 44px; flex: none; display: block; }
   nav { margin-left: auto; display: flex; gap: 18px; }
+  nav a[hidden] { display: none; }
   nav a { color: var(--muted); font-weight: 600; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
   nav a:hover { text-decoration: none; color: var(--text); }
   nav a.on { color: var(--text); border-bottom-color: var(--red); }
@@ -90,6 +101,7 @@
   .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 6px; color: var(--text); font-weight: 600; }
   a.chip:hover { border-color: var(--muted); text-decoration: none; }
   .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 28px; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; }
   .latest { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--text); }
   .latest:last-child { border-bottom: 0; }
   a.latest:hover { background: var(--panel2); text-decoration: none; }
@@ -170,6 +182,12 @@
   .season { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 12px; }
   .sp { height: 30px; border-radius: 6px; background: var(--panel2); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
   .sp.W { background: rgba(61,220,151,.18); color: var(--win); } .sp.L { background: rgba(255,93,115,.18); color: var(--loss); } .sp.O { background: rgba(233,185,73,.2); color: #e9b949; }
+  .lform { max-width: 640px; } .lform label { display: block; font-weight: 600; margin-top: 16px; } .lform label input[type=text], .lform label input[type=date], .lform label input[type=password] { display: block; width: 100%; margin-top: 6px; }
+  input[type=password] { background: var(--bg); border: 2px solid var(--line); color: var(--text); padding: 15px 18px; border-radius: 12px; font-size: 18px; font-family: inherit; outline: none; }
+  input[type=password]:focus { border-color: var(--blue); }
+  .lform input[type=date] { background: var(--bg); border: 2px solid var(--line); color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 16px; font-family: inherit; color-scheme: dark; }
+  .lform fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0 0; padding: 10px 14px; } .lform legend { font-weight: 600; padding: 0 6px; } .lform label.chk { font-weight: 400; margin-top: 6px; }
+  button:disabled { opacity: .55; cursor: default; }
   .ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .in { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 30px -22px rgba(0,0,0,.9); }
   .in p { margin: 0 0 8px; font-weight: 600; font-size: 16px; line-height: 1.3; }
@@ -235,7 +253,12 @@
     .rink { border-radius: 36px; padding: 32px 14px; }
     .rink .circle { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
     .row .ex { display: none; } .row .rec { min-width: 0; }
+    .hm { display: none; } .cn { max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle; }
+    .ptabs button { padding: 12px 12px; font-size: 16px; white-space: nowrap; }
+    .bar { flex-wrap: wrap; gap: 2px 16px; padding: 6px 14px 0; } nav { margin-left: 0; width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } nav a { font-size: 15px; padding: 6px 0 8px; }
+    .logo { font-size: 24px; gap: 8px; } .logo img { width: 34px; height: 34px; }
     .board { grid-template-columns: repeat(4, 1fr); } .board b { font-size: 25px; } .board span { font-size: 12px; }
+    .board.sm { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } .board.sm b { font-size: 22px; }
     .match .when .sh { display: none; } .match .score { font-size: 26px; } .match .head { gap: 9px; padding: 10px; }
     .cmp th, .cmp td { padding: 8px 6px; font-size: 14px; }
     .fc small { font-size: 11px; }
@@ -252,7 +275,9 @@
     </a>
     <nav>
       <a href="#/" id="nav-home">Recherche</a>
+      <a href="#/" id="nav-mine" hidden>Mon club</a>
       <a href="#/classement" id="nav-rank">Classement</a>
+      <a href="#/ligues" id="nav-lg">Ligues</a>
       <a href="#/comparer" id="nav-cmp">Comparer</a>
     </nav>
   </div>
@@ -342,6 +367,14 @@ async function api(route, params) {
     const err = new Error(((data && data.error) || ("Erreur " + res.status)) + st);
     err.status = res.status; throw err;
   }
+  return data;
+}
+
+async function apiPost(route, body) {
+  const res = await fetch(CONFIG.API_BASE.replace(/\/+$/, "") + "/api/" + route, { method: "POST", body: JSON.stringify(body) });
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) { const err = new Error((data && data.error) || ("Erreur " + res.status)); err.status = res.status; throw err; }
   return data;
 }
 
@@ -453,9 +486,11 @@ function viewHome() {
       </div>
     </div>
     <div id="out"></div>
+    <div id="mine"></div>
     ${f.length ? `<h2>Mes clubs</h2><div class="chips">${f.map(clubChip).join("")}</div>` : ""}
     ${rec.length ? `<h2>Consultés récemment</h2><div class="chips">${rec.map(clubChip).join("")}</div>` : ""}
     <div id="top"></div>
+    <div id="lgs"></div>
     <div id="live"></div>`;
   const q = $("q"), out = $("out");
   const setMode = m => {
@@ -487,6 +522,37 @@ function viewHome() {
   // Bouton « Comparer » dans une ligne de résultat.
   out.addEventListener("click", e => { const b = e.target.closest("[data-cmp]"); if (b) { e.preventDefault(); location.hash = "#/comparer/" + enc(b.dataset.cmp); } });
 
+  // Mon club : résumé du club choisi par le visiteur (gardé dans son navigateur, sans compte).
+  (async () => {
+    const mc = store.get("myclub", null), mp = store.get("myplayer", null), el = $("mine");
+    if (!el || (!mc && !mp)) return;
+    const playerChip = mp ? `<a class="chip" style="padding-left:14px" href="${playerLink(mp.clubId, mp.clubName, mp.gamertag)}">Mon joueur : ${esc(mp.gamertag)}</a>` : "";
+    if (!mc) { el.innerHTML = `<h2>Mon joueur</h2><div class="chips">${playerChip}</div>`; return; }
+    el.innerHTML = `<h2>Mon club</h2><div class="panel">${loading("Chargement de ton club…")}</div>`;
+    const [st, hi] = await Promise.allSettled([api("clubs/seasonalStats", { clubIds: mc.id }), loadMatches(mc.id, "gameType5", 3, 0)]);
+    if (!$("mine")) return;
+    const o = st.status === "fulfilled" && Array.isArray(st.value) ? st.value[0] : null;
+    let board = "", season = "";
+    if (o && o.wins !== undefined) {
+      const res = (Array.isArray(o.recentResults) ? o.recentResults : []).filter(x => x).reverse();
+      const w = res.filter(x => x === "wins").length, ot = res.filter(x => x === "otl").length, l = res.length - w - ot;
+      board = `<div class="board sm"><div><b>${num(o.wins)}-${num(o.losses)}-${num(o.otl)}</b><span>Fiche</span></div><div><b>${esc(pick(o, ["currentDivision"], "–"))}</b><span>Division</span></div>
+        <div><b>${esc(pick(o, ["rankingPoints"], "–"))}</b><span>Points de classement</span></div><div><b>${w}-${l}-${ot}</b><span>Saison en cours</span></div><div><b>${w * 2 + ot}</b><span>Points de saison</span></div></div>`;
+    }
+    const ms = hi.status === "fulfilled" ? (hi.value.matches || []) : [];
+    const rows = ms.map(m => {
+      const me = (m.clubs || {})[mc.id] || {}, oppId = String(pick(me, ["opponentClubId"], "")), opp = (m.clubs || {})[oppId] || {};
+      const a = num(me.score), b = num(opp.score), on = pick(opp.details, ["name"], "Adversaire"), win = a > b;
+      return `<a class="row" href="${clubLink(mc.id, mc.name)}/m/${enc(m.matchId)}/gameType5"><span class="badge ${win ? "W" : "L"}">${win ? "V" : "D"}</span>${crest(oppId || "0", on, 30)}
+        <span class="nm">${esc(on)}</span><span class="ex">${esc(dayFr(num(m.timestamp)))}</span><span class="rec">${a}–${b}</span></a>`;
+    }).join("");
+    el.innerHTML = `<h2>Mon club</h2><div class="panel">
+      <a href="${clubLink(mc.id, mc.name)}" style="display:flex;align-items:center;gap:14px;color:var(--text)">${crest(mc.id, mc.name, 56)}<span style="font-family:var(--display);font-weight:800;font-size:32px;line-height:1.05">${esc(mc.name)}</span></a>
+      ${board}
+      ${rows ? `<h3>Ses derniers matchs</h3><div class="rows" style="margin-top:0;box-shadow:none">${rows}</div>` : ""}
+      <div class="actions"><a href="${clubLink(mc.id, mc.name)}"><button class="ghost">Ouvrir la page du club</button></a>${playerChip}</div></div>`;
+  })();
+
   // Meilleurs clubs de la saison (classement d'EA).
   (async () => {
     try {
@@ -494,6 +560,17 @@ function viewHome() {
       if (!$("top") || !list.length) return;
       $("top").innerHTML = `<h2>Meilleurs clubs de la saison</h2><div class="rows">` + list.map(rankRowSeason).join("") + `</div>
         <p class="small" style="margin:10px 0 0"><a href="#/classement">Voir le classement complet</a></p>`;
+    } catch (e) {}
+  })();
+
+  // Ligues créées sur ChelZone.
+  (async () => {
+    try {
+      const d = await api("leagues");
+      if (!$("lgs") || !d || !d.stored) return;
+      const list = (d.leagues || []).slice(0, 8);
+      if (!list.length) return;
+      $("lgs").innerHTML = `<h2>Ligues</h2><div class="chips">` + list.map(l => `<a class="chip" style="padding-left:14px" href="#/ligue/${enc(l.id)}">${esc(l.name)}<span class="muted" style="font-weight:400">${num(l.count)} clubs</span></a>`).join("") + `</div>`;
     } catch (e) {}
   })();
 
@@ -830,6 +907,7 @@ async function viewClub(id, name, openMatch, openType) {
       <div class="top">${crest(id, name, 92)}<div class="id"><h1>${esc(name || "Club")}</h1><div class="meta" id="meta">Club nº ${esc(id)}</div></div></div>
       <div id="rec">${loading("Chargement de la fiche…")}</div>
       <div class="actions">
+        <button class="ghost" id="minebtn"></button>
         <button class="ghost" id="fav"></button>
         <button class="ghost" id="share">Copier le lien</button>
         <a href="#/comparer/${enc(name || "")}"><button class="ghost">Comparer à un autre club</button></a>
@@ -860,6 +938,10 @@ async function viewClub(id, name, openMatch, openType) {
   const favBtn = $("fav");
   const drawFav = () => { const on = isFav(id); favBtn.textContent = on ? "★ Dans mes clubs" : "☆ Ajouter à mes clubs"; favBtn.classList.toggle("on", on); };
   favBtn.onclick = () => { toggleFav(id, name); drawFav(); }; drawFav();
+  const mineBtn = $("minebtn");
+  const drawMine = () => { const m = store.get("myclub", null), on = !!m && m.id === String(id); mineBtn.textContent = on ? "✓ C'est mon club" : "Définir comme mon club"; mineBtn.classList.toggle("on", on); };
+  mineBtn.onclick = () => { const m = store.get("myclub", null); store.set("myclub", m && m.id === String(id) ? null : { id: String(id), name }); drawMine(); updateNav(); toast(store.get("myclub", null) ? "Ton club est enregistré" : "Club retiré"); };
+  drawMine();
   $("share").onclick = () => copyLink(location.href.split("#")[0] + clubLink(id, name));
 
   // Fiche du club (via la recherche par nom, puis on garde le bon numéro de club)
@@ -973,19 +1055,44 @@ function gameChart(rows, title, la, lb, fa, fb) {
     <p class="muted small" style="margin:8px 0 0">Les ${list.length} derniers matchs enregistrés, du plus ancien au plus récent.</p></div>`;
 }
 
+// Stats détaillées tirées des stats de carrière d'EA (affichées seulement si EA les fournit).
+function playerDetails(r, isSk, isGl) {
+  const has = k => r[k] !== undefined && r[k] !== null && r[k] !== "";
+  const frac = (a, b, p) => has(a) && has(b) ? `${num(r[a])}/${num(r[b])}${has(p) ? ` (${num(r[p]).toFixed(1)} %)` : ""}` : "";
+  let html = "";
+  if (isSk) {
+    const gp = num(pick(r, ["skgp"]));
+    html += statList("Attaque", [["Buts gagnants", r.gwg], ["Buts en avantage numérique", r.ppg], ["Buts en désavantage numérique", r.shg], ["Tours du chapeau", r.hattricks],
+      ["Buts en échappée", frac("brkgoals", "breakaways", "breakawaypct")], ["Tirs par match", has("shotspg") ? num(r.shotspg).toFixed(1) : ""], ["% de tirs cadrés", has("shotonnetpct") ? num(r.shotonnetpct).toFixed(1) : ""], ["Déviations", r.deflections]]);
+    html += statList("Jeu", [["Passes réussies", frac("passes", "passattempts", "passpct")], ["Mises au jeu gagnées", has("fow") && has("fol") ? `${num(r.fow)}-${num(r.fol)}${has("fop") ? ` (${num(r.fop).toFixed(1)} %)` : ""}` : ""],
+      ["Récupérations", r.takeaways], ["Revirements", r.giveaways], ["Interceptions", r.interceptions], ["Tirs bloqués", r.bs], ["Feintes réussies", frac("dekesmade", "dekes")], ["Punitions provoquées", r.penaltiesdrawn]]);
+    html += statList("Avec le club", [["Fiche de ses matchs", r.record], ["% de victoires comme patineur", has("skwinpct") ? num(r.skwinpct) + " %" : ""],
+      ["Temps de glace par match", has("sktoi") && gp ? Math.round(num(r.sktoi) / gp) + " min" : ""], ["Matchs quittés avant la fin", r.playerDNF]]);
+  }
+  if (isGl) html += statList("Détail du gardien", [["Tirs reçus", r.glshots], ["Arrêts", r.glsaves], ["Buts accordés", r.glga], ["Fiche comme gardien", r.glrecord],
+    ["Arrêts sur échappée", frac("glbrksaves", "glbrkshots", "glbrksavepct")], ["Tirs de pénalité arrêtés", frac("glpensaves", "glpenshots")], ["Périodes blanchies", r.glsoperiods], ["Harponnages", r.glpokechecks]]);
+  return html ? `<div class="three">${html}</div>` : "";
+}
+
 async function viewPlayer(clubId, clubName, gamertag) {
   app.innerHTML = `<h1>${esc(gamertag)}</h1>
     <p class="sub">Joueur de <a href="${clubLink(clubId, clubName)}">${esc(clubName || "club nº " + clubId)}</a></p>
     <div id="stats">${loading("Chargement des stats…")}</div>
     <div id="chart"></div>
     <h2>Ses matchs avec ce club</h2><div id="log">${loading("Chargement des matchs…")}</div>
-    <div class="actions"><button class="ghost" id="share">Copier le lien</button></div>`;
+    <div class="actions"><button class="ghost" id="meb"></button><button class="ghost" id="share">Copier le lien</button></div>`;
   $("share").onclick = () => copyLink(location.href);
+  const meBtn = $("meb"), isMe = () => { const p = store.get("myplayer", null); return !!p && p.gamertag === gamertag && p.clubId === String(clubId); };
+  const drawMe = () => { meBtn.textContent = isMe() ? "✓ C'est moi" : "C'est moi"; meBtn.classList.toggle("on", isMe()); };
+  meBtn.onclick = () => { store.set("myplayer", isMe() ? null : { clubId: String(clubId), clubName, gamertag }); drawMe(); toast(isMe() ? "Ton joueur est enregistré" : "Joueur retiré"); };
+  drawMe();
 
   (async () => {
     const el = $("stats");
     try {
-      const { sk, gl } = memberRows(await api("members/stats", { clubId }));
+      let data;
+      try { data = await api("members/career/stats", { clubId }); } catch (e) { data = await api("members/stats", { clubId }); }
+      const { sk, gl } = memberRows(data);
       const s = sk.find(x => x.name === gamertag), g = gl.find(x => x.name === gamertag);
       if (!s && !g) { el.innerHTML = `<p class="muted">Ce joueur n'est pas un membre actuel du club (invité ou ancien membre). Ses matchs enregistrés sont plus bas.</p>`; return; }
       const raw = (s || g).raw;
@@ -996,7 +1103,7 @@ async function viewPlayer(clubId, clubName, gamertag) {
       const skHtml = s ? `<h3>Patineur</h3>` + tiles([["Parties", s.gp], ["Buts", s.g], ["Passes", s.a], ["Points", s.pts], ["Points par match", s.ppg.toFixed(2)],
         ["+/-", s.pm], ["Punitions", s.pim], ["Tirs", s.shots], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
       const glHtml = g ? `<h3>Gardien</h3>` + tiles([["Parties", g.gp], ["Victoires", g.w], ["Défaites", g.l], ["% d'arrêts", g.svPct.toFixed(3)], ["Moyenne", g.gaa.toFixed(2)], ["Blanchissages", g.so]]) : "";
-      el.innerHTML = html + (pick(raw, ["favoritePosition"]) === "goalie" ? glHtml + skHtml : skHtml + glHtml);
+      el.innerHTML = html + (pick(raw, ["favoritePosition"]) === "goalie" ? glHtml + skHtml : skHtml + glHtml) + playerDetails(raw, !!s, !!g);
     } catch (err) { el.innerHTML = errorBox(err); }
   })();
 
@@ -1070,6 +1177,167 @@ async function viewRanking(kind) {
 }
 
 // =====================================================================
+//  PAGES : LIGUES
+//  Une ligue = une liste de clubs. Le classement est calculé à partir des
+//  matchs enregistrés entre ces clubs (matchs privés par défaut).
+// =====================================================================
+const TYPE_NAMES = { gameType5: "Saison", gameType10: "Séries", club_private: "Privés" };
+// Chez EA, dans un match : result 5 = victoire en prolongation, 6 = défaite en prolongation.
+const isOtl = c => String(c && c.result) === "6";
+
+function leagueCompute(lg, matches) {
+  const T = {}; for (const c of lg.clubs) T[String(c.id)] = { id: String(c.id), name: c.name || "Club " + c.id, gp: 0, w: 0, l: 0, otl: 0, gf: 0, ga: 0 };
+  const SK = {}, GL = {}, games = [];
+  for (const m of matches) {
+    const ids = Object.keys(m.clubs || {});
+    if (ids.length !== 2 || !T[ids[0]] || !T[ids[1]]) continue;
+    games.push(m);
+    for (const cid of ids) {
+      const me = m.clubs[cid], opp = m.clubs[ids[0] === cid ? ids[1] : ids[0]], t = T[cid], a = num(me.score), b = num(opp.score);
+      const nm = pick(me.details, ["name"]); if (nm) t.name = nm;
+      t.gp++; t.gf += a; t.ga += b;
+      if (a > b) t.w++; else if (isOtl(me)) t.otl++; else t.l++;
+      for (const p of Object.values((m.players || {})[cid] || {})) {
+        const n = pick(p, ["playername"]); if (!n) continue;
+        if (p.position === "goalie") {
+          const g = GL[n] || (GL[n] = { name: n, clubId: cid, club: t.name, gp: 0, w: 0, sv: 0, sh: 0, ga: 0 });
+          g.gp++; g.sv += num(p.glsaves); g.sh += num(p.glshots); g.ga += num(p.glga); if (a > b) g.w++; g.clubId = cid; g.club = t.name;
+        } else {
+          const k = SK[n] || (SK[n] = { name: n, clubId: cid, club: t.name, gp: 0, g: 0, a: 0, pm: 0, shots: 0, hits: 0 });
+          k.gp++; k.g += num(p.skgoals); k.a += num(p.skassists); k.pm += num(p.skplusmin); k.shots += num(p.skshots); k.hits += num(p.skhits); k.clubId = cid; k.club = t.name;
+        }
+      }
+    }
+  }
+  const table = Object.values(T).map(t => ({ ...t, pts: t.w * 2 + t.otl, diff: t.gf - t.ga }))
+    .sort((x, y) => y.pts - x.pts || y.w - x.w || y.diff - x.diff || y.gf - x.gf || x.name.localeCompare(y.name));
+  const skaters = Object.values(SK).map(k => ({ ...k, pts: k.g + k.a })).sort((x, y) => y.pts - x.pts || y.g - x.g || x.gp - y.gp);
+  const goalies = Object.values(GL).map(g => ({ ...g, pct: g.sh ? g.sv / g.sh : 0, gaa: g.gp ? g.ga / g.gp : 0 })).sort((x, y) => y.pct - x.pct || y.gp - x.gp);
+  return { table, skaters, goalies, games };
+}
+
+async function viewLeagues() {
+  app.innerHTML = `<h1>Ligues</h1><p class="sub">Le classement, les meneurs et les résultats de chaque ligue se calculent tout seuls à partir des matchs de ses clubs.</p>
+    <div id="out">${loading("Chargement des ligues…")}</div>`;
+  try {
+    const d = await api("leagues");
+    if (!d.stored) { $("out").innerHTML = `<div class="note">Les ligues demandent la base de données du Worker (liaison D1 nommée DB).</div>`; return; }
+    const list = d.leagues || [];
+    $("out").innerHTML = list.length ? `<div class="rows">` + list.map(l => `<a class="row" href="#/ligue/${enc(l.id)}"><span class="nm">${esc(l.name)}</span><span class="pillb">${num(l.count)} clubs</span></a>`).join("") + `</div>`
+      : `<p class="muted">Aucune ligue pour l'instant.</p>`;
+    $("out").insertAdjacentHTML("beforeend", `<p class="muted small" style="margin-top:14px">La création de ligues est fermée pour l'instant.</p>`);
+  } catch (err) { $("out").innerHTML = errorBox(err); }
+}
+
+async function viewLeague(id) {
+  app.innerHTML = `<div id="lghead">${loading("Chargement de la ligue…")}</div>`;
+  let d;
+  try { d = await api("league", { id }); } catch (err) { $("lghead").innerHTML = errorBox(err); return; }
+  const lg = d.league;
+  const draw = data => {
+    learnFromMatches(data.matches);
+    const { table, skaters, goalies, games } = leagueCompute(lg, data.matches || []);
+    const since = new Date(lg.start).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" });
+    const cell = (c, size) => `<a href="${clubLink(c.id, c.name)}" style="display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:600">${crest(c.id, c.name, size || 30)}<span class="cn">${esc(c.name)}</span></a>`;
+    const pl = p => `<a href="${playerLink(p.clubId, p.club, p.name)}">${esc(p.name)}</a>`;
+    app.innerHTML = `<h1>${esc(lg.name)}</h1>
+      <p class="sub">${lg.clubs.length} clubs, matchs ${lg.types.map(t => (TYPE_NAMES[t] || t).toLowerCase()).join(" et ")} depuis le ${since}. ${games.length} match${games.length > 1 ? "s" : ""} compté${games.length > 1 ? "s" : ""}.</p>
+      <div class="ptabs" id="ptabs" role="tablist"><button data-p="table" role="tab">Classement</button><button data-p="lead" role="tab">Meneurs</button><button data-p="games" role="tab">Matchs (${games.length})</button></div>
+      <section id="p-table">
+        <div class="wrap" style="margin-top:20px"><table><thead><tr><th>Rang</th><th style="text-align:left">Club</th><th>PTS</th><th>PJ</th><th>V</th><th>D</th><th>DP</th><th>BP</th><th>BC</th><th>Diff.</th></tr></thead><tbody>` +
+        table.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${cell(t)}</td><td class="lead">${t.pts}</td><td>${t.gp}</td><td>${t.w}</td><td>${t.l}</td><td>${t.otl}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.diff > 0 ? "+" : ""}${t.diff}</td></tr>`).join("") + `</tbody></table></div>
+        <p class="muted small">2 points par victoire, 1 point par défaite en prolongation. Seuls les matchs entre deux clubs de la ligue comptent.${games.length ? "" : " Aucun match enregistré pour l'instant : ils apparaîtront après les prochaines parties."}</p>
+      </section>
+      <section id="p-lead" hidden>
+        <h2>Patineurs</h2>${skaters.length ? `<div class="wrap"><table><thead><tr><th>Joueur</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>PTS/PJ</th><th>+/-</th><th>Tirs</th><th>MÉ</th></tr></thead><tbody>` +
+          skaters.slice(0, 30).map(p => `<tr><td>${pl(p)}</td><td style="text-align:left" class="muted hm">${esc(p.club)}</td><td>${p.gp}</td><td>${p.g}</td><td>${p.a}</td><td class="lead">${p.pts}</td><td>${(p.pts / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.shots}</td><td>${p.hits}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">Aucun match compté pour l'instant.</p>`}
+        <h2>Gardiens</h2>${goalies.length ? `<div class="wrap"><table><thead><tr><th>Gardien</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>V</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>Moy.</th><th>% arr.</th></tr></thead><tbody>` +
+          goalies.slice(0, 20).map(g => `<tr><td>${pl(g)}</td><td style="text-align:left" class="muted hm">${esc(g.club)}</td><td>${g.gp}</td><td>${g.w}</td><td>${g.sv}</td><td>${g.sh}</td><td>${g.ga}</td><td>${g.gaa.toFixed(2)}</td><td class="lead">${g.pct.toFixed(3)}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">Aucun match compté pour l'instant.</p>`}
+      </section>
+      <section id="p-games" hidden>
+        ${games.length ? `<div class="rows" style="margin-top:20px">${games.slice(0, 100).map(latestRow).join("")}</div>` : `<p class="muted" style="margin-top:20px">Aucun match compté pour l'instant.</p>`}
+      </section>
+      <div class="actions" style="margin-top:22px"><button class="ghost" id="share">Copier le lien</button><a href="#/ligue/${enc(lg.id)}/modifier"><button class="ghost">Modifier la ligue</button></a></div>`;
+    const ptabs = document.querySelectorAll("#ptabs button");
+    const show = t => ptabs.forEach(b => { const on = b.dataset.p === t; b.classList.toggle("on", on); $("p-" + b.dataset.p).hidden = !on; });
+    ptabs.forEach(b => b.onclick = () => show(b.dataset.p)); show("table");
+    $("share").onclick = () => copyLink(location.href);
+  };
+  draw(d);
+  // En arrière-plan : on va chercher les derniers matchs de chaque club chez EA, puis on recalcule.
+  if (lg.clubs.length <= 16) {
+    try {
+      await Promise.allSettled(lg.clubs.flatMap(c => lg.types.map(t => api("history", { clubId: c.id, matchType: t, limit: 1 }))));
+      const fresh = await api("league", { id, t: Date.now() });
+      if (location.hash.includes("/ligue/" + enc(id)) && !location.hash.includes("/modifier") && (fresh.matches || []).length !== (d.matches || []).length) { draw(fresh); toast("Classement mis à jour"); }
+    } catch (e) {}
+  }
+}
+
+async function viewLeagueForm(id) {
+  let lg = { name: "", clubs: [], start: Date.now(), types: ["club_private"] };
+  app.innerHTML = loading("Chargement…");
+  if (id) { try { lg = (await api("league", { id })).league; } catch (err) { app.innerHTML = errorBox(err); return; } }
+  const clubs = lg.clubs.map(c => ({ id: String(c.id), name: c.name }));
+  const iso = new Date(lg.start - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  app.innerHTML = `<h1>${id ? "Modifier la ligue" : "Créer une ligue"}</h1>
+    <p class="sub">${id ? "Entre le code de modification choisi à la création." : "Choisis les clubs. ChelZone suit ensuite leurs matchs et calcule le classement."}</p>
+    <form id="lf" class="lform">
+      <label>Nom de la ligue<input type="text" id="ln" maxlength="40" value="${esc(lg.name)}" placeholder="Ex. Ligue du jeudi"></label>
+      <label>Compter les matchs à partir du<input type="date" id="ld" value="${iso}"></label>
+      <fieldset><legend>Types de matchs comptés</legend>
+        ${Object.entries(TYPE_NAMES).reverse().map(([k, v]) => `<label class="chk"><input type="checkbox" value="${k}" ${lg.types.includes(k) ? "checked" : ""}> ${v === "Privés" ? "Matchs privés (recommandé pour une ligue)" : v === "Saison" ? "Matchs de saison" : "Matchs de séries"}</label>`).join("")}
+      </fieldset>
+      <label>Clubs de la ligue</label>
+      <div id="lclubs"></div>
+      <div class="search" style="margin-top:8px"><input type="text" id="lq" placeholder="Nom d'un club à ajouter" maxlength="40" aria-label="Nom d'un club à ajouter"><button type="button" class="ghost" id="lsearch">Chercher</button></div>
+      <div id="lres"></div>
+      <label style="margin-top:18px">Code de modification<input type="text" id="lc" maxlength="60" autocomplete="off" placeholder="${id ? "Le code choisi à la création" : "Au moins 4 caractères, à garder pour toi"}"></label>
+      <p class="muted small" style="margin:6px 0 0">${id ? "" : "Ce code sert à modifier la ligue plus tard. Il ne peut pas être récupéré si tu l'oublies."}</p>
+      ${id ? "" : `<label>Code administrateur<input type="password" id="la" maxlength="80" autocomplete="off" placeholder="Réservé à l'administrateur du site"></label>
+      <p class="muted small" style="margin:6px 0 0">La création de ligues est fermée au public pour l'instant.</p>`}
+      <div id="lerr"></div>
+      <div class="actions"><button id="lsave">${id ? "Enregistrer" : "Créer la ligue"}</button><a href="${id ? "#/ligue/" + enc(id) : "#/ligues"}"><button type="button" class="ghost">Annuler</button></a></div>
+    </form>`;
+  const drawClubs = () => {
+    $("lclubs").innerHTML = clubs.length ? `<div class="rows" style="margin-top:6px">` + clubs.map((c, i) => `<div class="row">${crest(c.id, c.name, 30)}<span class="nm">${esc(c.name)}</span><button type="button" class="ghost" data-rm="${i}">Retirer</button></div>`).join("") + `</div>`
+      : `<p class="muted small" style="margin:6px 0 0">Aucun club ajouté. Cherche un club ci-dessous.</p>`;
+    $("lclubs").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { clubs.splice(Number(b.dataset.rm), 1); drawClubs(); });
+  };
+  drawClubs();
+  const search = async () => {
+    const text = $("lq").value.trim(), res = $("lres");
+    if (text.length < 2) { res.innerHTML = `<p class="muted small">Écris au moins 2 lettres.</p>`; return; }
+    res.innerHTML = loading("Recherche…");
+    try {
+      const found = clubList(await api("clubs/search", { clubName: text }));
+      res.innerHTML = found.length ? `<div class="rows" style="margin-top:8px">` + found.map((c, i) => `<div class="row">${crest(c.id, c.name, 30)}<span class="nm">${esc(c.name)}</span><span class="ex">${c.w}-${c.l}-${c.otl}</span><button type="button" class="ghost" data-add="${i}">Ajouter</button></div>`).join("") + `</div>`
+        : `<p class="muted small">Aucun club trouvé pour « ${esc(text)} ».</p>`;
+      res.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+        const c = found[Number(b.dataset.add)];
+        if (clubs.length >= 32) { toast("Maximum de 32 clubs"); return; }
+        if (!clubs.some(x => x.id === c.id)) { clubs.push({ id: c.id, name: c.name }); drawClubs(); }
+        b.textContent = "Ajouté"; b.disabled = true;
+      });
+    } catch (err) { res.innerHTML = errorBox(err); }
+  };
+  $("lsearch").onclick = search;
+  $("lq").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  $("lf").onsubmit = async e => {
+    e.preventDefault();
+    const types = [...document.querySelectorAll("#lf input[type=checkbox]:checked")].map(x => x.value);
+    const dv = $("ld").value, start = dv ? new Date(dv + "T00:00:00").getTime() : Date.now();
+    const err = $("lerr"), btn = $("lsave");
+    btn.disabled = true; err.innerHTML = "";
+    try {
+      const r = await apiPost("league", { id: id || undefined, name: $("ln").value.trim(), clubs, code: $("lc").value, types, start, admin: $("la") ? $("la").value : undefined });
+      toast(id ? "Ligue enregistrée" : "Ligue créée");
+      location.hash = "#/ligue/" + enc(r.id);
+    } catch (ex) { err.innerHTML = `<div class="note err">${esc(ex.message)}</div>`; btn.disabled = false; }
+  };
+}
+
+// =====================================================================
 //  PAGE : COMPARER
 // =====================================================================
 function viewCompare(preA) {
@@ -1098,7 +1366,19 @@ function viewCompare(preA) {
         rows.map(r => {
           const x = ca[r[1]], y = cb[r[1]], aWin = r[3] ? x < y : x > y, bWin = r[3] ? y < x : y > x;
           return `<tr><td class="${aWin ? "best" : ""}">${fmt(x, r[2])}</td><td>${r[0]}</td><td class="${bWin ? "best" : ""}">${fmt(y, r[2])}</td></tr>`;
-        }).join("") + `</tbody></table></div><p class="muted small">En vert, le club qui a l'avantage sur chaque ligne.</p>`;
+        }).join("") + `</tbody></table></div><p class="muted small">En vert, le club qui a l'avantage sur chaque ligne.</p><div id="h2h"></div>`;
+      // Face-à-face : les matchs enregistrés entre ces deux clubs.
+      try {
+        const h = await api("h2h", { a: ca.id, b: cb.id });
+        const ms = (h && h.matches) || [];
+        if (!$("h2h") || !h.stored) return;
+        learnFromMatches(ms);
+        let wa = 0, wb = 0; for (const m of ms) { const x = num(((m.clubs || {})[ca.id] || {}).score), y = num(((m.clubs || {})[cb.id] || {}).score); if (x > y) wa++; else wb++; }
+        $("h2h").innerHTML = `<h2>Face-à-face</h2>` + (ms.length
+          ? `<p class="sub" style="margin-top:0">${ms.length} match${ms.length > 1 ? "s" : ""} enregistré${ms.length > 1 ? "s" : ""} : ${esc(ca.name)} ${wa} victoire${wa > 1 ? "s" : ""}, ${esc(cb.name)} ${wb}.</p><div id="h2hl">${ms.map(m => matchCard(m, ca.id, false)).join("")}</div>`
+          : `<p class="muted">Aucun match enregistré entre ces deux clubs pour l'instant.</p>`);
+        if ($("h2hl")) wireMatches($("h2hl"));
+      } catch (e) {}
     } catch (err) { out.innerHTML = errorBox(err); }
   };
 }
@@ -1106,17 +1386,31 @@ function viewCompare(preA) {
 // =====================================================================
 //  NAVIGATION
 // =====================================================================
-function router() {
-  const parts = location.hash.replace(/^#\/?/, "").split("/").map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
-  $("nav-home").classList.toggle("on", parts[0] !== "comparer" && parts[0] !== "classement");
+const hashParts = () => location.hash.replace(/^#\/?/, "").split("/").map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+function updateNav() {
+  const parts = hashParts();
+  const lg = parts[0] === "ligues" || parts[0] === "ligue";
+  $("nav-home").classList.toggle("on", parts[0] !== "comparer" && parts[0] !== "classement" && !lg);
   $("nav-rank").classList.toggle("on", parts[0] === "classement");
+  $("nav-lg").classList.toggle("on", lg);
   $("nav-cmp").classList.toggle("on", parts[0] === "comparer");
+  const mc = store.get("myclub", null), nm = $("nav-mine");
+  nm.hidden = !mc; nm.classList.remove("on");
+  if (mc) { nm.href = clubLink(mc.id, mc.name); if (parts[0] === "club" && parts[1] === mc.id) { nm.classList.add("on"); $("nav-home").classList.remove("on"); } }
+}
+function router() {
+  const parts = hashParts();
+  updateNav();
   $("tip").style.display = "none";
   window.scrollTo(0, 0);
   if (parts[0] === "club" && parts[1]) viewClub(parts[1], parts[2] || "", parts[3] === "m" ? parts[4] : null, parts[3] === "m" ? parts[5] : null);
   else if (parts[0] === "joueur" && parts[1] && parts[3]) viewPlayer(parts[1], parts[2] || "", parts[3]);
   else if (parts[0] === "comparer") viewCompare(parts[1]);
   else if (parts[0] === "classement") viewRanking(parts[1] === "clubs" ? "clubs" : "saison");
+  else if (parts[0] === "ligues") viewLeagues();
+  else if (parts[0] === "ligue" && parts[1] === "nouvelle") viewLeagueForm(null);
+  else if (parts[0] === "ligue" && parts[1] && parts[2] === "modifier") viewLeagueForm(parts[1]);
+  else if (parts[0] === "ligue" && parts[1]) viewLeague(parts[1]);
   else viewHome();
 }
 window.addEventListener("hashchange", router);

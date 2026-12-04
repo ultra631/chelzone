@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChelZone — Stats EASHL / World of Chel</title>
+<meta name="description" content="Stats de clubs et de joueurs EASHL / World of Chel : fiches, matchs, historique et comparaisons.">
 <style>
   :root {
     --bg: #0b1220; --panel: #131c2e; --panel2: #1a2640; --line: #26344f;
@@ -17,23 +18,30 @@
   header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.95);
     border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
   .bar { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; }
-  .logo { font-weight: 800; font-size: 20px; letter-spacing: .5px; color: var(--text); }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: .5px; color: var(--text); display: flex; align-items: center; gap: 8px; }
   .logo span { color: var(--accent); }
+  .logo svg { width: 26px; height: 26px; }
   nav { margin-left: auto; display: flex; gap: 14px; font-size: 14px; }
   nav a { color: var(--muted); font-weight: 600; }
   nav a.on { color: var(--accent); }
   main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
   h1 { font-size: 26px; margin: 8px 0 4px; }
-  h2 { font-size: 17px; margin: 28px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  h2 { font-size: 15px; margin: 30px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
   .sub { color: var(--muted); margin: 0 0 18px; }
+  .hero { text-align: center; padding: 26px 0 8px; }
+  .hero h1 { font-size: 32px; }
   .search { display: flex; gap: 8px; }
   input[type=text] { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line);
     color: var(--text); padding: 13px 14px; border-radius: 10px; font-size: 16px; outline: none; }
   input[type=text]:focus { border-color: var(--accent); }
   button { background: var(--accent); color: #04121c; border: 0; font-weight: 700; font-size: 15px;
-    padding: 12px 18px; border-radius: 10px; cursor: pointer; }
-  button.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 16px; }
+    padding: 12px 18px; border-radius: 10px; cursor: pointer; font-family: inherit; }
+  button.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); padding: 9px 14px; font-size: 14px; }
+  button.ghost.on { border-color: var(--gold); color: var(--gold); }
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 10px; }
+  .seg button { background: transparent; color: var(--muted); padding: 7px 16px; font-size: 14px; }
+  .seg button.on { background: var(--accent); color: #04121c; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: block; color: var(--text); }
   a.card:hover { border-color: var(--accent); }
   .card .name { font-weight: 700; font-size: 17px; }
@@ -42,11 +50,21 @@
   .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
   .tile .v { font-size: 22px; font-weight: 800; }
   .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .fact { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
+  .fact b { color: var(--text); }
+  .form { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { min-width: 54px; text-align: center; border-radius: 8px; padding: 5px 6px; font-size: 12px; font-weight: 700; color: var(--text); border: 1px solid transparent; }
+  .pill.W { background: rgba(61,220,151,.14); border-color: rgba(61,220,151,.35); }
+  .pill.L { background: rgba(255,93,115,.14); border-color: rgba(255,93,115,.35); }
+  .pill small { display: block; font-weight: 600; color: var(--muted); font-size: 11px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
   .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
   th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); }
   th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--panel); }
-  th { color: var(--muted); font-size: 12px; text-transform: uppercase; cursor: pointer; user-select: none; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  th[data-k] { cursor: pointer; user-select: none; }
   th.sorted { color: var(--accent); }
   tr:last-child td { border-bottom: 0; }
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -59,28 +77,41 @@
   .badge.L { background: rgba(255,93,115,.15); color: var(--loss); }
   .match .vs { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
   .match .score { font-weight: 800; font-size: 17px; }
-  .match .when { color: var(--muted); font-size: 12px; }
+  .match .when { color: var(--muted); font-size: 12px; font-weight: 400; }
   .match .body { display: none; padding: 0 12px 12px; }
   .match.open .body { display: block; }
-  .match h3 { font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+  .match h3 { font-size: 13px; color: var(--muted); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .6px; }
+  .tag { font-size: 11px; background: var(--panel2); border: 1px solid var(--line); color: var(--gold); border-radius: 6px; padding: 1px 6px; margin-left: 6px; }
+  .stars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .star { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+  .star b { color: var(--gold); margin-right: 6px; }
+  .star small { display: block; color: var(--muted); }
   .note { background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--gold);
     padding: 12px 14px; border-radius: 10px; color: var(--text); font-size: 14px; margin: 14px 0; }
   .err { border-left-color: var(--loss); }
   .muted { color: var(--muted); }
+  .small { font-size: 13px; }
   .cmp td:nth-child(2), .cmp th:nth-child(2) { text-align: center; color: var(--muted); }
+  .cmp td:first-child, .cmp th:first-child { text-align: right; position: static; }
+  .cmp td:last-child, .cmp th:last-child { text-align: left; }
   .cmp td.best { color: var(--win); font-weight: 800; }
   .spin { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent);
     border-radius: 50%; animation: r 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
   @keyframes r { to { transform: rotate(360deg); } }
-  details { margin-top: 24px; color: var(--muted); font-size: 13px; }
-  pre { background: #070c16; padding: 12px; border-radius: 10px; overflow: auto; max-height: 320px; font-size: 12px; }
+  .center { text-align: center; margin-top: 10px; }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 16px; }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #04121c;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #toast.show { opacity: 1; }
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="logo" href="#/">CHEL<span>ZONE</span></a>
+    <a class="logo" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="12" rx="13" ry="6" fill="#4cc9f0"/><path d="M3 12v8c0 3.3 5.8 6 13 6s13-2.7 13-6v-8c0 3.3-5.8 6-13 6S3 15.300 3 12z" fill="#2a86a8"/></svg>
+      CHEL<span>ZONE</span>
+    </a>
     <nav>
       <a href="#/" id="nav-home">Recherche</a>
       <a href="#/comparer" id="nav-cmp">Comparer</a>
@@ -89,10 +120,11 @@
 </header>
 <main id="app"></main>
 <footer>Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.</footer>
+<div id="toast"></div>
 
 <script>
 // =====================================================================
-//  CONFIGURATION — la seule chose à changer
+//  CONFIGURATION
 // =====================================================================
 const CONFIG = {
   API_BASE: "https://chelzone.dompierrekevin70.workers.dev",   // adresse de ton Worker Cloudflare
@@ -103,15 +135,45 @@ const CONFIG = {
 //  OUTILS
 // =====================================================================
 const app = document.getElementById("app");
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const enc = encodeURIComponent;
 const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
 // Retourne la première clé qui existe dans l'objet (les noms de champs d'EA varient).
 const pick = (o, keys, def = "") => { if (!o) return def; for (const k of keys) if (o[k] !== undefined && o[k] !== null && o[k] !== "") return o[k]; return def; };
 const fmt = (v, d = 0) => (v === "" || v === undefined || v === null) ? "–" : (d ? num(v).toFixed(d) : String(v));
-const POS = { center:"C", leftWing:"AG", rightWing:"AD", defenseMen:"D", leftDefense:"DG", rightDefense:"DD", goalie:"G", "0":"G","1":"DD","2":"DG","3":"AD","4":"AG","5":"C" };
+const mmss = s => { s = Math.round(num(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const pct = (a, b) => b ? (a / b * 100).toFixed(0) + " %" : "–";
+const POS = { center:"C", leftWing:"AG", rightWing:"AD", defenseMen:"D", leftDefense:"DG", rightDefense:"DD", goalie:"G" };
 const pos = p => POS[p] || (p ? String(p).slice(0, 3).toUpperCase() : "–");
 const loading = t => `<p class="muted"><span class="spin"></span>${esc(t)}</p>`;
 const errorBox = e => `<div class="note err"><b>Impossible de charger les données.</b><br>${esc(e.message || e)}</div>`;
+const dateFr = ts => ts ? new Date(ts * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1800); }
+async function copyLink(url) {
+  try { await navigator.clipboard.writeText(url); toast("Lien copié !"); }
+  catch (e) { window.prompt("Copie ce lien :", url); }
+}
+
+// Petite mémoire locale (favoris, clubs récents). Peut être vide ou bloquée : toujours protégée.
+const store = {
+  get(k, def) { try { const v = JSON.parse(localStorage.getItem("cz_" + k)); return v ?? def; } catch (e) { return def; } },
+  set(k, v) { try { localStorage.setItem("cz_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const favs = () => store.get("favs", []);
+const isFav = id => favs().some(f => f.id === String(id));
+function toggleFav(id, name) {
+  let list = favs();
+  if (isFav(id)) list = list.filter(f => f.id !== String(id)); else list.unshift({ id: String(id), name });
+  store.set("favs", list.slice(0, 30));
+}
+function addRecent(id, name) {
+  if (!name) return;
+  const list = store.get("recent", []).filter(r => r.id !== String(id));
+  list.unshift({ id: String(id), name });
+  store.set("recent", list.slice(0, 8));
+}
 
 async function api(route, params) {
   const url = new URL(CONFIG.API_BASE.replace(/\/+$/, "") + "/api/" + route);
@@ -122,7 +184,8 @@ async function api(route, params) {
   try { data = await res.json(); } catch (e) {}
   if (!res.ok) {
     const st = data && data.eaStatus ? " (EA : " + data.eaStatus + ")" : "";
-    throw new Error(((data && data.error) || ("Erreur " + res.status)) + st);
+    const err = new Error(((data && data.error) || ("Erreur " + res.status)) + st);
+    err.status = res.status; throw err;
   }
   return data;
 }
@@ -138,50 +201,79 @@ function clubList(data) {
     return { id: String(pick(c, ["clubId"], pick(c.clubInfo, ["clubId"]))), name: pick(c, ["name"], pick(c.clubInfo, ["name"], "?")),
       w, l, otl, gp, gf, ga, diff: gf - ga, winPct: gp ? (w / gp * 100) : 0,
       gfpg: gp ? gf / gp : 0, gapg: gp ? ga / gp : 0,
-      division: pick(c, ["currentDivision", "division"]), points: pick(c, ["points", "rankingPoints"]),
-      rank: pick(c, ["rank"]), raw: c };
+      division: pick(c, ["currentDivision", "division"]), points: pick(c, ["rankingPoints", "points"]), raw: c };
   });
 }
-const clubLink = c => "#/club/" + encodeURIComponent(c.id) + "/" + encodeURIComponent(c.name);
+const clubLink = (id, name) => "#/club/" + enc(id) + "/" + enc(name || "");
+const playerLink = (clubId, clubName, gamertag) => "#/joueur/" + enc(clubId) + "/" + enc(clubName || "") + "/" + enc(gamertag);
+const clubCard = c => `<a class="card" href="${clubLink(c.id, c.name)}"><div class="name">${esc(c.name)}</div>
+  <div class="meta">${c.w}-${c.l}-${c.otl} · ${c.gp} PJ${c.division !== "" ? " · Div. " + esc(c.division) : ""}</div></a>`;
+const miniCard = c => `<a class="card" href="${clubLink(c.id, c.name)}"><div class="name">${esc(c.name)}</div></a>`;
 
 // =====================================================================
-//  PAGE : RECHERCHE
+//  PAGE : ACCUEIL / RECHERCHE
 // =====================================================================
 function viewHome() {
+  let mode = store.get("mode", "club");
+  const f = favs(), rec = store.get("recent", []);
   app.innerHTML = `
-    <h1>Trouve un club EASHL</h1>
-    <p class="sub">Fiche, alignement, stats des joueurs et derniers matchs de n'importe quel club World of Chel.</p>
-    ${setupNote()}
+    <div class="hero">
+      <h1>Les stats de n'importe quel club de Chel</h1>
+      <p class="sub">Fiches, joueurs, matchs détaillés, historique et comparaisons EASHL.</p>
+    </div>
+    <div class="seg" id="seg"><button data-m="club">Club</button><button data-m="joueur">Joueur</button></div>
     <form class="search" id="f">
-      <input type="text" id="q" placeholder="Nom du club…" autocomplete="off" maxlength="40">
+      <input type="text" id="q" autocomplete="off" maxlength="40">
       <button>Chercher</button>
     </form>
-    <div id="out"></div>`;
-  const f = document.getElementById("f"), q = document.getElementById("q"), out = document.getElementById("out");
-  f.onsubmit = async e => {
+    <div id="out"></div>
+    <div id="home-extra">
+      ${f.length ? `<h2>★ Mes clubs favoris</h2><div class="grid">${f.map(miniCard).join("")}</div>` : ""}
+      ${rec.length ? `<h2>Consultés récemment</h2><div class="grid">${rec.map(miniCard).join("")}</div>` : ""}
+    </div>`;
+  const q = $("q"), out = $("out");
+  const setMode = m => {
+    mode = m; store.set("mode", m);
+    document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+    q.placeholder = m === "club" ? "Nom du club…" : "Gamertag du joueur…";
+  };
+  document.querySelectorAll("#seg button").forEach(b => b.onclick = () => { setMode(b.dataset.m); out.innerHTML = ""; q.focus(); });
+  setMode(mode);
+
+  $("f").onsubmit = async e => {
     e.preventDefault();
-    const name = q.value.trim();
-    if (name.length < 2) { out.innerHTML = `<p class="muted">Écris au moins 2 lettres.</p>`; return; }
+    const text = q.value.trim();
+    if (text.length < 2) { out.innerHTML = `<p class="muted">Écris au moins 2 lettres.</p>`; return; }
     out.innerHTML = loading("Recherche en cours…");
     try {
-      const clubs = clubList(await api("clubs/search", { clubName: name }));
-      if (!clubs.length) { out.innerHTML = `<p class="muted">Aucun club trouvé pour « ${esc(name)} ».</p>`; return; }
-      out.innerHTML = `<div class="grid">` + clubs.map(c => `
-        <a class="card" href="${clubLink(c)}">
-          <div class="name">${esc(c.name)}</div>
-          <div class="meta">${c.w}-${c.l}-${c.otl} · ${c.gp} PJ${c.division !== "" ? " · Div. " + esc(c.division) : ""}</div>
-        </a>`).join("") + `</div>`;
+      if (mode === "club") {
+        const clubs = clubList(await api("clubs/search", { clubName: text }));
+        out.innerHTML = clubs.length ? `<div class="grid">${clubs.map(clubCard).join("")}</div>`
+          : `<p class="muted">Aucun club trouvé pour « ${esc(text)} ».</p>`;
+      } else {
+        const data = await api("members/search", { memberName: text });
+        const list = (data && data.members) || [];
+        out.innerHTML = list.length ? playerSearchTable(list)
+          : `<p class="muted">Aucun joueur trouvé pour « ${esc(text)} ».</p>`;
+      }
     } catch (err) { out.innerHTML = errorBox(err); }
   };
-  q.focus();
 }
-function setupNote() {
-  return CONFIG.API_BASE.includes("TON-WORKER")
-    ? `<div class="note"><b>Configuration à faire :</b> remplace <code>TON-WORKER</code> dans <code>CONFIG.API_BASE</code> (en haut du script) par l'adresse de ton Worker Cloudflare.</div>` : "";
+
+function playerSearchTable(list) {
+  return `<div class="wrap" style="margin-top:14px"><table><thead><tr><th>Gamertag</th><th>Nom du joueur</th><th>Pos</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>MÉ</th><th>PJ gardien</th><th>Moy.</th></tr></thead><tbody>` +
+    list.map(m => {
+      const g = num(pick(m, ["skgoals", "goals"])), a = num(pick(m, ["skassists", "assists"]));
+      const glgp = num(pick(m, ["glgp"]));
+      return `<tr><td>${esc(pick(m, ["name"], "?"))}</td><td>${esc(pick(m, ["skplayername"], "–"))}</td><td>${pos(pick(m, ["favoritePosition"]))}</td>
+        <td>${fmt(pick(m, ["gamesplayed"]))}</td><td>${g}</td><td>${a}</td><td>${g + a}</td><td>${fmt(pick(m, ["skplusmin", "plusmin"]))}</td>
+        <td>${fmt(pick(m, ["skhits", "hits"]))}</td><td>${glgp || "–"}</td><td>${glgp ? fmt(pick(m, ["glgaa"]), 2) : "–"}</td></tr>`;
+    }).join("") + `</tbody></table></div>
+    <p class="muted small">EA ne dit pas dans quel club joue un joueur trouvé par gamertag. Pour sa fiche complète et ses matchs, ouvre son club et clique sur son nom.</p>`;
 }
 
 // =====================================================================
-//  PAGE : CLUB
+//  JOUEURS D'UN CLUB
 // =====================================================================
 const SK_COLS = [
   ["name", "Joueur", 0], ["pos", "Pos", 0], ["gp", "PJ", 0], ["g", "B", 0], ["a", "A", 0], ["pts", "PTS", 0],
@@ -195,138 +287,312 @@ function memberRows(data) {
   const sk = [], gl = [];
   for (const m of arr) {
     if (!m || typeof m !== "object") continue;
-    const name = pick(m, ["name", "playername", "skplayername"], "?");
-    const skgp = num(pick(m, ["skgp"])), glgp = num(pick(m, ["glgp"]));
-    const gp = skgp || (glgp ? 0 : num(pick(m, ["gamesplayed", "gamesPlayed"])));
+    const name = pick(m, ["name", "playername"], "?");
+    const glgp = num(pick(m, ["glgp"]));
+    const posGp = num(m.lwgp) + num(m.rwgp) + num(m.cgp) + num(m.dgp);
+    const gp = num(pick(m, ["skgp"])) || posGp || (glgp ? 0 : num(pick(m, ["gamesplayed", "gamesPlayed"])));
+    const g = num(pick(m, ["goals", "skgoals"])), a = num(pick(m, ["assists", "skassists"]));
     if (gp > 0) {
-      const g = num(pick(m, ["goals", "skgoals"])), a = num(pick(m, ["assists", "skassists"]));
       const pts = num(pick(m, ["points", "skpoints"])) || g + a;
       sk.push({ name, pos: pos(pick(m, ["favoritePosition", "position"])), gp, g, a, pts, ppg: gp ? pts / gp : 0,
         pm: num(pick(m, ["plusmin", "skplusmin"])), pim: num(pick(m, ["pim", "skpim"])),
         shots: num(pick(m, ["shots", "skshots"])), hits: num(pick(m, ["hits", "skhits"])),
-        passPct: num(pick(m, ["passpct", "skpasspct"])) });
+        passPct: num(pick(m, ["passpct", "skpasspct"])), raw: m });
     }
     if (glgp > 0) {
+      const sv = num(pick(m, ["glsavepct"]));
       gl.push({ name, gp: glgp, w: num(pick(m, ["glwins"])), l: num(pick(m, ["gllosses"])),
-        svPct: (v => v > 1 ? v / 100 : v)(num(pick(m, ["glsavepct"]))), gaa: num(pick(m, ["glgaa"])), so: num(pick(m, ["glso"])) });
+        svPct: sv > 1 ? sv / 100 : sv, gaa: num(pick(m, ["glgaa"])), so: num(pick(m, ["glso"])), raw: m });
     }
   }
   return { sk, gl };
 }
 
-function table(cols, rows, sortKey, id) {
-  const sorted = [...rows].sort((x, y) => typeof x[sortKey] === "string" ? String(x[sortKey]).localeCompare(y[sortKey]) : y[sortKey] - x[sortKey]);
-  return `<div class="wrap"><table data-id="${id}"><thead><tr>` +
-    cols.map(c => `<th data-k="${c[0]}" class="${c[0] === sortKey ? "sorted" : ""}">${c[1]}</th>`).join("") +
-    `</tr></thead><tbody>` +
-    sorted.map(r => `<tr>` + cols.map(c => `<td>${typeof r[c[0]] === "string" ? esc(r[c[0]]) : fmt(r[c[0]], c[2])}</td>`).join("") + `</tr>`).join("") +
-    `</tbody></table></div>`;
-}
-function mountTable(el, cols, rows, defKey, id) {
+function mountTable(el, cols, rows, defKey, nameLink) {
   let key = defKey;
   const draw = () => {
-    el.innerHTML = rows.length ? table(cols, rows, key, id) : `<p class="muted">Aucune donnée.</p>`;
+    if (!rows.length) { el.innerHTML = `<p class="muted">Aucune donnée.</p>`; return; }
+    const sorted = [...rows].sort((x, y) => typeof x[key] === "string" ? String(x[key]).localeCompare(y[key]) : y[key] - x[key]);
+    el.innerHTML = `<div class="wrap"><table><thead><tr>` +
+      cols.map(c => `<th data-k="${c[0]}" class="${c[0] === key ? "sorted" : ""}">${c[1]}</th>`).join("") + `</tr></thead><tbody>` +
+      sorted.map(r => `<tr>` + cols.map(c => {
+        if (c[0] === "name") return `<td>${nameLink ? `<a href="${nameLink(r.name)}">${esc(r.name)}</a>` : esc(r.name)}</td>`;
+        return `<td>${typeof r[c[0]] === "string" ? esc(r[c[0]]) : fmt(r[c[0]], c[2])}</td>`;
+      }).join("") + `</tr>`).join("") + `</tbody></table></div>`;
     el.querySelectorAll("th").forEach(th => th.onclick = () => { key = th.dataset.k; draw(); });
   };
   draw();
 }
 
+// =====================================================================
+//  MATCHS
+// =====================================================================
 const MATCH_TYPES = [["gameType5", "Saison"], ["gameType10", "Séries"], ["club_private", "Privés"]];
 
-function matchPlayers(players) {
-  const rows = Object.values(players || {}).filter(p => p && typeof p === "object");
-  if (!rows.length) return `<p class="muted">Détails indisponibles.</p>`;
-  return `<div class="wrap"><table><thead><tr><th>Joueur</th><th>Pos</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>Tirs</th><th>MÉ</th><th>Arr.</th></tr></thead><tbody>` +
-    rows.map(p => {
-      const g = num(pick(p, ["skgoals"])), a = num(pick(p, ["skassists"]));
-      const isG = pos(pick(p, ["position"])) === "G";
-      return `<tr><td>${esc(pick(p, ["playername", "name"], "?"))}</td><td>${pos(pick(p, ["position"]))}</td><td>${g}</td><td>${a}</td><td>${g + a}</td>
-        <td>${fmt(pick(p, ["skplusmin"]))}</td><td>${fmt(pick(p, ["skshots"]))}</td><td>${fmt(pick(p, ["skhits"]))}</td>
-        <td>${isG ? fmt(pick(p, ["glsaves"])) + "/" + fmt(pick(p, ["glshots"])) : "–"}</td></tr>`;
-    }).join("") + `</tbody></table></div>`;
+// Charge les matchs (avec historique si le Worker l'offre, sinon les derniers matchs d'EA).
+async function loadMatches(clubId, type, limit, offset) {
+  try {
+    return await api("history", { clubId, matchType: type, limit, offset });
+  } catch (err) {
+    if (err.status !== 404) throw err;                 // ancien Worker sans la route "history"
+    const data = await api("clubs/matches", { clubIds: clubId, matchType: type });
+    const list = Array.isArray(data) ? data : [];
+    return { stored: false, total: list.length, matches: offset ? [] : list };
+  }
 }
 
-function matchCard(m, clubId) {
+const teamSum = (players, key) => Object.values(players || {}).reduce((s, p) => s + num(p[key]), 0);
+
+function threeStars(m) {
+  const all = [];
+  for (const [cid, list] of Object.entries(m.players || {})) {
+    for (const p of Object.values(list || {})) {
+      const g = num(p.skgoals), a = num(p.skassists), isG = p.position === "goalie";
+      const score = isG ? num(p.glsaves) * 0.22 - num(p.glga) * 1.0 + (num(p.glshots) > 0 && num(p.glga) === 0 ? 2 : 0)
+        : g * 3 + a * 2 + num(p.skshots) * 0.25 + num(p.skhits) * 0.15 + num(p.sktakeaways) * 0.25 + num(p.skplusmin) * 0.4 - num(p.skgiveaways) * 0.1;
+      const line = isG ? `${num(p.glsaves)} arrêts sur ${num(p.glshots)} tirs` : `${g} B, ${a} A, ${num(p.skshots)} tirs`;
+      all.push({ name: pick(p, ["playername"], "?"), club: pick((m.clubs[cid] || {}).details, ["name"], ""), score, line });
+    }
+  }
+  return all.sort((x, y) => y.score - x.score).slice(0, 3);
+}
+
+function matchPlayers(players, clubId, clubName) {
+  const rows = Object.values(players || {}).filter(p => p && typeof p === "object");
+  if (!rows.length) return `<p class="muted small">Détails indisponibles.</p>`;
+  const sk = rows.filter(p => p.position !== "goalie"), gl = rows.filter(p => p.position === "goalie");
+  const link = p => { const n = pick(p, ["playername", "name"], "?"); return `<a href="${playerLink(clubId, clubName, n)}">${esc(n)}</a>${num(p.player_dnf) ? `<span class="tag">DNF</span>` : ""}`; };
+  let html = "";
+  if (sk.length) html += `<div class="wrap"><table><thead><tr><th>Joueur</th><th>Pos</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>Tirs</th><th>MÉ</th><th>MAJ</th><th>Passes</th><th>Récup.</th><th>Rev.</th><th>PUN</th><th>TG</th></tr></thead><tbody>` +
+    sk.map(p => {
+      const g = num(p.skgoals), a = num(p.skassists);
+      return `<tr><td>${link(p)}</td><td>${pos(p.position)}</td><td>${g}</td><td>${a}</td><td>${g + a}</td><td>${fmt(p.skplusmin)}</td><td>${fmt(p.skshots)}</td><td>${fmt(p.skhits)}</td>
+        <td>${num(p.skfow)}-${num(p.skfol)}</td><td>${num(p.skpasses)}/${num(p.skpassattempts)}</td><td>${fmt(p.sktakeaways)}</td><td>${fmt(p.skgiveaways)}</td><td>${fmt(p.skpim)}</td><td>${p.toiseconds !== undefined ? mmss(p.toiseconds) : "–"}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+  if (gl.length) html += `<div class="wrap" style="margin-top:6px"><table><thead><tr><th>Gardien</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>% Arr.</th></tr></thead><tbody>` +
+    gl.map(p => { const s = num(p.glsaves), sh = num(p.glshots);
+      return `<tr><td>${link(p)}</td><td>${s}</td><td>${sh}</td><td>${fmt(p.glga)}</td><td>${sh ? (s / sh).toFixed(3) : "–"}</td></tr>`; }).join("") + `</tbody></table></div>`;
+  return html;
+}
+
+function matchCard(m, clubId, open) {
   const clubs = m.clubs || {};
   const me = clubs[clubId] || {};
   const oppId = String(pick(me, ["opponentClubId"], Object.keys(clubs).find(k => k !== clubId) || ""));
   const opp = clubs[oppId] || {};
   const myScore = num(pick(me, ["score", "goals"])), oppScore = num(pick(opp, ["score", "goals"]));
   const res = myScore > oppScore ? "W" : "L";
-  const oppName = pick(opp.details, ["name"], "Adversaire");
-  const myName = pick(me.details, ["name"], "Club");
-  const ts = num(pick(m, ["timestamp"]));
-  const when = ts ? new Date(ts * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-  const players = m.players || {};
-  return `<div class="match">
+  const oppName = pick(opp.details, ["name"], "Adversaire"), myName = pick(me.details, ["name"], "Club");
+  const P = m.players || {}, pm = P[clubId], po = P[oppId];
+  const dnf = num(me.winnerByDnf) || num(opp.winnerByDnf) || num(me.winnerByGoalieDnf) || num(opp.winnerByGoalieDnf);
+  // [libellé, valeur A, valeur B, texte A, texte B]
+  const rows = [
+    ["Tirs", num(me.shots), num(opp.shots)],
+    ["Mises en échec", teamSum(pm, "skhits"), teamSum(po, "skhits")],
+    ["Mises au jeu gagnées", teamSum(pm, "skfow"), teamSum(po, "skfow")],
+    ["Passes réussies", num(me.passc), num(opp.passc), `${num(me.passc)}/${num(me.passa)} (${pct(num(me.passc), num(me.passa))})`, `${num(opp.passc)}/${num(opp.passa)} (${pct(num(opp.passc), num(opp.passa))})`],
+    ["Temps en zone offensive", num(me.toa), num(opp.toa), mmss(me.toa), mmss(opp.toa)],
+    ["Avantage numérique", num(me.ppg), num(opp.ppg), `${num(me.ppg)}/${num(me.ppo)}`, `${num(opp.ppg)}/${num(opp.ppo)}`],
+    ["Minutes de punition", -teamSum(pm, "skpim"), -teamSum(po, "skpim"), teamSum(pm, "skpim"), teamSum(po, "skpim")]
+  ];
+  const stars = threeStars(m);
+  const link = location.href.split("#")[0] + clubLink(clubId, myName) + "/m/" + enc(m.matchId) + "/" + enc(m.type || "");
+  return `<div class="match${open ? " open" : ""}" data-id="${esc(m.matchId)}">
     <div class="head">
       <div class="badge ${res}">${res === "W" ? "V" : "D"}</div>
-      <div class="vs">vs ${oppId ? `<a href="#/club/${encodeURIComponent(oppId)}/${encodeURIComponent(oppName)}" onclick="event.stopPropagation()">${esc(oppName)}</a>` : esc(oppName)}
-        <div class="when">${esc(when)} · Tirs ${fmt(pick(me, ["shots"]))}-${fmt(pick(opp, ["shots"]))}</div></div>
+      <div class="vs">vs ${oppId ? `<a href="${clubLink(oppId, oppName)}" onclick="event.stopPropagation()">${esc(oppName)}</a>` : esc(oppName)}${dnf ? `<span class="tag">DNF</span>` : ""}
+        <div class="when">${esc(dateFr(num(m.timestamp)))} · Tirs ${num(me.shots)}-${num(opp.shots)}</div></div>
       <div class="score">${myScore}–${oppScore}</div>
     </div>
     <div class="body">
-      <h3>${esc(myName)}</h3>${matchPlayers(players[clubId])}
-      <h3>${esc(oppName)}</h3>${matchPlayers(players[oppId])}
+      <h3>Comparaison</h3>
+      <div class="wrap"><table class="cmp"><thead><tr><th>${esc(myName)}</th><th></th><th>${esc(oppName)}</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td class="${r[1] > r[2] ? "best" : ""}">${esc(r[3] ?? r[1])}</td><td>${r[0]}</td><td class="${r[2] > r[1] ? "best" : ""}">${esc(r[4] ?? r[2])}</td></tr>`).join("") +
+      `</tbody></table></div>
+      ${stars.length ? `<h3>Étoiles du match (calcul ChelZone)</h3><div class="stars">` + stars.map((s, i) =>
+        `<div class="star"><b>${"★".repeat(3 - i)}</b>${esc(s.name)}<small>${esc(s.club)} · ${esc(s.line)}</small></div>`).join("") + `</div>` : ""}
+      <h3>${esc(myName)}</h3>${matchPlayers(pm, clubId, myName)}
+      <h3>${esc(oppName)}</h3>${matchPlayers(po, oppId, oppName)}
+      <div class="actions"><button class="ghost" data-copy="${esc(link)}">Copier le lien du match</button></div>
     </div>
   </div>`;
 }
 
-async function viewClub(id, name) {
+function wireMatches(box) {
+  box.querySelectorAll(".match .head").forEach(h => { if (!h.dataset.w) { h.dataset.w = 1; h.onclick = () => h.parentElement.classList.toggle("open"); } });
+  box.querySelectorAll("[data-copy]").forEach(b => { if (!b.dataset.w) { b.dataset.w = 1; b.onclick = () => copyLink(b.dataset.copy); } });
+}
+
+// =====================================================================
+//  PAGE : CLUB
+// =====================================================================
+function recentForm(raw) {
+  const pills = [];
+  for (let i = 0; i < 10; i++) {
+    const sc = raw["recentScore" + i], oppId = raw["recentOpponent" + i];
+    if (!sc || !/^\d+-\d+$/.test(sc)) continue;
+    const [oppGoals, myGoals] = sc.split("-").map(Number);       // EA écrit « adversaire-nous »
+    if (!myGoals && !oppGoals && !num(oppId)) continue;
+    const res = myGoals > oppGoals ? "W" : "L";
+    const inner = `${res === "W" ? "V" : "D"}<small>${myGoals}–${oppGoals}</small>`;
+    pills.push(num(oppId) ? `<a class="pill ${res}" href="${clubLink(oppId, "")}" title="Voir l'adversaire">${inner}</a>` : `<span class="pill ${res}">${inner}</span>`);
+  }
+  return pills.length ? `<h2>Forme récente</h2><div class="form">${pills.join("")}</div><p class="muted small">Du plus récent au plus ancien. Clique sur un résultat pour voir l'adversaire.</p>` : "";
+}
+
+async function viewClub(id, name, openMatch, openType) {
+  // Lien sans nom (ex. depuis « Forme récente ») : on va chercher le nom du club.
+  if (!name) {
+    app.innerHTML = loading("Chargement du club…");
+    try {
+      const info = await api("clubs/info", { clubIds: id });
+      const n = pick(info && info[id], ["name"]);
+      if (n) { location.replace(clubLink(id, n)); return; }
+    } catch (e) {}
+  }
+  addRecent(id, name);
   app.innerHTML = `<h1>${esc(name || "Club")}</h1><p class="sub">Club n° ${esc(id)}</p>
     <div id="rec">${loading("Chargement de la fiche…")}</div>
-    <h2>Derniers matchs</h2>
-    <div class="tabs" id="tabs">${MATCH_TYPES.map((t, i) => `<button data-t="${t[0]}" class="${i ? "" : "on"}">${t[1]}</button>`).join("")}</div>
-    <div id="matches"></div>
+    <div class="actions">
+      <button class="ghost" id="fav"></button>
+      <button class="ghost" id="share">Copier le lien</button>
+      <a href="#/comparer/${enc(name || "")}"><button class="ghost">Comparer</button></a>
+    </div>
+    <div id="form"></div>
+    <h2>Matchs</h2>
+    <div class="tabs" id="tabs">${MATCH_TYPES.map(t => `<button data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
+    <div id="hist" class="muted small"></div>
+    <div id="matches"></div><div class="center" id="more"></div>
     <h2>Patineurs</h2><div id="sk">${loading("Chargement des joueurs…")}</div>
-    <h2>Gardiens</h2><div id="gl"></div>
-    <details><summary>Données brutes (pour déboguer)</summary><pre id="raw"></pre></details>`;
-  const raw = {};
-  const showRaw = () => { const el = document.getElementById("raw"); if (el) el.textContent = JSON.stringify(raw, null, 1).slice(0, 20000); };
+    <h2>Gardiens</h2><div id="gl"></div>`;
+
+  const favBtn = $("fav");
+  const drawFav = () => { const on = isFav(id); favBtn.textContent = on ? "★ Favori" : "☆ Ajouter aux favoris"; favBtn.classList.toggle("on", on); };
+  favBtn.onclick = () => { toggleFav(id, name); drawFav(); }; drawFav();
+  $("share").onclick = () => copyLink(location.href.split("#")[0] + clubLink(id, name));
 
   // Fiche du club (via la recherche par nom, puis on garde le bon numéro de club)
   (async () => {
-    const rec = document.getElementById("rec");
+    const rec = $("rec");
     try {
       const found = name ? clubList(await api("clubs/search", { clubName: name })) : [];
       const c = found.find(x => x.id === String(id));
       if (!c) { rec.innerHTML = `<p class="muted">Fiche indisponible pour ce club.</p>`; return; }
-      raw.club = c.raw; showRaw();
+      const r = c.raw;
       const tiles = [["Fiche", `${c.w}-${c.l}-${c.otl}`], ["PJ", c.gp], ["% Vict.", c.winPct.toFixed(1)], ["Buts pour", c.gf],
         ["Buts contre", c.ga], ["Diff.", (c.diff > 0 ? "+" : "") + c.diff], ["Division", c.division === "" ? "–" : c.division], ["Points", c.points === "" ? "–" : c.points]];
-      rec.innerHTML = `<div class="tiles">` + tiles.map(t => `<div class="tile"><div class="v">${esc(t[1])}</div><div class="l">${t[0]}</div></div>`).join("") +
-        `</div><p style="margin-top:12px"><a href="#/comparer/${encodeURIComponent(c.name)}"><button class="ghost">Comparer avec un autre club</button></a></p>`;
+      const facts = [["Saisons", r.seasons], ["Titres", r.titlesWon], ["Meilleure division", r.bestDivision], ["Promotions", r.promotions],
+        ["Relégations", r.relegations], ["Titres de ligue", r.leaguesWon], ["Coupes", r.totalCupsWon], ["Buts/match", c.gfpg.toFixed(2)], ["Buts contre/match", c.gapg.toFixed(2)]]
+        .filter(f => f[1] !== undefined && f[1] !== null && f[1] !== "");
+      rec.innerHTML = `<div class="tiles">` + tiles.map(t => `<div class="tile"><div class="v">${esc(t[1])}</div><div class="l">${t[0]}</div></div>`).join("") + `</div>
+        <div class="facts">` + facts.map(f => `<span class="fact">${f[0]} : <b>${esc(f[1])}</b></span>`).join("") + `</div>`;
+      $("form").innerHTML = recentForm(r);
     } catch (err) { rec.innerHTML = errorBox(err); }
   })();
 
   // Joueurs
   (async () => {
     try {
-      const data = await api("members/stats", { clubId: id });
-      raw.membres = (data && data.members ? data.members.slice(0, 2) : data); showRaw();
-      const { sk, gl } = memberRows(data);
-      mountTable(document.getElementById("sk"), SK_COLS, sk, "pts", "sk");
-      mountTable(document.getElementById("gl"), GL_COLS, gl, "gp", "gl");
-    } catch (err) { document.getElementById("sk").innerHTML = errorBox(err); }
+      const { sk, gl } = memberRows(await api("members/stats", { clubId: id }));
+      const link = n => playerLink(id, name, n);
+      mountTable($("sk"), SK_COLS, sk, "pts", link);
+      mountTable($("gl"), GL_COLS, gl, "gp", link);
+    } catch (err) { $("sk").innerHTML = errorBox(err); }
   })();
 
-  // Matchs
-  const box = document.getElementById("matches");
-  const loadMatches = async type => {
-    box.innerHTML = loading("Chargement des matchs…");
+  // Matchs + historique
+  const box = $("matches"), more = $("more"), hist = $("hist");
+  const PAGE = 10;
+  let type = MATCH_TYPES.some(t => t[0] === openType) ? openType : MATCH_TYPES[0][0], shown = 0;
+  const loadPage = async reset => {
+    if (reset) { shown = 0; box.innerHTML = loading("Chargement des matchs…"); more.innerHTML = ""; hist.textContent = ""; }
     try {
-      const data = await api("clubs/matches", { clubIds: id, matchType: type });
-      const list = Array.isArray(data) ? data : [];
-      if (list[0]) { raw.match = list[0]; showRaw(); }
-      box.innerHTML = list.length ? list.map(m => matchCard(m, String(id))).join("") : `<p class="muted">Aucun match récent dans cette catégorie.</p>`;
-      box.querySelectorAll(".match .head").forEach(h => h.onclick = () => h.parentElement.classList.toggle("open"));
-    } catch (err) { box.innerHTML = errorBox(err); }
+      const data = await loadMatches(id, type, PAGE, shown);
+      const list = data.matches || [];
+      if (reset) box.innerHTML = "";
+      box.insertAdjacentHTML("beforeend", list.map(m => matchCard(m, String(id), String(m.matchId) === String(openMatch))).join(""));
+      shown += list.length;
+      if (!shown) box.innerHTML = `<p class="muted">Aucun match dans cette catégorie.</p>`;
+      hist.textContent = data.stored
+        ? `${data.total} match${data.total > 1 ? "s" : ""} enregistré${data.total > 1 ? "s" : ""}${data.oldest ? " depuis le " + new Date(data.oldest * 1000).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" }) : ""}.`
+        : (shown ? "Seuls les derniers matchs fournis par EA sont affichés." : "");
+      more.innerHTML = data.stored && shown < data.total ? `<button class="ghost" id="morebtn">Voir plus de matchs</button>` : "";
+      if ($("morebtn")) $("morebtn").onclick = () => { more.innerHTML = loading("Chargement…"); loadPage(false); };
+      wireMatches(box);
+      const target = openMatch && box.querySelector(".match.open");
+      if (reset && target) target.scrollIntoView({ block: "center" });
+    } catch (err) { if (reset) box.innerHTML = errorBox(err); else more.innerHTML = errorBox(err); }
   };
-  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); loadMatches(b.dataset.t);
-  });
-  loadMatches(MATCH_TYPES[0][0]);
+  const tabs = document.querySelectorAll("#tabs button");
+  const mark = () => tabs.forEach(b => b.classList.toggle("on", b.dataset.t === type));
+  tabs.forEach(b => b.onclick = () => { type = b.dataset.t; openMatch = null; mark(); loadPage(true); });
+  mark(); loadPage(true);
+}
+
+// =====================================================================
+//  PAGE : JOUEUR
+// =====================================================================
+async function viewPlayer(clubId, clubName, gamertag) {
+  app.innerHTML = `<h1>${esc(gamertag)}</h1>
+    <p class="sub">Joueur de <a href="${clubLink(clubId, clubName)}">${esc(clubName || "club n° " + clubId)}</a></p>
+    <div class="actions" style="margin-bottom:16px"><button class="ghost" id="share">Copier le lien</button></div>
+    <div id="stats">${loading("Chargement des stats…")}</div>
+    <h2>Ses derniers matchs avec ce club</h2><div id="log">${loading("Chargement des matchs…")}</div>`;
+  $("share").onclick = () => copyLink(location.href);
+  const tiles = arr => `<div class="tiles">` + arr.map(t => `<div class="tile"><div class="v">${esc(t[1])}</div><div class="l">${t[0]}</div></div>`).join("") + `</div>`;
+
+  (async () => {
+    const el = $("stats");
+    try {
+      const { sk, gl } = memberRows(await api("members/stats", { clubId }));
+      const s = sk.find(x => x.name === gamertag), g = gl.find(x => x.name === gamertag);
+      if (!s && !g) { el.innerHTML = `<p class="muted">Ce joueur ne fait pas partie des membres actuels du club (invité ou ancien membre). Ses matchs enregistrés restent affichés plus bas.</p>`; return; }
+      const raw = (s || g).raw;
+      let html = "";
+      const proName = pick(raw, ["skplayername"]);
+      const posList = [["AG", raw.lwgp], ["C", raw.cgp], ["AD", raw.rwgp], ["D", raw.dgp], ["G", raw.glgp]].filter(p => num(p[1]) > 0);
+      html += `<div class="facts" style="margin:0 0 14px">${proName ? `<span class="fact">Nom du joueur : <b>${esc(proName)}</b></span>` : ""}
+        <span class="fact">Position préférée : <b>${pos(pick(raw, ["favoritePosition"]))}</b></span>
+        ${posList.map(p => `<span class="fact">${p[0]} : <b>${num(p[1])} PJ</b></span>`).join("")}</div>`;
+      if (s) html += `<h2 style="margin-top:0">Patineur</h2>` + tiles([["PJ", s.gp], ["Buts", s.g], ["Passes", s.a], ["Points", s.pts], ["PTS/PJ", s.ppg.toFixed(2)],
+        ["+/-", s.pm], ["Punitions", s.pim], ["Tirs", s.shots], ["% Tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% Passe", s.passPct ? s.passPct.toFixed(1) : "–"]]);
+      if (g) html += `<h2>Gardien</h2>` + tiles([["PJ", g.gp], ["Victoires", g.w], ["Défaites", g.l], ["% Arr.", g.svPct.toFixed(3)], ["Moyenne", g.gaa.toFixed(2)], ["Blanchissages", g.so]]);
+      el.innerHTML = html;
+    } catch (err) { el.innerHTML = errorBox(err); }
+  })();
+
+  (async () => {
+    const el = $("log");
+    try {
+      const res = await Promise.allSettled(MATCH_TYPES.map(t => loadMatches(clubId, t[0], 50, 0)));
+      const names = Object.fromEntries(MATCH_TYPES);
+      const rows = [];
+      res.forEach((r, i) => {
+        if (r.status !== "fulfilled") return;
+        for (const m of r.value.matches || []) {
+          const p = Object.values((m.players || {})[clubId] || {}).find(x => pick(x, ["playername"]) === gamertag);
+          if (p) rows.push({ m, p, type: MATCH_TYPES[i][0] });
+        }
+      });
+      rows.sort((a, b) => num(b.m.timestamp) - num(a.m.timestamp));
+      if (!rows.length) { el.innerHTML = `<p class="muted">Aucun match enregistré pour ce joueur.</p>`; return; }
+      const skR = rows.filter(r => r.p.position !== "goalie");
+      const sum = k => skR.reduce((s, r) => s + num(r.p[k]), 0);
+      let html = "";
+      if (skR.length) html += `<p class="muted small">Sur ${skR.length} match${skR.length > 1 ? "s" : ""} comme patineur : <b style="color:var(--text)">${sum("skgoals")} B, ${sum("skassists")} A, ${((sum("skgoals") + sum("skassists")) / skR.length).toFixed(2)} PTS/match, ${(sum("skshots") / skR.length).toFixed(1)} tirs/match</b></p>`;
+      html += `<div class="wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Adversaire</th><th>Rés.</th><th>Pos</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>Tirs</th><th>MÉ</th><th>Arrêts</th></tr></thead><tbody>` +
+        rows.map(({ m, p, type }) => {
+          const me = m.clubs[clubId] || {}, oppId = String(pick(me, ["opponentClubId"], "")), opp = m.clubs[oppId] || {};
+          const a = num(pick(me, ["score"])), b = num(pick(opp, ["score"])), isG = p.position === "goalie";
+          const g = num(p.skgoals), as = num(p.skassists), oppName = pick(opp.details, ["name"], "?");
+          return `<tr><td><a href="${clubLink(clubId, clubName)}/m/${enc(m.matchId)}/${enc(type)}">${esc(dateFr(num(m.timestamp)))}</a></td><td>${names[type]}</td>
+            <td><a href="${clubLink(oppId, oppName)}">${esc(oppName)}</a></td><td style="color:var(--${a > b ? "win" : "loss"})">${a > b ? "V" : "D"} ${a}–${b}</td><td>${pos(p.position)}</td>
+            <td>${isG ? "–" : g}</td><td>${isG ? "–" : as}</td><td>${isG ? "–" : g + as}</td><td>${isG ? "–" : fmt(p.skplusmin)}</td><td>${isG ? "–" : fmt(p.skshots)}</td><td>${isG ? "–" : fmt(p.skhits)}</td>
+            <td>${isG ? num(p.glsaves) + "/" + num(p.glshots) : "–"}</td></tr>`;
+        }).join("") + `</tbody></table></div>`;
+      el.innerHTML = html;
+    } catch (err) { el.innerHTML = errorBox(err); }
+  })();
 }
 
 // =====================================================================
@@ -338,11 +604,11 @@ function viewCompare(preA) {
       <div class="search" style="margin-bottom:8px"><input type="text" id="a" placeholder="Club A" value="${esc(preA || "")}" maxlength="40"></div>
       <div class="search"><input type="text" id="b" placeholder="Club B" maxlength="40"><button>Comparer</button></div>
     </form><div id="out"></div>`;
-  const out = document.getElementById("out");
+  const out = $("out");
   const best = (name, list) => list.find(c => c.name.toLowerCase() === name.toLowerCase()) || list[0];
-  document.getElementById("f").onsubmit = async e => {
+  $("f").onsubmit = async e => {
     e.preventDefault();
-    const a = document.getElementById("a").value.trim(), b = document.getElementById("b").value.trim();
+    const a = $("a").value.trim(), b = $("b").value.trim();
     if (a.length < 2 || b.length < 2) { out.innerHTML = `<p class="muted">Écris les deux noms.</p>`; return; }
     out.innerHTML = loading("Comparaison en cours…");
     try {
@@ -354,7 +620,7 @@ function viewCompare(preA) {
         ["% Victoires", "winPct", 1], ["Buts pour", "gf", 0], ["Buts contre", "ga", 0, true], ["Différentiel", "diff", 0],
         ["Buts pour / PJ", "gfpg", 2], ["Buts contre / PJ", "gapg", 2, true]];
       out.innerHTML = `<div class="wrap" style="margin-top:16px"><table class="cmp"><thead><tr>
-        <th><a href="${clubLink(ca)}">${esc(ca.name)}</a></th><th></th><th><a href="${clubLink(cb)}">${esc(cb.name)}</a></th></tr></thead><tbody>` +
+        <th><a href="${clubLink(ca.id, ca.name)}">${esc(ca.name)}</a></th><th></th><th><a href="${clubLink(cb.id, cb.name)}">${esc(cb.name)}</a></th></tr></thead><tbody>` +
         rows.map(r => {
           const x = ca[r[1]], y = cb[r[1]], aWin = r[3] ? x < y : x > y, bWin = r[3] ? y < x : y > x;
           return `<tr><td class="${aWin ? "best" : ""}">${fmt(x, r[2])}</td><td>${r[0]}</td><td class="${bWin ? "best" : ""}">${fmt(y, r[2])}</td></tr>`;
@@ -367,11 +633,12 @@ function viewCompare(preA) {
 //  NAVIGATION
 // =====================================================================
 function router() {
-  const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-  document.getElementById("nav-home").classList.toggle("on", parts[0] !== "comparer");
-  document.getElementById("nav-cmp").classList.toggle("on", parts[0] === "comparer");
+  const parts = location.hash.replace(/^#\/?/, "").split("/").map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+  $("nav-home").classList.toggle("on", parts[0] !== "comparer");
+  $("nav-cmp").classList.toggle("on", parts[0] === "comparer");
   window.scrollTo(0, 0);
-  if (parts[0] === "club" && parts[1]) viewClub(parts[1], parts.slice(2).join("/"));
+  if (parts[0] === "club" && parts[1]) viewClub(parts[1], parts[2] || "", parts[3] === "m" ? parts[4] : null, parts[3] === "m" ? parts[5] : null);
+  else if (parts[0] === "joueur" && parts[1] && parts[3]) viewPlayer(parts[1], parts[2] || "", parts[3]);
   else if (parts[0] === "comparer") viewCompare(parts[1]);
   else viewHome();
 }

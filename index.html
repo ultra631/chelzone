@@ -522,6 +522,10 @@ const EN = {
   "Meilleurs joueurs des équipes de la ligue": "Top players from the league's teams", "Chargement des équipes…": "Loading teams…",
   "Aucune équipe trouvée pour l'instant.": "No teams found yet.", "Les joueurs des équipes de la ligue arrivent bientôt.": "Players from the league's teams will show up soon.",
   "Totaux complets de chaque joueur chez EA, tous matchs confondus.": "Each player's full EA totals, all games combined.", "Voir tout le classement": "View the full ranking",
+  "Le site n'arrive pas à joindre le serveur. Vérifie ta connexion et réessaie.": "The site can't reach the server. Check your connection and try again.",
+  "Trop de demandes en peu de temps. Réessaie dans une minute.": "Too many requests in a short time. Try again in a minute.",
+  "Le relais a eu un problème. Réessaie dans un instant.": "The relay had a problem. Try again in a moment.",
+  "ChelZone a atteint sa limite de visites pour aujourd'hui. Le site revient dans quelques heures.": "ChelZone has reached its visit limit for today. The site will be back in a few hours.",
   "Filtrer": "Filter", "Effacer": "Clear", "Afficher la suite": "Show more", "Pos": "Pos",
   "Filtrer par début de nom de club, ex. DHL": "Filter by start of club name, e.g. DHL", "Filtrer par début de nom de club": "Filter by start of club name",
   "Code administrateur": "Admin code", "Réservé à l'administrateur du site": "Reserved for the site administrator",
@@ -653,9 +657,19 @@ async function api(route, params) {
   const url = new URL(CONFIG.API_BASE.replace(/\/+$/, "") + "/api/" + route);
   url.searchParams.set("platform", CONFIG.PLATFORM);
   for (const [k, v] of Object.entries(params || {})) url.searchParams.set(k, v);
-  const res = await fetch(url);
-  let data = null;
+  // Deux essais : si le relais est débordé ou qu'EA tarde, on réessaie une fois après une courte pause.
+  let res = null, data = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try { res = await fetch(url, { signal: ctl.signal }); } catch (e) { res = null; }
+    clearTimeout(timer);
+    if (res && ![429, 500, 502, 503, 504].includes(res.status)) break;
+    if (attempt === 0) await new Promise(r => setTimeout(r, res && res.status === 429 ? 4000 : 1500));
+  }
+  if (!res) { const err = new Error("Le site n'arrive pas à joindre le serveur. Vérifie ta connexion et réessaie."); err.status = 0; throw err; }
   try { data = await res.json(); } catch (e) {}
+  // Limite quotidienne du serveur atteinte (Cloudflare répond alors à la place du relais).
+  if (res.status === 429 && !(data && data.error)) { const err = new Error("ChelZone a atteint sa limite de visites pour aujourd'hui. Le site revient dans quelques heures."); err.status = 429; throw err; }
   if (!res.ok) {
     const st = data && data.eaStatus ? " (EA : " + data.eaStatus + ")" : "";
     const err = new Error(((data && data.error) || ("Erreur " + res.status)) + st);
@@ -856,7 +870,7 @@ function viewHome() {
         const data = await api("members/search", { memberName: text });
         const list = (data && data.members) || [];
         let seen = [];
-        try { seen = ((await api("players/find", { name: text })) || {}).players || []; } catch (e) {}
+        try { if (list.length) seen = ((await api("players/find", { names: list.slice(0, 15).map(m => m.name).filter(Boolean).join(",") })) || {}).players || []; } catch (e) {}
         out.innerHTML = list.length ? playerSearchCards(list, seen)
           : `<p class="muted" style="margin-top:14px">Aucun joueur trouvé pour « ${esc(text)} ». Vérifie le gamertag exact.</p>`;
       }
@@ -896,10 +910,14 @@ function viewHome() {
       <div class="actions"><a href="${clubLink(mc.id, mc.name)}"><button class="ghost">Ouvrir la page du club</button></a>${playerChip}</div></div>`;
   })();
 
+  // Une seule demande au serveur pour tout le bas de l'accueil (meilleurs clubs, ligues, clubs populaires, derniers matchs).
+  const homeData = api("home").catch(() => null);
+
   // Meilleurs clubs de la saison (classement d'EA).
   (async () => {
     try {
-      const list = rankList(await api("seasonRankLeaderboard")).slice(0, 5);
+      const h = await homeData;
+      const list = rankList(h && Array.isArray(h.top) && h.top.length ? h.top : await api("seasonRankLeaderboard")).slice(0, 5);
       if (!$("top") || !list.length) return;
       $("top").innerHTML = `<h2>Meilleurs clubs de la saison</h2><div class="rows">` + list.map(rankRowSeason).join("") + `</div>
         <p class="small" style="margin:10px 0 0"><a href="#/classement">Voir le classement complet</a></p>`;
@@ -909,7 +927,8 @@ function viewHome() {
   // Ligues créées sur ChelZone.
   (async () => {
     try {
-      const d = await api("leagues");
+      const h = await homeData;
+      const d = h && h.stored && Array.isArray(h.leagues) ? h : await api("leagues");
       if (!$("lgs") || !d || !d.stored) return;
       const list = (d.leagues || []).slice(0, 8);
       if (!list.length) return;
@@ -920,7 +939,7 @@ function viewHome() {
   // Clubs populaires et derniers matchs (seulement si l'historique est activé sur le Worker).
   (async () => {
     try {
-      const d = await api("home");
+      const d = await homeData;
       if (!$("live") || !d || !d.stored) return;
       const pop = (d.popular || []).filter(c => c.name), lat = d.latest || [];
       pop.forEach(c => learnCrest(c.id, c.crest)); learnFromMatches(lat);
@@ -1358,7 +1377,7 @@ async function viewClub(id, name, openMatch, openType) {
       mountTable($("gl"), GL_COLS, rows.gl, "gp", link);
       ptabs[1].textContent = `Joueurs (${new Set([...rows.sk, ...rows.gl].map(p => p.name)).size})`;
       return rows;
-    } catch (err) { $("sk").innerHTML = errorBox(err); return { sk: [], gl: [] }; }
+    } catch (err) { if ($("sk")) $("sk").innerHTML = errorBox(err); return { sk: [], gl: [] }; }   // le visiteur a peut-être déjà changé de page
   })();
 
   // Matchs + historique
@@ -1644,13 +1663,13 @@ async function viewLeagues() {
     $("out").innerHTML = list.length ? `<div class="rows">` + list.map(l => `<a class="row" href="#/ligue/${enc(l.id)}"><span class="nm">${esc(l.name)}</span><span class="pillb">${num(l.count)} clubs</span></a>`).join("") + `</div>`
       : `<p class="muted">Aucune ligue pour l'instant.</p>`;
     $("out").insertAdjacentHTML("beforeend", `<p class="muted small" style="margin-top:14px">La création de ligues est fermée pour l'instant.</p>`);
-  } catch (err) { $("out").innerHTML = errorBox(err); }
+  } catch (err) { if ($("out")) $("out").innerHTML = errorBox(err); }
 }
 
 async function viewLeague(id) {
   app.innerHTML = `<div id="lghead">${loading("Chargement de la ligue…")}</div>`;
   let d;
-  try { d = await api("league", { id }); } catch (err) { $("lghead").innerHTML = errorBox(err); return; }
+  try { d = await api("league", { id }); } catch (err) { if ($("lghead")) $("lghead").innerHTML = errorBox(err); return; }
   const lg = d.league;
   setTitle(lg.name);
   const draw = data => {

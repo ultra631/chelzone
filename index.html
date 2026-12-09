@@ -272,6 +272,8 @@
   nav a#nav-dhl { color: var(--link); } nav a#nav-dhl.on { color: var(--gold); }
   .feat { display: flex; align-items: center; gap: 24px; margin-top: 28px; padding: 22px 26px; border: 1px solid rgba(212,175,55,.42); border-radius: 18px;
     background: linear-gradient(115deg, rgba(212,175,55,.16), rgba(212,175,55,.03) 52%, rgba(229,25,55,.05)), var(--panel); box-shadow: 0 18px 44px -26px rgba(0,0,0,.95); }
+  .rankcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 16px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .rankcta h2 { margin: 0; font-size: 28px; } .rankcta p { margin: 2px 0 0; color: var(--muted); font-size: 16px; } .rankcta .btn { flex: none; }
   .feat img { width: 104px; height: auto; flex: none; }
   .feat .k { color: var(--gold); font-weight: 600; font-size: 14px; margin: 0; }
   .feat h2 { margin: 2px 0 6px; font-size: 36px; }
@@ -284,7 +286,11 @@
   .lghero .actions { justify-content: center; margin-top: 18px; }
   .footlg { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); margin-bottom: 10px; } .footlg b { color: var(--gold); font-weight: 600; }
   .footlg:hover { text-decoration: none; color: var(--text); } footer #foot { display: block; }
-  @media (max-width: 640px) { .feat { flex-direction: column; text-align: center; gap: 12px; padding: 20px 16px; } .feat img { width: 92px; } .feat h2 { font-size: 30px; } .feat .actions { justify-content: center; } .lghero img { width: 150px; } #lgteams .pillb { display: none; } }
+  @media (max-width: 640px) {
+    .feat { align-items: flex-start; gap: 14px; margin-top: 16px; padding: 16px; } .feat img { width: 62px; } .feat .k { font-size: 13px; } .feat h2 { font-size: 25px; margin: 1px 0 4px; }
+    .feat p { font-size: 14.5px; } .feat p span:first-child { display: none; } .feat .actions { margin-top: 12px; } .feat .btn { font-size: 14.5px; padding: 10px 11px; } .feat .btn.ghost { padding: 9px 10px; }
+    .rankcta { margin-top: 18px; padding: 14px 16px; gap: 12px; } .rankcta h2 { font-size: 23px; } .rankcta p { font-size: 14.5px; } .rankcta .btn { font-size: 15px; padding: 10px 13px; }
+    .lghero img { width: 150px; } #lgteams .pillb { display: none; } }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 16px; border-top: 1px solid var(--line); }
   #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px;
     font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
@@ -298,7 +304,8 @@
     .row .ex { display: none; } .row .rec { min-width: 0; }
     .hm { display: none; } .cn { max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle; }
     .ptabs button { padding: 12px 12px; font-size: 16px; white-space: nowrap; }
-    .bar { flex-wrap: wrap; gap: 2px 16px; padding: 6px 14px 0; } nav { margin-left: 0; width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } nav a { font-size: 15px; padding: 6px 0 8px; }
+    .bar { flex-wrap: wrap; gap: 2px 16px; padding: 6px 14px 0; position: relative; } nav { margin-left: 0; width: 100%; gap: 13px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } nav a { font-size: 14px; padding: 6px 0 8px; }
+    #nav-lang { position: absolute; top: 10px; right: 14px; padding: 4px 10px; }
     .logo { font-size: 24px; gap: 8px; } .logo img { width: 34px; height: 34px; }
     .board { grid-template-columns: repeat(4, 1fr); } .board b { font-size: 25px; } .board span { font-size: 12px; }
     .board.sm { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } .board.sm b { font-size: 22px; }
@@ -415,8 +422,9 @@ const EN = {
   "Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.": "Independent site, not affiliated with Electronic Arts. Public EASHL data.",
   "Installer l'application": "Install the app",
   "Stats EASHL / World of Chel": "EASHL / World of Chel stats",
-  "Trouve n'importe quel club de Chel": "Find any Chel club",
-  "Fiches, joueurs, matchs détaillés et historique EASHL.": "EASHL records, players, detailed games and history.",
+  "Trouve un club ou un joueur de Chel": "Find any Chel club or player",
+  "Fiches de club, matchs détaillés et classement des joueurs.": "Club pages, detailed games and player rankings.",
+  "Où te classes-tu parmi tous les joueurs suivis ?": "Where do you rank among all tracked players?",
   "Club": "Club", "Joueur": "Player", "Chercher": "Search", "Nom du club": "Club name", "Gamertag du joueur": "Player gamertag",
   "Écris au moins 2 lettres.": "Type at least 2 letters.", "Recherche en cours…": "Searching…", "Recherche…": "Searching…",
   "Mes clubs": "My clubs", "Consultés récemment": "Recently viewed", "Mon joueur": "My player", "Mon joueur :": "My player:",
@@ -879,8 +887,8 @@ function viewHome() {
   let mode = store.get("mode", "club");
   const f = favs(), rec = store.get("recent", []);
   app.innerHTML = `
-    <div class="home-title"><h1>Trouve n'importe quel club de Chel</h1>
-      <p class="sub">Fiches, joueurs, matchs détaillés et historique EASHL.</p></div>
+    <div class="home-title"><h1>Trouve un club ou un joueur de Chel</h1>
+      <p class="sub">Fiches de club, matchs détaillés et classement des joueurs.</p></div>
     <div class="rink">
       <span class="bl l"></span><span class="bl r"></span><span class="circle"></span>
       <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span><span class="dot d"></span>
@@ -893,6 +901,7 @@ function viewHome() {
       </div>
     </div>
     <div id="out"></div>
+    <section class="rankcta"><div><h2>Trouve ton rang</h2><p>Où te classes-tu parmi tous les joueurs suivis ?</p></div><a class="btn" href="#/classement/joueurs">Voir mon rang</a></section>
     ${leagueBanner()}
     <div id="mine"></div>
     ${f.length ? `<h2>Mes clubs</h2><div class="chips">${f.map(clubChip).join("")}</div>` : ""}

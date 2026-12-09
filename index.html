@@ -272,6 +272,7 @@
   nav a#nav-dhl { color: var(--link); } nav a#nav-dhl.on { color: var(--gold); }
   .feat { display: flex; align-items: center; gap: 24px; margin-top: 28px; padding: 22px 26px; border: 1px solid rgba(212,175,55,.42); border-radius: 18px;
     background: linear-gradient(115deg, rgba(212,175,55,.16), rgba(212,175,55,.03) 52%, rgba(229,25,55,.05)), var(--panel); box-shadow: 0 18px 44px -26px rgba(0,0,0,.95); }
+  .home-title .count { margin: 10px 0 0; font-size: 15px; color: var(--muted); } .home-title .count b { color: var(--gold); font-weight: 600; }
   .rankcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 16px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
   .rankcta h2 { margin: 0; font-size: 28px; } .rankcta p { margin: 2px 0 0; color: var(--muted); font-size: 16px; } .rankcta .btn { flex: none; }
   .feat img { width: 104px; height: auto; flex: none; }
@@ -543,7 +544,7 @@ const EN = {
   "Rejoindre la ligue": "Join the league", "Voir la ligue": "View the league", "Site de la ligue": "League website", "Équipes": "Teams", "Un site de la": "A site by the",
   "Meilleurs joueurs des équipes de la ligue": "Top players from the league's teams", "Chargement des équipes…": "Loading teams…",
   "Aucune équipe trouvée pour l'instant.": "No teams found yet.", "Les joueurs des équipes de la ligue arrivent bientôt.": "Players from the league's teams will show up soon.",
-  "Totaux complets de chaque joueur chez EA, tous matchs confondus.": "Each player's full EA totals, all games combined.", "Voir tout le classement": "View the full ranking",
+  "Totaux complets de chaque joueur chez EA, tous matchs confondus.": "Each player's full EA totals, all games combined.", "Voir tout le classement": "View the full ranking", "Meilleurs pointeurs": "Top scorers",
   "Le site n'arrive pas à joindre le serveur. Vérifie ta connexion et réessaie.": "The site can't reach the server. Check your connection and try again.",
   "Trop de demandes en peu de temps. Réessaie dans une minute.": "Too many requests in a short time. Try again in a minute.",
   "Le relais a eu un problème. Réessaie dans un instant.": "The relay had a problem. Try again in a moment.",
@@ -888,7 +889,8 @@ function viewHome() {
   const f = favs(), rec = store.get("recent", []);
   app.innerHTML = `
     <div class="home-title"><h1>Trouve un club ou un joueur de Chel</h1>
-      <p class="sub">Fiches de club, matchs détaillés et classement des joueurs.</p></div>
+      <p class="sub">Fiches de club, matchs détaillés et classement des joueurs.</p>
+      <p class="count" id="hcount" translate="no" hidden></p></div>
     <div class="rink">
       <span class="bl l"></span><span class="bl r"></span><span class="circle"></span>
       <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span><span class="dot d"></span>
@@ -906,6 +908,7 @@ function viewHome() {
     <div id="mine"></div>
     ${f.length ? `<h2>Mes clubs</h2><div class="chips">${f.map(clubChip).join("")}</div>` : ""}
     ${rec.length ? `<h2>Consultés récemment</h2><div class="chips">${rec.map(clubChip).join("")}</div>` : ""}
+    <div id="ptop"></div>
     <div id="top"></div>
     <div id="lgs"></div>
     <div id="live"></div>`;
@@ -975,6 +978,23 @@ function viewHome() {
 
   // Une seule demande au serveur pour tout le bas de l'accueil (meilleurs clubs, ligues, clubs populaires, derniers matchs).
   const homeData = api("home").catch(() => null);
+
+  // Meilleurs pointeurs et compteur du site. C'est la même demande que la page Classement : le navigateur la garde 2 minutes.
+  (async () => {
+    try {
+      const d = await api("players/top", { sk: "pts", gl: "svp" });
+      if (!d || !d.stored) return;
+      const m = d.meta, list = (d.skaters || []).slice(0, 5), n = v => num(v).toLocaleString(LOC);
+      if (m && num(m.players) > 0 && num(m.scanned) > 0 && $("hcount")) {
+        $("hcount").innerHTML = L(`<b>${n(m.players)}</b> joueurs suivis dans <b>${n(m.scanned)}</b> clubs`, `<b>${n(m.players)}</b> players tracked across <b>${n(m.scanned)}</b> clubs`);
+        $("hcount").hidden = false;
+      }
+      if (!$("ptop") || list.length < 3) return;
+      $("ptop").innerHTML = `<h2>Meilleurs pointeurs</h2><div class="rows">` + list.map((p, i) => `<a class="row" href="${playerLink(p.c, p.cn, p.n)}"><span class="rk">${i + 1}</span>${crest(p.c, p.cn, 34)}
+          <span class="nm" translate="no">${esc(p.n)}</span><span class="ex" translate="no">${esc(p.cn || "")}</span><span class="rec">${n(p.pts)} <small>PTS</small></span></a>`).join("") + `</div>
+        <p class="small" style="margin:10px 0 0"><a href="#/classement/joueurs">Voir tout le classement</a></p>`;
+    } catch (e) {}
+  })();
 
   // Meilleurs clubs de la saison (classement d'EA).
   (async () => {

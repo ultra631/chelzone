@@ -194,6 +194,19 @@
   .lform input[type=date] { background: var(--bg); border: 2px solid var(--line); color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 16px; font-family: inherit; color-scheme: dark; }
   .lform fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0 0; padding: 10px 14px; } .lform legend { font-weight: 600; padding: 0 6px; } .lform label.chk { font-weight: 400; margin-top: 6px; }
   button:disabled { opacity: .55; cursor: default; }
+  /* ---------- Trouve ton rang ---------- */
+  .rk { margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(212,175,55,.42); border-radius: 12px; background: rgba(212,175,55,.07); display: grid; gap: 6px; }
+  .rk div { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .rk .lab { color: var(--muted); font-size: 14px; min-width: 84px; }
+  .rk b { font-family: "Barlow Condensed", sans-serif; font-size: 26px; color: var(--gold); line-height: 1; }
+  .rk .of { color: var(--text); } .rk .top { color: var(--muted); font-size: 14px; }
+  .rkbox { max-width: 640px; margin: 4px 0 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .rkbox h2 { margin: 0 0 4px; font-size: 24px; } .rkbox p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .rkbox .search { margin: 0; } .rkbox .search input { font-size: 16px; padding: 11px 14px; }
+  .rkres { margin-top: 14px; display: grid; gap: 12px; } .rkres .who { font-weight: 700; font-size: 18px; }
+  .about { max-width: 720px; } .about h2 { margin-top: 30px; } .about p { color: var(--text); line-height: 1.6; } .about .muted { color: var(--muted); }
+  footer .flinks { margin-top: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; } footer .flinks a { color: var(--link); }
+  @media (max-width: 560px) { .rkbox .search { flex-wrap: wrap; } .rkbox .search input { flex: 1 1 100%; } }
   .pfilter { max-width: 640px; margin: 4px 0 16px; } .pfilter input { font-size: 16px; padding: 11px 14px; }
   .sorts { margin: -4px 0 12px; } .sorts button { font-size: 13px; padding: 6px 12px; }
   @media (max-width: 560px) { .pfilter { flex-wrap: wrap; } .pfilter input { flex: 1 1 100%; } }
@@ -317,6 +330,7 @@
 <main id="app"></main>
 <footer><a class="footlg" href="#/dhl"><img id="footlogo" alt="" width="26" height="30"><span><span>Un site de la</span> <b translate="no">Dynasty Hockey League</b></span></a>
   <span id="foot">Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.</span>
+  <div class="flinks"><a href="#/a-propos">À propos</a><a id="buglink" href="#/a-propos" target="_blank" rel="noopener">Signaler un bogue</a></div>
   <div><button class="ghost" id="install" hidden style="margin-top:12px">Installer l'application</button></div></footer>
 <div id="toast"></div><div id="tip" role="status"></div>
 
@@ -526,6 +540,21 @@ const EN = {
   "Trop de demandes en peu de temps. Réessaie dans une minute.": "Too many requests in a short time. Try again in a minute.",
   "Le relais a eu un problème. Réessaie dans un instant.": "The relay had a problem. Try again in a moment.",
   "ChelZone a atteint sa limite de visites pour aujourd'hui. Le site revient dans quelques heures.": "ChelZone has reached its visit limit for today. The site will be back in a few hours.",
+  "Trouve ton rang": "Find your rank", "Écris ton gamertag pour savoir où tu te classes parmi tous les joueurs suivis.": "Type your gamertag to see where you rank among all tracked players.",
+  "Ton gamertag": "Your gamertag", "Voir mon rang": "See my rank", "Recherche du joueur…": "Looking up the player…",
+  "Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte.": "No player found with that gamertag. Check the exact spelling.",
+  "Aucun match en club pour l'instant.": "No club games yet.", "Le rang n'est pas disponible pour le moment.": "The rank is not available right now.",
+  "Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.": "Ranked by points for skaters and by save % for goalies. Beyond the top 100, it is an estimate.",
+  "À propos": "About", "Signaler un bogue": "Report a bug", "À propos de ChelZone": "About ChelZone",
+  "ChelZone affiche les stats des clubs et des joueurs de World of Chel (EASHL) sur PS5 et Xbox Series.": "ChelZone shows club and player stats for World of Chel (EASHL) on PS5 and Xbox Series.",
+  "Le site est fait par la": "The site is made by the", "D'où viennent les chiffres": "Where the numbers come from",
+  "Tous les chiffres viennent des données publiques d'EA. Le site les relit toutes les 10 minutes et garde l'historique des matchs des clubs consultés.": "All numbers come from EA's public data. The site re-reads them every 10 minutes and keeps the game history of the clubs people look up.",
+  "Le classement des joueurs couvre les clubs que ChelZone connaît : les meilleurs clubs d'EA, les clubs consultés ici et leurs adversaires. Il faut 20 matchs pour y figurer.": "The player ranking covers the clubs ChelZone knows: EA's top clubs, the clubs looked up here and their opponents. A player needs 20 games to appear.",
+  "Ta vie privée": "Your privacy",
+  "Aucun compte, aucun mot de passe, aucune publicité. Tes favoris, ton club et tes clubs consultés restent sur ton appareil. Les gamertags et les stats affichés sont des données publiques d'EA.": "No account, no password, no ads. Your favourites, your club and your recently viewed clubs stay on your device. The gamertags and stats shown are EA's public data.",
+  "Un problème ou une idée ?": "A problem or an idea?",
+  "Écris-nous sur le Discord de la ligue. Dis-nous la page, ce que tu as fait et ce que tu as vu : une capture d'écran aide beaucoup.": "Write to us on the league's Discord. Tell us the page, what you did and what you saw: a screenshot helps a lot.",
+  "Site indépendant, non affilié à Electronic Arts.": "Independent site, not affiliated with Electronic Arts.",
   "Filtrer": "Filter", "Effacer": "Clear", "Afficher la suite": "Show more", "Pos": "Pos",
   "Filtrer par début de nom de club, ex. DHL": "Filter by start of club name, e.g. DHL", "Filtrer par début de nom de club": "Filter by start of club name",
   "Code administrateur": "Admin code", "Réservé à l'administrateur du site": "Reserved for the site administrator",
@@ -821,6 +850,30 @@ async function viewDhl() {
   } catch (err) { if (players.isConnected) players.innerHTML = errorBox(err); }
 }
 
+// =====================================================================
+//  PAGE : À PROPOS
+// =====================================================================
+async function viewAbout() {
+  setTitle("À propos");
+  app.innerHTML = `<div class="about"><h1>À propos de ChelZone</h1>
+    <p>ChelZone affiche les stats des clubs et des joueurs de World of Chel (EASHL) sur PS5 et Xbox Series. <span>Le site est fait par la</span> <a href="#/dhl" translate="no">${esc(LEAGUE.name)}</a>.</p>
+    <h2>D'où viennent les chiffres</h2>
+    <p>Tous les chiffres viennent des données publiques d'EA. Le site les relit toutes les 10 minutes et garde l'historique des matchs des clubs consultés.</p>
+    <p>Le classement des joueurs couvre les clubs que ChelZone connaît : les meilleurs clubs d'EA, les clubs consultés ici et leurs adversaires. Il faut 20 matchs pour y figurer.</p>
+    <p class="muted" id="abstate"></p>
+    <h2>Ta vie privée</h2>
+    <p>Aucun compte, aucun mot de passe, aucune publicité. Tes favoris, ton club et tes clubs consultés restent sur ton appareil. Les gamertags et les stats affichés sont des données publiques d'EA.</p>
+    <h2>Un problème ou une idée ?</h2>
+    <p>Écris-nous sur le Discord de la ligue. Dis-nous la page, ce que tu as fait et ce que tu as vu : une capture d'écran aide beaucoup.</p>
+    <div class="actions"><a class="btn" href="${esc(LEAGUE.discord)}" target="_blank" rel="noopener">Signaler un bogue</a><a class="btn ghost" href="${esc(LEAGUE.site)}" target="_blank" rel="noopener">Site de la ligue</a></div>
+    <p class="muted small" style="margin-top:28px">Site indépendant, non affilié à Electronic Arts.</p></div>`;
+  try {
+    const st = await api("status");
+    const el = $("abstate");
+    if (el && st && st.players) el.innerHTML = `<span>${num(st.players.players)} joueur${num(st.players.players) > 1 ? "s" : ""} dans ${num(st.players.scanned)} club${num(st.players.scanned) > 1 ? "s" : ""}.</span> <span>Dernière mise à jour : ${esc(dateFr(Math.floor(num(st.players.ts) / 1000)))}</span>`;
+  } catch (e) {}
+}
+
 function viewHome() {
   setTitle("Stats EASHL / World of Chel");
   let mode = store.get("mode", "club");
@@ -870,7 +923,8 @@ function viewHome() {
         const data = await api("members/search", { memberName: text });
         const list = (data && data.members) || [];
         let seen = [];
-        try { if (list.length) seen = ((await api("players/find", { names: list.slice(0, 15).map(m => m.name).filter(Boolean).join(",") })) || {}).players || []; } catch (e) {}
+        // club et rang de chaque joueur trouvé
+        try { if (list.length) seen = ((await api("players/rank", { name: text })) || {}).players || []; } catch (e) {}
         out.innerHTML = list.length ? playerSearchCards(list, seen)
           : `<p class="muted" style="margin-top:14px">Aucun joueur trouvé pour « ${esc(text)} ». Vérifie le gamertag exact.</p>`;
       }
@@ -963,10 +1017,26 @@ function latestRow(m) {
     <span class="t r"><span>${esc(bn)}</span>${crest(b, bn, 26)}</span></a>`;
 }
 
+// Rang d'un joueur, en mots : « environ 850e sur 12 400, parmi les 7 % meilleurs ».
+const nth = r => L(r === 1 ? "1er" : r + "e", r + (r % 100 >= 11 && r % 100 <= 13 ? "th" : ["th", "st", "nd", "rd", "th", "th", "th", "th", "th", "th"][r % 10]));
+function rankLines(p) {
+  const loc = v => Number(v).toLocaleString(LOC);
+  const line = (labFr, labEn, r) => {
+    if (!r) return "";
+    if (r.need) return `<div><span class="lab">${L(labFr, labEn)}</span><span class="top">${L(`il faut ${r.need} matchs pour être classé (${r.gp} joués)`, `${r.need} games are needed to be ranked (${r.gp} played)`)}</span></div>`;
+    if (!r.rank) return "";
+    const pct = Math.max(1, Math.ceil(100 * r.rank / Math.max(r.of, r.rank)));
+    return `<div><span class="lab">${L(labFr, labEn)}</span><b>${r.exact ? "" : L("≈ ", "≈ ")}${nth(r.rank)}</b><span class="of">${L("sur", "of")} ${loc(Math.max(r.of, r.rank))}</span><span class="top">${pct <= 50 ? L(`parmi les ${pct} % meilleurs`, `top ${pct}%`) : pct < 100 ? L(`devant ${100 - pct} % des joueurs`, `ahead of ${100 - pct}% of players`) : ""}</span></div>`;
+  };
+  const html = line("Patineurs", "Skaters", p && p.sk) + line("Gardiens", "Goalies", p && p.gl);
+  return html ? `<div class="rk" translate="no">${html}</div>` : "";
+}
+
 function playerSearchCards(list, seen) {
   let anyUnknown = false;
   const cards = list.map(m => {
-    const gt = String(pick(m, ["name"], "")), known = (seen || []).find(p => String(p.name).toLowerCase() === gt.toLowerCase());
+    const gt = String(pick(m, ["name"], "")), info = (seen || []).find(p => String(p.name).toLowerCase() === gt.toLowerCase());
+    const known = info && info.club_id ? info : null;
     if (!known) anyUnknown = true;
     const g = num(pick(m, ["skgoals", "goals"])), a = num(pick(m, ["skassists", "assists"]));
     const glgp = num(m.glgp), skgp = num(m.lwgp) + num(m.rwgp) + num(m.cgp) + num(m.dgp);
@@ -982,6 +1052,7 @@ function playerSearchCards(list, seen) {
       <div class="name" translate="no">${esc(pick(m, ["name"], "?"))}</div>
       <div class="facts" style="margin-top:6px">${proName ? `<span>Nom du joueur <b translate="no">${esc(proName)}</b></span>` : ""}<span>Position préférée <b>${pos(fav)}</b></span><span>Parties jouées <b>${total}</b></span>
         ${posList.map(p => `<span>${p[0]} <b>${num(p[1])}</b></span>`).join("")}</div>
+      ${rankLines(info)}
       ${fav === "goalie" ? goalie + skater : skater + goalie}
       ${known ? `<div class="actions"><a href="${playerLink(known.club_id, known.club, known.name)}"><button class="ghost">Voir sa fiche et ses matchs</button></a>
         <a href="${clubLink(known.club_id, known.club)}" class="chip">${crest(known.club_id, known.club, 24)}<span>Vu avec</span><span translate="no">${esc(known.club || "")}</span></a></div>` : ""}
@@ -1542,7 +1613,7 @@ function rankList(data) {
 const rankRowSeason = c => `<a class="row" href="${clubLink(c.id, c.name)}"><span class="rk">${c.pos}</span>${crest(c.id, c.name, 34)}<span class="nm">${esc(c.name)}</span>
   ${c.raw.currentDivision !== undefined ? `<span class="pillb ex">Div. ${esc(c.raw.currentDivision)}</span>` : ""}<span class="ex">${c.w}-${c.l}-${c.otl}</span><span class="rec">${esc(c.pts)}<small> pts</small></span></a>`;
 
-const rankState = { sk: "pts", gl: "svp", club: "", moreSk: false, moreGl: false };   // tris et filtre gardés pendant la visite
+const rankState = { sk: "pts", gl: "svp", club: "", moreSk: false, moreGl: false, me: "" };   // tris et filtre gardés pendant la visite
 async function viewRanking(kind) {
   setTitle("Classement");
   app.innerHTML = `<h1>Classement</h1><p class="sub">${kind === "joueurs" ? "Les meilleurs joueurs de World of Chel, parmi les clubs que ChelZone connaît." : "Les 100 meilleurs clubs selon EA."}</p>
@@ -1587,6 +1658,28 @@ async function viewRanking(kind) {
         if ($("moregl")) $("moregl").onclick = () => { st.moreGl = true; draw(); };
       } catch (err) { out.style.opacity = ""; out.innerHTML = errorBox(err); }
     };
+    // Trouve ton rang : n'importe quel gamertag, même hors des 100 premiers.
+    const me = store.get("myplayer", null);
+    out.insertAdjacentHTML("beforebegin", `<section class="rkbox"><h2>Trouve ton rang</h2><p>Écris ton gamertag pour savoir où tu te classes parmi tous les joueurs suivis.</p>
+      <form id="rkf" class="search"><input type="text" id="rkq" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(rankState.me || (me && me.gamertag) || "")}" placeholder="Ton gamertag" aria-label="Ton gamertag"><button>Voir mon rang</button></form>
+      <div id="rkout"></div></section>`);
+    const showRank = async () => {
+      const q = $("rkq").value.trim(), box = $("rkout");
+      if (q.length < 2) { toast("Écris au moins 2 lettres."); return; }
+      rankState.me = q; box.innerHTML = loading("Recherche du joueur…");
+      try {
+        const d = await api("players/rank", { name: q });
+        if (!$("rkout")) return;
+        const list = (d.players || []).slice(0, 5);
+        if (!list.length) { box.innerHTML = `<p class="muted" style="margin:12px 0 0">Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte.</p>`; return; }
+        box.innerHTML = `<div class="rkres">` + list.map(p => `<div><div class="who" translate="no">${p.club_id ? `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>` : esc(p.name)}${p.club ? ` <span class="muted small" style="font-weight:400">${esc(p.club)}</span>` : ""}</div>` +
+          (rankLines(p) || `<p class="muted small" style="margin:6px 0 0">${d.stored ? "Aucun match en club pour l'instant." : "Le rang n'est pas disponible pour le moment."}</p>`) + `</div>`).join("") + `</div>` +
+          (d.totals ? `<p class="muted small" style="margin:12px 0 0">Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.</p>` : "");
+      } catch (err) { if ($("rkout")) box.innerHTML = errorBox(err); }
+    };
+    $("rkf").onsubmit = e => { e.preventDefault(); showRank(); };
+    if ($("rkq").value.trim().length >= 2) showRank();
+
     // Filtre : seulement les clubs dont le nom commence par ces lettres (ex. tous les clubs d'une ligue).
     out.insertAdjacentHTML("beforebegin", `<form id="pf" class="search pfilter"><input type="text" id="pq" maxlength="40" value="${esc(st.club)}" placeholder="Filtrer par début de nom de club, ex. DHL" aria-label="Filtrer par début de nom de club"><button>Filtrer</button><button type="button" class="ghost" id="plg">Équipes ${esc(LEAGUE.short)}</button><button type="button" class="ghost" id="pclear"${st.club ? "" : " hidden"}>Effacer</button></form>`);
     const setClub = v => { st.club = v; st.moreSk = st.moreGl = false; $("pq").value = v; $("pclear").hidden = !v; draw(); };
@@ -1909,6 +2002,7 @@ function router() {
   else if (parts[0] === "classement") viewRanking(parts[1] === "clubs" ? "clubs" : parts[1] === "joueurs" ? "joueurs" : "saison");
   else if (parts[0] === "alertes") viewAlerts();
   else if (parts[0] === "dhl") viewDhl();
+  else if (parts[0] === "a-propos") viewAbout();
   else if (parts[0] === "ligues") viewLeagues();
   else if (parts[0] === "ligue" && parts[1] === "nouvelle") viewLeagueForm(null);
   else if (parts[0] === "ligue" && parts[1] && parts[2] === "modifier") viewLeagueForm(parts[1]);
@@ -1922,6 +2016,7 @@ $("install").onclick = async () => { if (!installEvent) return; installEvent.pro
 window.addEventListener("appinstalled", () => { $("install").hidden = true; });
 
 $("footlogo").src = LEAGUE_LOGO;
+$("buglink").href = LEAGUE.discord;
 window.addEventListener("hashchange", router);
 router();
 </script>

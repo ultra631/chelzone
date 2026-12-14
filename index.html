@@ -273,6 +273,33 @@
   .feat { display: flex; align-items: center; gap: 24px; margin-top: 28px; padding: 22px 26px; border: 1px solid rgba(212,175,55,.42); border-radius: 18px;
     background: linear-gradient(115deg, rgba(212,175,55,.16), rgba(212,175,55,.03) 52%, rgba(229,25,55,.05)), var(--panel); box-shadow: 0 18px 44px -26px rgba(0,0,0,.95); }
   .home-title .count { margin: 10px 0 0; font-size: 15px; color: var(--muted); } .home-title .count b { color: var(--gold); font-weight: 600; }
+  .mbox { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 18px 0 4px; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 14px; background: var(--panel); }
+  .mbox h2 { margin: 0 0 2px; font-size: 23px; } .mbox p { margin: 0; color: var(--muted); font-size: 15px; } .mbox p b { color: var(--text); } .mbox button, .mbox .btn { flex: none; }
+  .merr { color: #ff8a8a; font-size: 14px; margin: 6px 0 0; } .merr:empty { display: none; }
+  @media (max-width: 560px) { .mbox { flex-direction: column; align-items: stretch; text-align: left; } .mbox button, .mbox .btn { text-align: center; } }
+  .mhow { max-width: 720px; margin: 4px 0 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .mhow h2 { margin: 0 0 8px; font-size: 26px; } .mhow ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; } .mhow li { margin: 4px 0; }
+  .mme { margin: 12px 0 0; font-size: 15px; color: var(--muted); } .mme b { color: var(--gold); }
+  .mtable tr.wait td { opacity: .75; } .mtable tr.sep td { text-align: left; font-size: 13px; color: var(--muted); background: var(--panel2); padding: 6px 10px; }
+  .mpasts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .mpast h3 { margin: 0 0 6px; font-family: var(--display); font-size: 22px; } .mpast ol { list-style: none; margin: 0 0 8px; padding: 0; } .mpast li { margin: 3px 0; } .mpast li b { display: inline-block; min-width: 34px; }
+  .mpast li.t-or b { color: var(--gold); } .mpast li.t-argent b { color: #c9ccd3; } .mpast li.t-bronze b { color: #c08457; } .mpast .k { margin: 6px 0 2px; font-size: 13px; color: var(--muted); }
+  .madmin { margin-top: 28px; font-size: 14px; } .madmin summary { cursor: pointer; color: var(--muted); } .madmin .search { margin: 8px 0 0; max-width: 640px; } .madmin .search input { font-size: 15px; padding: 10px 12px; }
+  @media (max-width: 560px) { .madmin .search { flex-wrap: wrap; } .madmin .search input { flex: 1 1 100%; } }
+  .t-title { border-color: #5a4a1c; background: linear-gradient(180deg, rgba(212,175,55,.09), transparent 70%), var(--panel); }
+  .trophies { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  @media (min-width: 640px) { .trophies { grid-template-columns: 1fr 1fr; } } @media (min-width: 980px) { .trophies { grid-template-columns: 1fr 1fr 1fr; } }
+  .trophy { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: #5a5d68; }
+  .trophy svg { flex: none; } .trophy > div { min-width: 0; flex: 1; color: var(--text); }
+  .trophy b { font-family: var(--display); font-size: 21px; font-weight: 700; } .trophy .lvl { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .trophy small { display: block; color: var(--muted); font-size: 14px; } .trophy .next { font-size: 13px; }
+  .tbar { height: 5px; border-radius: 3px; background: var(--panel2); margin: 7px 0 5px; overflow: hidden; } .tbar i { display: block; height: 100%; background: currentColor; }
+  .t-bronze { color: #c08457; } .t-argent { color: #c9ccd3; } .t-or { color: var(--gold); border-color: #5a4a1c; }
+  .t-bronze .lvl { color: #c08457; } .t-argent .lvl { color: #c9ccd3; } .t-or .lvl { color: var(--gold); }
+  .t-none > div { opacity: .72; } .t-none .tbar i { background: #6b6f7c; }
+  .t-bronze .tbar i { background: #c08457; } .t-argent .tbar i { background: #c9ccd3; } .t-or .tbar i { background: var(--gold); }
+  .pcardimg { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 14px; border: 1px solid var(--line); margin-top: 16px; }
+  #basebar { margin: 0; padding: 9px 16px; background: #2a2110; color: var(--gold); border-bottom: 1px solid #5a4a1c; font-size: 14.5px; text-align: center; }
   .rankcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 16px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
   .rankcta h2 { margin: 0; font-size: 28px; } .rankcta p { margin: 2px 0 0; color: var(--muted); font-size: 16px; } .rankcta .btn { flex: none; }
   .feat img { width: 104px; height: auto; flex: none; }
@@ -407,7 +434,10 @@ async function copyLink(url) {
 // Petite mémoire locale (favoris, clubs récents). Peut être vide ou bloquée : toujours protégée.
 const store = {
   get(k, def) { try { const v = JSON.parse(localStorage.getItem("cz_" + k)); return v ?? def; } catch (e) { return def; } },
-  set(k, v) { try { localStorage.setItem("cz_" + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem("cz_" + k, JSON.stringify(v)); } catch (e) {} },
+  // Lectures prudentes : si la mémoire du navigateur contient autre chose que prévu, on fait comme si elle était vide.
+  list(k) { const v = this.get(k, []); return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : []; },
+  obj(k) { const v = this.get(k, null); return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
 };
 // =====================================================================
 //  LANGUE : français ou anglais
@@ -511,7 +541,22 @@ const EN = {
   "Pas encore assez de matchs enregistrés.": "Not enough recorded games yet.",
   "Pas encore assez de matchs enregistrés. Le classement se remplit à mesure que des clubs sont consultés.": "Not enough recorded games yet. The rankings fill up as clubs are viewed.",
   // Comparer
-  "Comparer deux clubs": "Compare two clubs", "Écris le nom exact de chaque club.": "Type the exact name of each club.", "Premier club": "First club", "Deuxième club": "Second club",
+  "Comparer deux clubs": "Compare two clubs", "Comparer deux joueurs": "Compare two players", "Comparer à un autre joueur": "Compare with another player", "Créer ma carte à partager": "Create my share card", "Trophées": "Trophies",
+  "Du mois": "Monthly", "Classement du mois": "Monthly rankings", "Inscris-toi, joue 10 parties et vise le trophée Joueur du mois.": "Sign up, play 10 games and go for the Player of the month trophy.",
+  "Le classement des joueurs inscrits. Tout le monde repart à zéro le 1er du mois.": "Rankings for signed-up players. Everyone starts from zero on the 1st of the month.",
+  "EA ne répond pas en ce moment, alors l'inscription ne peut pas se faire. Réessaie un peu plus tard.": "EA is not answering right now, so sign-up can't go through. Try again a bit later.",
+  "EA ne trouve pas ce joueur dans ce club.": "EA can't find this player in this club.", "Tu as déjà inscrit 3 joueurs aujourd'hui. Réessaie demain.": "You already signed up 3 players today. Try again tomorrow.",
+  "Le classement du mois est complet pour l'instant.": "The monthly rankings are full for now.", "Les inscriptions sont fermées pour aujourd'hui. Réessaie demain.": "Sign-ups are closed for today. Try again tomorrow.",
+  "L'inscription n'a pas pu être enregistrée": "Sign-up could not be saved", "Classement du mois indisponible": "Monthly rankings unavailable", "Voir le classement": "See the rankings", "Beaucoup d'inscriptions en ce moment. Réessaie dans une heure.": "Lots of sign-ups right now. Try again in an hour.", "Création de la carte…": "Creating the card…",
+  "Partager la carte": "Share the card", "Télécharger l'image": "Download the image", "Colle l'image dans Discord pour montrer ton rang.": "Paste the image in Discord to show your rank.",
+  "La carte n'a pas pu être créée sur cet appareil.": "The card could not be created on this device.", "Écris le gamertag exact de chaque joueur.": "Type the exact gamertag of each player.",
+  "Premier joueur": "First player", "Deuxième joueur": "Second player", "Écris le gamertag des deux joueurs.": "Type both gamertags.", "Chance de victoire estimée": "Estimated win chance",
+  "Rang chez les patineurs": "Rank among skaters", "Rang chez les gardiens": "Rank among goalies", "Moyenne de buts alloués": "Goals-against average", "Minutes de punition": "Penalty minutes",
+  "Contrôle du match (estimation)": "Game control (estimate)", "Note": "Rating", "Ces deux joueurs n'ont pas encore de match en club.": "These two players have no club games yet.",
+  "Note sur 10 et contrôle du match : calculés par ChelZone à partir des stats du match.": "Rating out of 10 and game control: calculated by ChelZone from the game stats.",
+  "En vert, le joueur qui a l'avantage sur chaque ligne. Ce sont les totaux de chaque joueur chez EA, tous clubs confondus. Le rang est celui du classement ChelZone.": "In green, the player with the edge on each line. These are each player's EA totals across all clubs. Rank is from the ChelZone ranking.",
+  "En vert, le club qui a l'avantage sur chaque ligne. La chance de victoire est une estimation de ChelZone, calculée avec les buts pour et contre de chaque club.": "In green, the club with the edge on each line. Win chance is a ChelZone estimate based on each club's goals for and against.",
+  "EA ne répond pas en ce moment : la fiche de saison de ces clubs n'est pas disponible, donc la comparaison non plus. Leurs matchs enregistrés restent visibles sur leur page.": "EA is not responding right now: these clubs' season records are unavailable, so the comparison is too. Their saved games are still on their pages.", "Écris le nom exact de chaque club.": "Type the exact name of each club.", "Premier club": "First club", "Deuxième club": "Second club",
   "Écris le nom des deux clubs.": "Type both club names.", "% de victoires": "Win %", "Différentiel": "Goal diff", "Buts pour par match": "Goals for per game",
   "En vert, le club qui a l'avantage sur chaque ligne.": "In green, the club with the edge on each line.",
   "Face-à-face": "Head-to-head", "Aucun match enregistré entre ces deux clubs pour l'instant.": "No recorded games between these two clubs yet.",
@@ -544,7 +589,10 @@ const EN = {
   "Rejoindre la ligue": "Join the league", "Voir la ligue": "View the league", "Site de la ligue": "League website", "Équipes": "Teams", "Un site de la": "A site by the",
   "Meilleurs joueurs des équipes de la ligue": "Top players from the league's teams", "Chargement des équipes…": "Loading teams…",
   "Aucune équipe trouvée pour l'instant.": "No teams found yet.", "Les joueurs des équipes de la ligue arrivent bientôt.": "Players from the league's teams will show up soon.",
-  "Totaux complets de chaque joueur chez EA, tous matchs confondus.": "Each player's full EA totals, all games combined.", "Voir tout le classement": "View the full ranking", "Meilleurs pointeurs": "Top scorers",
+  "Totaux complets de chaque joueur chez EA, tous matchs confondus.": "Each player's full EA totals, all games combined.", "Voir tout le classement": "View the full ranking", "Meilleurs pointeurs": "Top scorers", "Données enregistrées": "Saved data",
+  "EA ne répond pas en ce moment : la recherche se limite à ce que ChelZone a déjà enregistré, et ce nom n'y est pas. Réessaie plus tard.": "EA is not responding right now: search is limited to what ChelZone has already saved, and this name is not in it. Try again later.",
+  "EA ne répond pas en ce moment : la fiche de saison n'est pas disponible. Les joueurs et les matchs enregistrés restent dans les onglets.": "EA is not responding right now: the season record is unavailable. Saved players and games are still in the tabs.",
+  "EA ne répond pas en ce moment. ChelZone affiche les données qu'il a déjà enregistrées.": "EA is not responding right now. ChelZone is showing the data it has already saved.",
   "Le site n'arrive pas à joindre le serveur. Vérifie ta connexion et réessaie.": "The site can't reach the server. Check your connection and try again.",
   "Trop de demandes en peu de temps. Réessaie dans une minute.": "Too many requests in a short time. Try again in a minute.",
   "Le relais a eu un problème. Réessaie dans un instant.": "The relay had a problem. Try again in a moment.",
@@ -677,7 +725,7 @@ if (LANG === "en") {
 (() => { const b = document.getElementById("nav-lang"); b.textContent = LANG === "fr" ? "EN" : "FR"; b.setAttribute("aria-label", LANG === "fr" ? "Switch to English" : "Passer au français");
   b.onclick = e => { e.preventDefault(); store.set("lang", LANG === "fr" ? "en" : "fr"); location.reload(); }; })();
 
-const favs = () => store.get("favs", []);
+const favs = () => store.list("favs");
 const isFav = id => favs().some(f => f.id === String(id));
 function toggleFav(id, name) {
   let list = favs();
@@ -686,7 +734,7 @@ function toggleFav(id, name) {
 }
 function addRecent(id, name) {
   if (!name) return;
-  const list = store.get("recent", []).filter(r => r.id !== String(id));
+  const list = store.list("recent").filter(r => r.id !== String(id));
   list.unshift({ id: String(id), name });
   store.set("recent", list.slice(0, 8));
 }
@@ -706,6 +754,8 @@ async function api(route, params) {
   }
   if (!res) { const err = new Error("Le site n'arrive pas à joindre le serveur. Vérifie ta connexion et réessaie."); err.status = 0; throw err; }
   try { data = await res.json(); } catch (e) {}
+  // Le relais dit d'où vient la réponse : « base » = EA ne répond pas, ce sont les données déjà enregistrées par ChelZone.
+  try { if (res.ok && res.headers.get("X-Source") === "base") baseNotice(true); else if (res.ok && res.headers.get("X-Cache")) baseNotice(false); } catch (e) {}
   // Limite quotidienne du serveur atteinte (Cloudflare répond alors à la place du relais).
   if (res.status === 429 && !(data && data.error)) { const err = new Error("ChelZone a atteint sa limite de visites pour aujourd'hui. Le site revient dans quelques heures."); err.status = 429; throw err; }
   if (!res.ok) {
@@ -714,6 +764,20 @@ async function api(route, params) {
     err.status = res.status; throw err;
   }
   return data;
+}
+
+// Bandeau affiché pendant qu'EA ne répond pas au relais.
+let BASE_ON = false;                                   // vrai pendant qu'EA ne répond pas au relais
+const BASE_NONE = "EA ne répond pas en ce moment : la recherche se limite à ce que ChelZone a déjà enregistré, et ce nom n'y est pas. Réessaie plus tard.";
+function baseNotice(on) {
+  BASE_ON = !!on;
+  let el = document.getElementById("basebar");
+  if (!on) { if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement("div"); el.id = "basebar"; el.setAttribute("role", "status");
+  el.textContent = "EA ne répond pas en ce moment. ChelZone affiche les données qu'il a déjà enregistrées.";
+  const main = document.querySelector("main") || document.body;
+  main.parentNode.insertBefore(el, main);
 }
 
 async function apiPost(route, body) {
@@ -756,7 +820,8 @@ function crestSvg(id, name, size = 34) {
 // Vrais logos du jeu : EA indique quel logo chaque club a choisi, et héberge les images.
 const CREST_BASE = "https://media.contentapi.ea.com/content/dam/eacom/nhl/pro-clubs/";
 const crestUrl = k => k[0] === "c" ? CREST_BASE + "custom-crests/" + k.slice(1) + ".png" : CREST_BASE + "crests/t" + k.slice(1) + ".png";
-const CRESTS = store.get("crests", {});          // numéro de club -> logo connu (ex. "c27|t266")
+const CRESTS = (store.obj("crests") || {});          // numéro de club -> logo connu (ex. "c27|t266")
+const CREST_OK = /^[ct]\d{1,9}$/;                // seule forme acceptée pour un logo (la mémoire du navigateur n'est pas une source sûre)
 const BAD_CRESTS = new Set();                    // images qui n'ont pas chargé pendant cette visite
 let crestSaveTimer = null;
 function crestKey(d) {
@@ -777,12 +842,13 @@ function learnCrest(id, key) {
 }
 function crestFail(img) {
   BAD_CRESTS.add(img.dataset.k);
-  const next = (img.dataset.rest || "").split("|").filter(k => k && !BAD_CRESTS.has(k))[0];
+  const next = (img.dataset.rest || "").split("|").filter(k => CREST_OK.test(k) && !BAD_CRESTS.has(k))[0];
   if (next) { img.dataset.k = next; img.dataset.rest = ""; img.src = crestUrl(next); return; }
   img.outerHTML = crestSvg(img.dataset.id, img.dataset.name, Number(img.dataset.size));
 }
 function crest(id, name, size = 34) {
-  const keys = (CRESTS[String(id)] || "").split("|").filter(k => k && !BAD_CRESTS.has(k));
+  const keys = String(CRESTS[String(id)] || "").split("|").filter(k => CREST_OK.test(k) && !BAD_CRESTS.has(k));
+  size = Number(size) || 34;
   if (!keys.length) return crestSvg(id, name, size);
   const h = Math.round(size * 1.150);
   return `<img class="crest real" src="${crestUrl(keys[0])}" width="${size}" height="${h}" alt="" loading="lazy" referrerpolicy="no-referrer"
@@ -801,14 +867,14 @@ function clubList(data) {
     return { id: String(pick(c, ["clubId"], pick(c.clubInfo, ["clubId"]))), name: pick(c, ["name"], pick(c.clubInfo, ["name"], "?")),
       w, l, otl, gp, gf, ga, diff: gf - ga, winPct: gp ? (w / gp * 100) : 0,
       gfpg: gp ? gf / gp : 0, gapg: gp ? ga / gp : 0,
-      division: pick(c, ["currentDivision", "division"]), points: pick(c, ["rankingPoints", "points"]), raw: c };
+      division: pick(c, ["currentDivision", "division"]), points: pick(c, ["rankingPoints", "points"]), stored: !!c.stored, raw: c };
   });
 }
 const clubLink = (id, name) => "#/club/" + enc(id) + "/" + enc(name || "");
 const playerLink = (clubId, clubName, gamertag) => "#/joueur/" + enc(clubId) + "/" + enc(clubName || "") + "/" + enc(gamertag);
 const clubRow = c => `<a class="row" href="${clubLink(c.id, c.name)}">${crest(c.id, c.name, 38)}<span class="nm">${esc(c.name)}</span>
   ${c.division !== "" ? `<span class="pillb">Div. ${esc(c.division)}</span>` : ""}${c.points !== "" ? `<span class="pillb ex">${esc(c.points)} pts</span>` : ""}
-  <span class="rec">${c.w}-${c.l}-${c.otl}</span><span class="cmpbtn ex" role="link" tabindex="0" data-cmp="${esc(c.name)}">Comparer</span></a>`;
+  ${c.stored ? `<span class="pillb">Données enregistrées</span>` : `<span class="rec">${c.w}-${c.l}-${c.otl}</span>`}<span class="cmpbtn ex" role="link" tabindex="0" data-cmp="${esc(c.name)}">Comparer</span></a>`;
 const clubChip = c => `<a class="chip" href="${clubLink(c.id, c.name)}">${crest(c.id, c.name, 24)}${esc(c.name)}</a>`;
 
 // =====================================================================
@@ -886,7 +952,7 @@ async function viewAbout() {
 function viewHome() {
   setTitle("Stats EASHL / World of Chel");
   let mode = store.get("mode", "club");
-  const f = favs(), rec = store.get("recent", []);
+  const f = favs(), rec = store.list("recent");
   app.innerHTML = `
     <div class="home-title"><h1>Trouve un club ou un joueur de Chel</h1>
       <p class="sub">Fiches de club, matchs détaillés et classement des joueurs.</p>
@@ -904,6 +970,7 @@ function viewHome() {
     </div>
     <div id="out"></div>
     <section class="rankcta"><div><h2>Trouve ton rang</h2><p>Où te classes-tu parmi tous les joueurs suivis ?</p></div><a class="btn" href="#/classement/joueurs">Voir mon rang</a></section>
+    <section class="rankcta"><div><h2>Classement du mois</h2><p>Inscris-toi, joue 10 parties et vise le trophée Joueur du mois.</p></div><a class="btn ghost" href="#/classement/mois">Voir le classement</a></section>
     ${leagueBanner()}
     <div id="mine"></div>
     ${f.length ? `<h2>Mes clubs</h2><div class="chips">${f.map(clubChip).join("")}</div>` : ""}
@@ -930,7 +997,7 @@ function viewHome() {
       if (mode === "club") {
         const clubs = clubList(await api("clubs/search", { clubName: text }));
         out.innerHTML = clubs.length ? `<p class="muted small" style="margin:16px 0 0">${clubs.length} club${clubs.length > 1 ? "s" : ""} trouvé${clubs.length > 1 ? "s" : ""}</p><div class="rows" style="margin-top:8px">${clubs.map(clubRow).join("")}</div>`
-          : `<p class="muted" style="margin-top:14px">Aucun club ne s'appelle « ${esc(text)} ». Essaie avec moins de lettres.</p>`;
+          : `<p class="muted" style="margin-top:14px">${BASE_ON ? BASE_NONE : `Aucun club ne s'appelle « ${esc(text)} ». Essaie avec moins de lettres.`}</p>`;
       } else {
         const data = await api("members/search", { memberName: text });
         const list = (data && data.members) || [];
@@ -938,7 +1005,7 @@ function viewHome() {
         // club et rang de chaque joueur trouvé
         try { if (list.length) seen = ((await api("players/rank", { name: text })) || {}).players || []; } catch (e) {}
         out.innerHTML = list.length ? playerSearchCards(list, seen)
-          : `<p class="muted" style="margin-top:14px">Aucun joueur trouvé pour « ${esc(text)} ». Vérifie le gamertag exact.</p>`;
+          : `<p class="muted" style="margin-top:14px">${BASE_ON ? BASE_NONE : `Aucun joueur trouvé pour « ${esc(text)} ». Vérifie le gamertag exact.`}</p>`;
       }
     } catch (err) { out.innerHTML = errorBox(err); }
   };
@@ -947,7 +1014,7 @@ function viewHome() {
 
   // Mon club : résumé du club choisi par le visiteur (gardé dans son navigateur, sans compte).
   (async () => {
-    const mc = store.get("myclub", null), mp = store.get("myplayer", null), el = $("mine");
+    const mc = store.obj("myclub"), mp = store.obj("myplayer"), el = $("mine");
     if (!el || (!mc && !mp)) return;
     const playerChip = mp ? `<a class="chip" style="padding-left:14px" href="${playerLink(mp.clubId, mp.clubName, mp.gamertag)}"><span>Mon joueur :</span><span translate="no">${esc(mp.gamertag)}</span></a>` : "";
     if (!mc) { el.innerHTML = `<h2>Mon joueur</h2><div class="chips">${playerChip}</div>`; return; }
@@ -1176,13 +1243,30 @@ function learnFromMatches(list) { for (const m of list || []) for (const [cid, c
 
 const teamSum = (players, key) => Object.values(players || {}).reduce((s, p) => s + num(p[key]), 0);
 
+// Valeur d'un joueur dans un match, à partir de ses stats (sert aux étoiles et à la note sur 10).
+function playerScore(p) {
+  const g = num(p.skgoals), a = num(p.skassists);
+  return p.position === "goalie" ? num(p.glsaves) * 0.22 - num(p.glga) * 1.0 + (num(p.glshots) > 0 && num(p.glga) === 0 ? 2 : 0)
+    : g * 3 + a * 2 + num(p.skshots) * 0.25 + num(p.skhits) * 0.15 + num(p.sktakeaways) * 0.25 + num(p.skplusmin) * 0.4 - num(p.skgiveaways) * 0.1;
+}
+// Note sur 10 : 4,5 pour un match neutre, 10 pour une soirée exceptionnelle.
+function playerNote(p) {
+  const raw = playerScore(p), v = 4.5 + raw * (p.position === "goalie" ? 0.6 : 0.45);
+  return Math.max(1, Math.min(10, v)).toFixed(1);
+}
+// Qui a contrôlé le match : part des tirs, du temps en zone offensive et des mises au jeu gagnées. Renvoie le % du premier club.
+function gameControl(me, opp, pm, po) {
+  const share = (x, y) => (x + y > 0 ? x / (x + y) : 0.5);
+  const idx = 0.55 * share(num(me.shots), num(opp.shots)) + 0.30 * share(num(me.toa), num(opp.toa)) + 0.15 * share(teamSum(pm, "skfow"), teamSum(po, "skfow"));
+  return Math.max(5, Math.min(95, Math.round(50 + (idx - 0.5) * 220)));
+}
+
 function threeStars(m) {
   const all = [];
   for (const [cid, list] of Object.entries(m.players || {})) {
     for (const p of Object.values(list || {})) {
       const g = num(p.skgoals), a = num(p.skassists), isG = p.position === "goalie";
-      const score = isG ? num(p.glsaves) * 0.22 - num(p.glga) * 1.0 + (num(p.glshots) > 0 && num(p.glga) === 0 ? 2 : 0)
-        : g * 3 + a * 2 + num(p.skshots) * 0.25 + num(p.skhits) * 0.15 + num(p.sktakeaways) * 0.25 + num(p.skplusmin) * 0.4 - num(p.skgiveaways) * 0.1;
+      const score = playerScore(p);
       const line = isG ? `${num(p.glsaves)} arrêts sur ${num(p.glshots)} tirs` : `${g} B, ${a} A, ${num(p.skshots)} tirs`;
       all.push({ name: pick(p, ["playername"], "?"), club: pick((m.clubs[cid] || {}).details, ["name"], ""), score, line });
     }
@@ -1196,15 +1280,15 @@ function matchPlayers(players, clubId, clubName) {
   const sk = rows.filter(p => p.position !== "goalie"), gl = rows.filter(p => p.position === "goalie");
   const link = p => { const n = pick(p, ["playername", "name"], "?"); return `<a href="${playerLink(clubId, clubName, n)}">${esc(n)}</a>${num(p.player_dnf) ? `<span class="tag">A quitté</span>` : ""}`; };
   let html = "";
-  if (sk.length) html += `<div class="wrap"><table><thead><tr><th>Joueur</th><th>Pos</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>Tirs</th><th>MÉ</th><th>MAJ</th><th>Passes</th><th>Récup.</th><th>Rev.</th><th>PUN</th><th>TG</th></tr></thead><tbody>` +
+  if (sk.length) html += `<div class="wrap"><table><thead><tr><th>Joueur</th><th>Pos</th><th>B</th><th>A</th><th>PTS</th><th>+/-</th><th>Tirs</th><th>MÉ</th><th>MAJ</th><th>Passes</th><th>Récup.</th><th>Rev.</th><th>PUN</th><th>TG</th><th>Note</th></tr></thead><tbody>` +
     sk.map(p => {
       const g = num(p.skgoals), a = num(p.skassists);
       return `<tr><td>${link(p)}</td><td>${pos(p.position)}</td><td>${g}</td><td>${a}</td><td class="lead">${g + a}</td><td>${fmt(p.skplusmin)}</td><td>${fmt(p.skshots)}</td><td>${fmt(p.skhits)}</td>
-        <td>${num(p.skfow)}-${num(p.skfol)}</td><td>${num(p.skpasses)}/${num(p.skpassattempts)}</td><td>${fmt(p.sktakeaways)}</td><td>${fmt(p.skgiveaways)}</td><td>${fmt(p.skpim)}</td><td>${p.toiseconds !== undefined ? mmss(p.toiseconds) : "–"}</td></tr>`;
+        <td>${num(p.skfow)}-${num(p.skfol)}</td><td>${num(p.skpasses)}/${num(p.skpassattempts)}</td><td>${fmt(p.sktakeaways)}</td><td>${fmt(p.skgiveaways)}</td><td>${fmt(p.skpim)}</td><td>${p.toiseconds !== undefined ? mmss(p.toiseconds) : "–"}</td><td class="lead">${playerNote(p)}</td></tr>`;
     }).join("") + `</tbody></table></div>`;
-  if (gl.length) html += `<div class="wrap" style="margin-top:6px"><table><thead><tr><th>Gardien</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>% arr.</th></tr></thead><tbody>` +
+  if (gl.length) html += `<div class="wrap" style="margin-top:6px"><table><thead><tr><th>Gardien</th><th>Arrêts</th><th>Tirs</th><th>BC</th><th>% arr.</th><th>Note</th></tr></thead><tbody>` +
     gl.map(p => { const s = num(p.glsaves), sh = num(p.glshots);
-      return `<tr><td>${link(p)}</td><td>${s}</td><td>${sh}</td><td>${fmt(p.glga)}</td><td class="lead">${sh ? (s / sh).toFixed(3) : "–"}</td></tr>`; }).join("") + `</tbody></table></div>`;
+      return `<tr><td>${link(p)}</td><td>${s}</td><td>${sh}</td><td>${fmt(p.glga)}</td><td class="lead">${sh ? (s / sh).toFixed(3) : "–"}</td><td class="lead">${playerNote(p)}</td></tr>`; }).join("") + `</tbody></table></div>`;
   return html;
 }
 
@@ -1228,6 +1312,7 @@ function matchCard(m, clubId, open) {
     ["Avantage numérique", num(me.ppg), num(opp.ppg), `${num(me.ppg)}/${num(me.ppo)}`, `${num(opp.ppg)}/${num(opp.ppo)}`],
     ["Minutes de punition", -teamSum(pm, "skpim"), -teamSum(po, "skpim"), teamSum(pm, "skpim"), teamSum(po, "skpim")]
   ];
+  if (num(me.shots) + num(opp.shots) > 0) { const c = gameControl(me, opp, pm, po); rows.unshift(["Contrôle du match (estimation)", c, 100 - c, c + " %", (100 - c) + " %"]); }
   const stars = threeStars(m);
   const link = location.href.split("#")[0] + clubLink(clubId, myName) + "/m/" + enc(m.matchId) + "/" + enc(m.type || "");
   return `<div class="match${open ? " open" : ""}" data-id="${esc(m.matchId)}">
@@ -1247,6 +1332,7 @@ function matchCard(m, clubId, open) {
         `<div class="star"><b>${"★".repeat(3 - i)}</b><span translate="no">${esc(s.name)}</span><small><span translate="no">${esc(s.club)}</span><span>, ${esc(s.line)}</span></small></div>`).join("") + `</div>` : ""}
       <h3 translate="no">${esc(myName)}</h3>${matchPlayers(pm, clubId, myName)}
       <h3 translate="no">${esc(oppName)}</h3>${matchPlayers(po, oppId, oppName)}
+      ${pm || po ? `<p class="muted small" style="margin:8px 0 0">Note sur 10 et contrôle du match : calculés par ChelZone à partir des stats du match.</p>` : ""}
       <div class="actions"><button class="ghost" data-copy="${esc(link)}">Copier le lien du match</button></div>
     </div>
   </div>`;
@@ -1415,8 +1501,8 @@ async function viewClub(id, name, openMatch, openType) {
   const drawFav = () => { const on = isFav(id); favBtn.textContent = on ? "★ Dans mes clubs" : "☆ Ajouter à mes clubs"; favBtn.classList.toggle("on", on); };
   favBtn.onclick = () => { toggleFav(id, name); drawFav(); }; drawFav();
   const mineBtn = $("minebtn");
-  const drawMine = () => { const m = store.get("myclub", null), on = !!m && m.id === String(id); mineBtn.textContent = on ? "✓ C'est mon club" : "Définir comme mon club"; mineBtn.classList.toggle("on", on); };
-  mineBtn.onclick = () => { const m = store.get("myclub", null); store.set("myclub", m && m.id === String(id) ? null : { id: String(id), name }); drawMine(); updateNav(); toast(store.get("myclub", null) ? "Ton club est enregistré" : "Club retiré"); };
+  const drawMine = () => { const m = store.obj("myclub"), on = !!m && m.id === String(id); mineBtn.textContent = on ? "✓ C'est mon club" : "Définir comme mon club"; mineBtn.classList.toggle("on", on); };
+  mineBtn.onclick = () => { const m = store.obj("myclub"); store.set("myclub", m && m.id === String(id) ? null : { id: String(id), name }); drawMine(); updateNav(); toast(store.obj("myclub") ? "Ton club est enregistré" : "Club retiré"); };
   drawMine();
   $("share").onclick = () => copyLink(location.href.split("#")[0] + clubLink(id, name));
 
@@ -1431,7 +1517,7 @@ async function viewClub(id, name, openMatch, openType) {
         if (o && (o.wins !== undefined)) { o.clubId = o.clubId || id; o.name = name; c = clubList([o])[0]; }
       } catch (e) {}
       if (!c && name) c = clubList(await api("clubs/search", { clubName: name })).find(x => x.id === String(id)) || null;
-      if (!c) { rec.innerHTML = `<p class="muted">EA n'a pas renvoyé la fiche de ce club. Les joueurs et les matchs restent disponibles dans les onglets.</p>`; return null; }
+      if (!c || c.stored) { rec.innerHTML = `<p class="muted">${c ? "EA ne répond pas en ce moment : la fiche de saison n'est pas disponible. Les joueurs et les matchs enregistrés restent dans les onglets." : "EA n'a pas renvoyé la fiche de ce club. Les joueurs et les matchs restent disponibles dans les onglets."}</p>`; return null; }
       const r = c.raw;
       if (c.division !== "") $("meta").textContent = `Division ${c.division}, club nº ${id}`;
       const big = document.querySelector(".clubhead .top .crest");
@@ -1560,19 +1646,288 @@ function playerDetails(r, isSk, isGl) {
   return html ? `<div class="three">${html}</div>` : "";
 }
 
+// =====================================================================
+//  CLASSEMENT DU MOIS : seuls les joueurs inscrits sont classés
+// =====================================================================
+function monthName(key, withYear) {
+  const [y, m] = String(key || "").split("-").map(Number);
+  if (!y || !m) return "";
+  return new Date(y, m - 1, 1).toLocaleDateString(LOC, withYear ? { month: "long", year: "numeric" } : { month: "long" });
+}
+const deMois = name => (/^[aeiouhàâéèêîôû]/i.test(name) ? "d'" : "de ") + name;       // « de décembre », « d'avril »
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+const monthTitle = key => L("Classement " + deMois(monthName(key)), capFirst(monthName(key)) + " rankings");
+const plur = (n, fr, en) => L(n + " " + fr + (n > 1 ? "s" : ""), n + " " + en + (n === 1 ? "" : "s"));
+// Une ligne qui résume le mois d'un joueur inscrit (me = réponse du Worker).
+function monthLine(me, min) {
+  const k = me.goalie ? me.gl : me.sk, gp = num(k.gp);
+  min = num(min);
+  // Inscrit, mais pas encore de partie ce mois-ci : on dit simplement ce qu'il reste à faire.
+  if (!gp) return { what: L("le compteur est parti", "the count has started"), where: L(`il faut ${min} parties ce mois-ci pour être classé`, `${min} games are needed this month to be ranked`), rank: null };
+  const what = me.goalie ? L(`${plur(num(k.w), "victoire", "win")} en ${plur(gp, "partie", "game")}`, `${plur(num(k.w), "victoire", "win")} in ${plur(gp, "partie", "game")}`)
+    : L(`${plur(num(k.pts), "point", "point")} en ${plur(gp, "partie", "game")}`, `${plur(num(k.pts), "point", "point")} in ${plur(gp, "partie", "game")}`);
+  const left = min - gp;
+  const where = k.rank ? L(`${nth(k.rank)} au classement`, `${nth(k.rank)} in the rankings`)
+    : left > 0 ? L(`encore ${plur(left, "partie", "game")} pour être classé`, `${plur(left, "partie", "game")} to go before being ranked`)
+      : L("le rang arrive à la prochaine mise à jour", "rank coming at the next update");
+  return { what, where, rank: k.rank || null };
+}
+// Sur la fiche d'un joueur : le bouton « Je participe », ou sa situation s'il est déjà inscrit.
+async function drawMonthBox(box, clubId, gamertag, onData, again) {
+  if (!box) return;                                       // le visiteur a déjà quitté la fiche
+  let d;
+  try { d = await api("month", { name: gamertag, brief: 1 }); } catch (e) { return; }      // classement du mois indisponible : la fiche reste complète sans lui
+  if (!box.isConnected) return;
+  const me = d.me || {}, title = monthTitle(d.month);
+  onData(d);
+  if (!me.registered) {
+    box.innerHTML = `<section class="mbox"><div><h2>${esc(title)}</h2><p>${L(`Inscris ce joueur pour qu'il soit classé ce mois-ci. Son compteur part à l'inscription, puis il lui faut ${num(d.min)} parties pour être classé.`, `Sign this player up to be ranked this month. The count starts at sign-up, then ${num(d.min)} games are needed to be ranked.`)}</p><p class="merr" role="alert"></p></div><button type="button" id="mjoin">${L("Je participe", "Count me in")}</button></section>`;
+    const btn = box.querySelector("#mjoin");
+    btn.onclick = async () => {
+      btn.disabled = true; btn.textContent = L("Inscription…", "Signing up…");
+      try { await apiPost("month", { clubId: String(clubId), name: gamertag }); toast(L("Inscrit au classement du mois", "Signed up for this month")); drawMonthBox(box, clubId, gamertag, onData, true); }
+      catch (err) { btn.disabled = false; btn.textContent = L("Je participe", "Count me in"); box.querySelector(".merr").textContent = trExact(err.message); }
+    };
+    return;
+  }
+  const line = monthLine(me, d.min);
+  box.innerHTML = `<section class="mbox on"><div><h2>${esc(title)}</h2><p><b>${L("Inscrit.", "Signed up.")}</b> ${esc(capFirst(line.what))}, ${esc(line.where)}.</p></div><a class="btn ghost" href="#/classement/mois">${L("Voir le classement", "See the rankings")}</a></section>`;
+  // Chiffres vieux de plus de 10 minutes : on demande à EA les totaux du club, le Worker met l'inscrit à jour, puis on réaffiche une fois.
+  if (!again && !BASE_ON && Date.now() - num(me.updated) > 600000) {
+    try { await api("members/stats", { clubId, t: Math.floor(Date.now() / 60000) }); } catch (e) { return; }
+    setTimeout(() => { if (box.isConnected) drawMonthBox(box, clubId, gamertag, onData, true); }, 1500);
+  }
+}
+// Page « Du mois » du classement.
+async function drawMonthPage(out) {
+  if (!out) return;
+  let d;
+  try { d = await api("month"); } catch (err) { out.innerHTML = errorBox(err); return; }
+  if (!out.isConnected) return;
+  const mine = store.obj("myplayer"), title = monthTitle(d.month);
+  d.min = num(d.min);
+  const pl = p => `<a href="${playerLink(p.clubId, p.club, p.name)}">${esc(p.name)}</a>`;
+  const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.clubId, p.club)}" class="muted">${esc(p.club || "–")}</a></td>`;
+  const rk = p => (p.rank ? `<td><b>${p.rank}</b></td>` : `<td class="muted" title="${L("Pas encore classé", "Not ranked yet")}">–</td>`);
+  const gpCell = p => (p.rank ? `<td>${p.gp}</td>` : `<td class="muted">${p.gp} / ${d.min}</td>`);
+  const table = (list, goalie) => {
+    if (!list.length) return `<p class="muted">${goalie ? L("Aucun gardien inscrit pour l'instant.", "No goalies signed up yet.") : L("Aucun patineur inscrit pour l'instant. Sois le premier !", "No skaters signed up yet. Be the first!")}</p>`;
+    const wait = list.findIndex(p => !p.rank), cols = goalie ? 7 : 7;
+    const row = p => goalie
+      ? `<tr class="${p.rank ? "" : "wait"}">${rk(p)}<td style="text-align:left">${pl(p)}</td>${cl(p)}${gpCell(p)}<td class="lead">${p.w}</td><td>${p.so}</td><td>${p.sh > 0 ? (p.sv / p.sh).toFixed(3) : "–"}</td></tr>`
+      : `<tr class="${p.rank ? "" : "wait"}">${rk(p)}<td style="text-align:left">${pl(p)}</td>${cl(p)}${gpCell(p)}<td>${p.g}</td><td>${p.a}</td><td class="lead">${p.pts}</td></tr>`;
+    const sep = `<tr class="sep"><td colspan="${cols}">${L(`Pas encore ${d.min} parties ce mois-ci`, `Fewer than ${d.min} games this month`)}</td></tr>`;
+    return `<div class="wrap"><table class="mtable"><thead><tr><th>Rang</th><th style="text-align:left">${goalie ? "Gardien" : "Joueur"}</th><th style="text-align:left" class="hm">Club</th><th>PJ</th>${goalie ? "<th>V</th><th>BL</th><th>% arr.</th>" : "<th>B</th><th>A</th><th>PTS</th>"}</tr></thead><tbody>` +
+      list.map((p, i) => (i === wait ? sep : "") + row(p)).join("") + `</tbody></table></div>`;
+  };
+  // Anciens gagnants, un mois à la fois, le plus récent en premier.
+  const months = [...new Set((d.winners || []).map(w => w.month))];
+  const medal = ["", "t-or", "t-argent", "t-bronze"];
+  const winLine = (w) => `<li class="${medal[w.rank] || ""}"><b>${nth(w.rank)}</b> <a href="${playerLink(w.clubId, w.club, w.name)}">${esc(w.name)}</a> <span class="muted">${w.kind === "gl" ? esc(L(`${plur(num(w.w), "victoire", "win")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.w), "victoire", "win")} in ${plur(num(w.gp), "partie", "game")}`)) : esc(L(`${plur(num(w.pts), "point", "point")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.pts), "point", "point")} in ${plur(num(w.gp), "partie", "game")}`))}</span></li>`;
+  const past = months.map(m => {
+    const ws = d.winners.filter(w => w.month === m).sort((a, b) => a.rank - b.rank), sk = ws.filter(w => w.kind === "sk"), gl = ws.filter(w => w.kind === "gl");
+    return `<div class="panel mpast"><h3>${esc(capFirst(monthName(m, true)))}</h3>${sk.length ? `<p class="k">Patineurs</p><ol>${sk.map(winLine).join("")}</ol>` : ""}${gl.length ? `<p class="k">Gardiens</p><ol>${gl.map(winLine).join("")}</ol>` : ""}</div>`;
+  }).join("");
+  const updated = d.ts ? L(`Mise à jour du ${dateFr(Math.floor(num(d.ts) / 1000))}`, `Updated ${dateFr(Math.floor(num(d.ts) / 1000))}`) : "";
+  out.innerHTML = `<section class="mhow"><h2>${esc(title)}</h2>
+      <ul><li>${L("Seuls les joueurs inscrits sont classés. L'inscription se fait sur ta fiche de joueur, avec le bouton « Je participe ».", "Only signed-up players are ranked. Sign up on your player page with the “Count me in” button.")}</li>
+      <li>${L("Ton compteur part à ton inscription, puis repart à zéro le 1er de chaque mois.", "Your count starts when you sign up, then resets on the 1st of every month.")}</li>
+      <li>${L(`Il faut ${d.min} parties dans le mois pour être classé. Les trois premiers gagnent le trophée Joueur du mois.`, `You need ${d.min} games in the month to be ranked. The top three win the Player of the month trophy.`)}</li>
+      <li>${L("Égalité parfaite (mêmes points, mêmes buts, mêmes parties) : le rang est partagé.", "Perfect tie (same points, same goals, same games): the rank is shared.")}</li></ul>
+      <div class="actions">${mine && mine.gamertag ? `<a class="btn" href="${playerLink(mine.clubId, mine.clubName, mine.gamertag)}">${L("Ouvrir ma fiche", "Open my page")}</a>` : `<a class="btn" href="#/">${L("Chercher ma fiche de joueur", "Find my player page")}</a>`}</div>
+      <div id="mmine"></div></section>
+    <p class="muted small">${esc(L(`${num(d.n)} joueur${num(d.n) > 1 ? "s" : ""} inscrit${num(d.n) > 1 ? "s" : ""}.`, `${num(d.n)} player${num(d.n) === 1 ? "" : "s"} signed up.`))} ${esc(updated)}</p>
+    <h2>Patineurs</h2>${table(d.sk || [], false)}
+    <h2>Gardiens</h2>${table(d.gl || [], true)}
+    ${past ? `<h2>${L("Joueurs du mois", "Players of the month")}</h2><div class="mpasts">${past}</div>` : ""}
+    <details class="madmin"><summary>${L("Administration", "Admin")}</summary>
+      <p class="muted small">${L("Retirer un joueur du classement du mois (code administrateur).", "Remove a player from the monthly rankings (admin code).")}</p>
+      <form id="mrm" class="search"><input type="text" id="mrn" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gamertag" aria-label="Gamertag"><input type="password" id="mrc" maxlength="200" autocomplete="off" placeholder="${L("Code administrateur", "Admin code")}" aria-label="${L("Code administrateur", "Admin code")}"><button>${L("Retirer", "Remove")}</button></form>
+      <p class="merr" id="mrmsg" role="alert"></p></details>`;
+  $("mrm").onsubmit = async e => {
+    e.preventDefault();
+    const name = $("mrn").value.trim(), msg = $("mrmsg");
+    if (!name) return;
+    try { const r = await apiPost("month", { action: "remove", name, admin: $("mrc").value }); msg.textContent = r.removed ? L("Joueur retiré. Le classement se met à jour dans quelques minutes.", "Player removed. The rankings update in a few minutes.") : L("Ce joueur n'était pas inscrit.", "That player was not signed up."); }
+    catch (err) { msg.textContent = trExact(err.message); }
+  };
+  // Mon joueur (bouton « C'est moi ») : sa situation, sans avoir à ouvrir sa fiche.
+  if (mine && mine.gamertag) {
+    try {
+      const r = await api("month", { name: mine.gamertag, brief: 1 }), me = r.me || {}, box = $("mmine");
+      if (!box) return;
+      if (me.registered) { const line = monthLine(me, r.min); box.innerHTML = `<p class="mme"><b translate="no">${esc(mine.gamertag)}</b> : ${esc(line.what)}, ${esc(line.where)}.</p>`; }
+      else box.innerHTML = `<p class="mme"><b translate="no">${esc(mine.gamertag)}</b> ${L("n'est pas encore inscrit.", "is not signed up yet.")}</p>`;
+    } catch (e) {}
+  }
+}
+
+// =====================================================================
+//  TROPHÉES : débloqués automatiquement par les stats EA du joueur
+// =====================================================================
+const TROPHY_TIERS = [["bronze", "Bronze", "Bronze"], ["argent", "Argent", "Silver"], ["or", "Or", "Gold"]];
+// ctx = { s: totaux de patineur, g: totaux de gardien, games: [{ p, win, ts }] ou null tant que les matchs ne sont pas chargés }
+// Renvoie [{ name, have (texte), val, steps, level (0 à 3), next (texte), pct (vers le palier suivant) }]
+function trophyList(ctx) {
+  const { s, g, games } = ctx, out = [], EN_ON = L("fr", "en") === "en";
+  // « match|matchs » : la bonne forme selon le nombre (en français, 0 et 1 sont au singulier)
+  const pl = (t, n) => t.replace(/([^\s|]+)\|([^\s|]+)/g, (m, a, b) => ((EN_ON ? n === 1 : n < 2) ? a : b));
+  const add = (fr, en, val, steps, haveFr, haveEn, unitFr, unitEn, dec) => {
+    let level = 0; while (level < steps.length && val >= steps[level]) level++;
+    const nextStep = steps[level], tier = TROPHY_TIERS[level], f = v => (dec ? num(v).toFixed(dec) : num(v).toLocaleString(LOC));
+    const tierFr = tier && (tier[1] === "Or" ? "l'or" : tier[1] === "Argent" ? "l'argent" : "le bronze"), left = nextStep - val;
+    const next = level >= steps.length ? L("Niveau maximum atteint", "Top level reached")
+      : dec ? L(`Atteins ${f(nextStep)} ${unitFr} pour ${tierFr}`, `Reach ${f(nextStep)} ${unitEn} for ${tier[2].toLowerCase()}`)
+        : L(`Encore ${f(left)} ${pl(unitFr, left)} pour ${tierFr}`, `${f(left)} more ${pl(unitEn, left)} for ${tier[2].toLowerCase()}`);
+    const base = level ? steps[level - 1] : 0;
+    out.push({ name: L(fr, en), have: pl(L(haveFr, haveEn), val).replace("{n}", f(val)), level, next, pct: level >= steps.length ? 100 : Math.max(0, Math.min(100, (val - base) / (nextStep - base) * 100)) });
+  };
+  if (s) {
+    add("Pointeur", "Point getter", s.pts, [100, 500, 1000], "{n} point|points en carrière", "{n} career point|points", "point|points", "point|points");
+    add("Franc-tireur", "Sniper", s.g, [50, 250, 500], "{n} but|buts en carrière", "{n} career goal|goals", "but|buts", "goal|goals");
+    add("Fabricant de jeux", "Playmaker", s.a, [50, 250, 500], "{n} passe|passes en carrière", "{n} career assist|assists", "passe|passes", "assist|assists");
+    add("Bulldozer", "Bulldozer", s.hits, [100, 500, 1500], "{n} mise|mises en échec", "{n} hit|hits", "mise|mises en échec", "hit|hits");
+    add("Du bon bord", "On the right side", s.pm, [25, 100, 250], "Différentiel de {n}", "Plus/minus of {n}", "de différentiel", "plus/minus");
+    if (s.gp >= 50) add("Machine à points", "Point machine", s.ppg, [1, 1.5, 2], "{n} points par match", "{n} points per game", "points par match", "points per game", 2);
+  }
+  if (g) {
+    add("Cerbère", "Gatekeeper", g.w, [10, 50, 150], "{n} victoire|victoires devant le filet", "{n} win|wins in net", "victoire|victoires", "win|wins");
+    add("Porte fermée", "Door shut", g.so, [1, 10, 25], "{n} blanchissage|blanchissages en carrière", "{n} career shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
+    if (g.gp >= 50) add("Le Mur", "The Wall", g.svPct, [0.75, 0.8, 0.85], "Taux d'arrêts de {n}", "Save percentage of {n}", "de taux d'arrêts", "save percentage", 3);
+  }
+  if (s || g) add("Vétéran", "Veteran", (s ? s.gp : 0) + (g ? g.gp : 0), [100, 500, 1000], "{n} partie|parties jouée|jouées", "{n} game|games played", "partie|parties", "game|games");
+  if (games) {                                         // exploits de match, dans les matchs enregistrés avec ce club
+    const sk = games.filter(x => x.p.position !== "goalie"), gk = games.filter(x => x.p.position === "goalie");
+    const count = (list, test) => list.filter(x => test(x.p, x)).length;
+    if (sk.length || s) {
+      add("Tour du chapeau", "Hat trick", count(sk, p => num(p.skgoals) >= 3), [1, 5, 15], "{n} match|matchs de 3 buts ou plus", "{n} game|games with 3+ goals", "match|matchs de 3 buts", "3-goal game|games");
+      add("Soirée de feu", "On fire", count(sk, p => num(p.skgoals) + num(p.skassists) >= 5), [1, 5, 15], "{n} match|matchs de 5 points ou plus", "{n} game|games with 5+ points", "match|matchs de 5 points", "5-point game|games");
+      add("Sur la palette", "Tape to tape", count(sk, p => num(p.skassists) >= 4), [1, 5, 15], "{n} match|matchs de 4 passes ou plus", "{n} game|games with 4+ assists", "match|matchs de 4 passes", "4-assist game|games");
+      add("Démolisseur", "Wrecking ball", count(sk, p => num(p.skhits) >= 8), [1, 5, 15], "{n} match|matchs de 8 mises en échec ou plus", "{n} game|games with 8+ hits", "match|matchs de 8 mises en échec", "8-hit game|games");
+    }
+    if (gk.length || g) {
+      add("Mur de briques", "Brick wall", count(gk, (p, x) => num(p.glsaves) >= 25 && x.win), [1, 5, 15], "{n} victoire|victoires avec 25 arrêts ou plus", "{n} win|wins with 25+ saves", "victoire|victoires de 25 arrêts", "25-save win|wins");
+      add("Jeu blanc", "Clean sheet", count(gk, p => num(p.glga) === 0 && num(p.glshots) >= 8), [1, 5, 15], "{n} blanchissage|blanchissages enregistré|enregistrés", "{n} recorded shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
+    }
+    let best = 0, run = 0; for (const x of games.slice().sort((a, b) => a.ts - b.ts)) { run = x.win ? run + 1 : 0; if (run > best) best = run; }
+    add("Sur une lancée", "On a roll", best, [3, 5, 10], "{n} victoire|victoires de suite au mieux", "Best run: {n} straight win|wins", "victoire|victoires de suite", "straight win|wins");
+  }
+  return out;
+}
+const MEDAL = `<svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true"><path d="M9 0h9l4 15h-9zM31 0h-9l-4 15h9z" fill="currentColor" opacity=".5"/><circle cx="20" cy="32" r="16" fill="currentColor"/><circle cx="20" cy="32" r="11" fill="none" stroke="#07080c" stroke-opacity=".4" stroke-width="2"/></svg>`;
+function trophiesHtml(ctx) {
+  const list = trophyList(ctx);
+  if (!list.length) return "";
+  const got = list.filter(t => t.level > 0).length, gold = list.filter(t => t.level === 3).length;
+  list.sort((a, b) => b.level - a.level || b.pct - a.pct);
+  // Titres du classement du mois (1er = or, 2e = argent, 3e = bronze), devant les autres trophées.
+  const titles = (ctx.wins || []).slice().sort((a, b) => (a.month < b.month ? 1 : -1)).map(w => ({
+    name: w.kind === "gl" ? L("Gardien du mois", "Goalie of the month") : L("Joueur du mois", "Player of the month"), level: 4 - w.rank, title: true,
+    have: L(`${nth(w.rank)} au classement ${deMois(monthName(w.month, true))}`, `${nth(w.rank)} in the ${monthName(w.month, true)} rankings`),
+    next: w.kind === "gl" ? L(`${plur(num(w.w), "victoire", "win")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.w), "victoire", "win")} in ${plur(num(w.gp), "partie", "game")}`) : L(`${plur(num(w.pts), "point", "point")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.pts), "point", "point")} in ${plur(num(w.gp), "partie", "game")}`), pct: 100 })).filter(t => t.level >= 1 && t.level <= 3);
+  list.unshift(...titles);
+  return `<h2>Trophées</h2>
+    <p class="sub" style="margin-top:0">${L(`${got} sur ${list.length - titles.length} débloqués${gold ? `, dont ${gold} en or` : ""}. Ils se gagnent tout seuls avec tes stats EA.`, `${got} of ${list.length - titles.length} unlocked${gold ? `, ${gold} in gold` : ""}. They unlock on their own from your EA stats.`)}</p>
+    <div class="trophies" translate="no">` + list.map(t => {
+      const tier = t.level ? TROPHY_TIERS[t.level - 1] : null;
+      return `<div class="trophy ${tier ? "t-" + tier[0] : "t-none"}${t.title ? " t-title" : ""}">${MEDAL}<div><b>${esc(t.name)}</b>${tier ? `<span class="lvl">${L(tier[1], tier[2])}</span>` : `<span class="lvl">${L("À débloquer", "Locked")}</span>`}
+        <small>${esc(t.have)}</small>${t.title ? "" : `<div class="tbar"><i style="width:${t.pct.toFixed(0)}%"></i></div>`}<small class="next">${esc(t.next)}</small></div></div>`;
+    }).join("") + `</div>` +
+    (ctx.games ? `<p class="muted small" style="margin:8px 0 0">${L("Les exploits de match comptent seulement les matchs que ChelZone a enregistrés avec ce club.", "Game feats only count the games ChelZone has recorded with this club.")}</p>` : "");
+}
+
+// =====================================================================
+//  CARTE DE JOUEUR À PARTAGER (image dessinée dans le navigateur)
+// =====================================================================
+const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+// d = { name, club, posLabel, kind: "sk" | "gl", stats: [[libellé, valeur], ...], rank: { rank, of, exact } | null }
+async function makePlayerCard(d) {
+  const W = 1200, H = 675, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), DISPLAY = '"Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif', BODY = getComputedStyle(document.body).fontFamily || "sans-serif";
+  try { await Promise.all([document.fonts.load('700 96px "Barlow Condensed"'), document.fonts.load("600 26px " + BODY)]); } catch (e) {}
+  const gold = () => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#f0c75e"); g.addColorStop(1, "#b8962a"); return g; };
+  // fond : noir de la ligue, lueur dorée, cercle de mise au jeu et ligne rouge
+  x.fillStyle = "#07080c"; x.fillRect(0, 0, W, H);
+  const glow = x.createRadialGradient(W * 0.72, -80, 40, W * 0.72, -80, 760); glow.addColorStop(0, "rgba(212,175,55,.30)"); glow.addColorStop(1, "rgba(212,175,55,0)");
+  x.fillStyle = glow; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(212,175,55,.20)"; x.lineWidth = 5; x.beginPath(); x.arc(930, 300, 250, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = "rgba(229,25,55,.32)"; x.lineWidth = 5; x.beginPath(); x.moveTo(930, 50); x.lineTo(930, 426); x.stroke();
+  x.strokeStyle = "rgba(212,175,55,.65)"; x.lineWidth = 3; x.strokeRect(22, 22, W - 44, H - 44);
+  // en-tête
+  const logo = document.querySelector(".logo img"), lg = await loadImg(LEAGUE_LOGO);
+  if (logo && logo.complete) { try { x.drawImage(logo, 60, 54, 62, 62); } catch (e) {} }
+  x.fillStyle = "#f5f2ea"; x.font = "800 46px " + DISPLAY; x.textBaseline = "middle"; x.fillText("ChelZone", 136, 87);
+  if (lg) { const h = 104, w = h * lg.width / lg.height; try { x.drawImage(lg, W - 64 - w, 44, w, h); } catch (e) {} }
+  // gamertag (réduit s'il est trop long), club, position
+  x.fillStyle = "#e51937"; x.fillRect(60, 178, 8, 132);
+  let size = 104; x.font = `700 ${size}px ${DISPLAY}`;
+  while (x.measureText(d.name).width > 640 && size > 48) { size -= 4; x.font = `700 ${size}px ${DISPLAY}`; }
+  x.fillStyle = "#f5f2ea"; x.textBaseline = "alphabetic"; x.fillText(d.name, 92, 262);
+  x.fillStyle = "#a09d96"; x.font = "500 30px " + BODY;
+  let club = d.club || ""; while (club.length > 3 && x.measureText(club).width > 620) club = club.slice(0, -2); if (club !== (d.club || "")) club += "…";
+  x.fillText([club, d.posLabel].filter(Boolean).join(", "), 92, 308);
+  if (d.trophies) { x.fillStyle = "#f0c75e"; x.font = "600 28px " + BODY; x.fillText(d.trophies, 92, 356); }
+  if (d.month) { x.fillStyle = "#f5f2ea"; x.font = "600 28px " + BODY; x.fillText(d.month, 92, d.trophies ? 398 : 356); }
+  // rang
+  x.textAlign = "center";
+  if (d.rank) {
+    const txt = (d.rank.exact ? "" : "≈ ") + nth(d.rank.rank);
+    let rs = 150; x.font = `800 ${rs}px ${DISPLAY}`; while (x.measureText(txt).width > 420 && rs > 70) { rs -= 6; x.font = `800 ${rs}px ${DISPLAY}`; }
+    x.fillStyle = gold(); x.fillText(txt, 930, 330);
+    x.fillStyle = "#f5f2ea"; x.font = "500 27px " + BODY;
+    x.fillText(L("sur ", "of ") + num(d.rank.of).toLocaleString(LOC) + " " + (d.kind === "gl" ? L("gardiens suivis", "tracked goalies") : L("patineurs suivis", "tracked skaters")), 930, 378);
+  } else {
+    x.fillStyle = gold(); x.font = `800 84px ${DISPLAY}`; x.fillText(d.kind === "gl" ? L("Gardien", "Goalie") : L("Patineur", "Skater"), 930, 330);
+  }
+  // tuiles de stats
+  const n = d.stats.length, gap = 16, x0 = 60, tw = (W - 2 * x0 - gap * (n - 1)) / n, y0 = 448, th = 128;
+  d.stats.forEach((t, i) => {
+    const tx = x0 + i * (tw + gap);
+    x.fillStyle = "rgba(15,17,23,.92)"; x.strokeStyle = "#2a2d3a"; x.lineWidth = 2;
+    x.beginPath(); if (x.roundRect) x.roundRect(tx, y0, tw, th, 16); else x.rect(tx, y0, tw, th); x.fill(); x.stroke();
+    x.fillStyle = i === d.lead ? gold() : "#f5f2ea"; x.font = `700 62px ${DISPLAY}`; x.fillText(String(t[1]), tx + tw / 2, y0 + 70);
+    x.fillStyle = "#a09d96"; x.font = "500 22px " + BODY; x.fillText(t[0], tx + tw / 2, y0 + 106);
+  });
+  // pied
+  x.textAlign = "left"; x.fillStyle = "#a09d96"; x.font = "500 22px " + BODY; x.fillText("ultra631.github.io/chelzone", 60, 628);
+  x.textAlign = "right"; x.fillText(L("Stats EA du ", "EA stats as of ") + new Date().toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }), W - 60, 628);
+  return c;
+}
+// Affiche la carte sous les stats, avec les boutons pour la partager ou la télécharger.
+async function showPlayerCard(box, d) {
+  box.innerHTML = loading("Création de la carte…");
+  try {
+    const canvas = await makePlayerCard(d);
+    const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+    if (!blob) throw new Error("image");
+    const file = new File([blob], "chelzone-" + d.name.replace(/[^\w-]+/g, "_") + ".png", { type: "image/png" }), url = URL.createObjectURL(blob);
+    const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+    box.innerHTML = `<img class="pcardimg" src="${url}" alt="${esc(L("Carte de joueur de ", "Player card for ") + d.name)}">
+      <div class="actions">${canShare ? `<button id="cardshare">Partager la carte</button>` : ""}<a href="${url}" download="${esc(file.name)}"><button class="${canShare ? "ghost" : ""}">Télécharger l'image</button></a></div>
+      <p class="muted small" style="margin:8px 0 0">Colle l'image dans Discord pour montrer ton rang.</p>`;
+    if (canShare) $("cardshare").onclick = () => navigator.share({ files: [file], title: d.name + " — ChelZone" }).catch(() => {});
+  } catch (e) { box.innerHTML = `<p class="muted">La carte n'a pas pu être créée sur cet appareil.</p>`; }
+}
+
 async function viewPlayer(clubId, clubName, gamertag) {
   setTitle(gamertag);
   app.innerHTML = `<h1 translate="no">${esc(gamertag)}</h1>
     <p class="sub"><span>Joueur de</span> <a href="${clubLink(clubId, clubName)}">${esc(clubName || "club nº " + clubId)}</a></p>
     <div id="stats">${loading("Chargement des stats…")}</div>
+    <div id="monthbox"></div>
+    <div id="cardbox"></div>
+    <div id="trophies"></div>
     <div id="chart"></div>
     <h2>Ses matchs avec ce club</h2><div id="log">${loading("Chargement des matchs…")}</div>
-    <div class="actions"><button class="ghost" id="meb"></button><button class="ghost" id="share">Copier le lien</button></div>`;
+    <div class="actions"><button id="cardb" hidden>Créer ma carte à partager</button><button class="ghost" id="meb"></button><button class="ghost" id="share">Copier le lien</button><a href="#/comparer-joueurs/${enc(gamertag)}"><button class="ghost">Comparer à un autre joueur</button></a></div>`;
   $("share").onclick = () => copyLink(location.href);
-  const meBtn = $("meb"), isMe = () => { const p = store.get("myplayer", null); return !!p && p.gamertag === gamertag && p.clubId === String(clubId); };
+  const meBtn = $("meb"), isMe = () => { const p = store.obj("myplayer"); return !!p && p.gamertag === gamertag && p.clubId === String(clubId); };
   const drawMe = () => { meBtn.textContent = isMe() ? "✓ C'est moi" : "C'est moi"; meBtn.classList.toggle("on", isMe()); };
   meBtn.onclick = () => { store.set("myplayer", isMe() ? null : { clubId: String(clubId), clubName, gamertag }); drawMe(); toast(isMe() ? "Ton joueur est enregistré" : "Joueur retiré"); };
   drawMe();
+  // Trophées : dessinés quand les totaux arrivent, puis complétés quand les matchs sont chargés.
+  const tctx = { s: null, g: null, games: null, ready: false, wins: [], month: null };
+  const drawTrophies = () => { const box = $("trophies"); if (box && tctx.ready) box.innerHTML = trophiesHtml(tctx); };
 
   (async () => {
     const el = $("stats");
@@ -1583,6 +1938,9 @@ async function viewPlayer(clubId, clubName, gamertag) {
       const s = sk.find(x => x.name === gamertag), g = gl.find(x => x.name === gamertag);
       if (!s && !g) { el.innerHTML = `<p class="muted">Ce joueur n'est pas un membre actuel du club (invité ou ancien membre). Ses matchs enregistrés sont plus bas.</p>`; return; }
       const raw = (s || g).raw;
+      tctx.s = s || null; tctx.g = g || null; tctx.ready = true; drawTrophies();
+      // Classement du mois : inscription ou situation du joueur, et ses titres de joueur du mois dans la vitrine.
+      drawMonthBox($("monthbox"), clubId, gamertag, md => { tctx.month = md; tctx.wins = (md.me && md.me.wins) || []; drawTrophies(); });
       const proName = pick(raw, ["skplayername"]);
       const posList = [["AG", raw.lwgp], ["C", raw.cgp], ["AD", raw.rwgp], ["D", raw.dgp], ["G", raw.glgp]].filter(p => num(p[1]) > 0);
       let html = `<div class="facts" style="margin:0 0 6px">${proName ? `<span>Nom du joueur <b translate="no">${esc(proName)}</b></span>` : ""}
@@ -1591,6 +1949,25 @@ async function viewPlayer(clubId, clubName, gamertag) {
         ["+/-", s.pm], ["Punitions", s.pim], ["Tirs", s.shots], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
       const glHtml = g ? `<h3>Gardien</h3>` + tiles([["Parties", g.gp], ["Victoires", g.w], ["Défaites", g.l], ["% d'arrêts", g.svPct.toFixed(3)], ["Moyenne", g.gaa.toFixed(2)], ["Blanchissages", g.so]]) : "";
       el.innerHTML = html + (pick(raw, ["favoritePosition"]) === "goalie" ? glHtml + skHtml : skHtml + glHtml) + playerDetails(raw, !!s, !!g);
+      // Carte à partager : le rôle principal du joueur, ses 5 chiffres clés et son rang.
+      const asGoalie = !!g && (!s || pick(raw, ["favoritePosition"]) === "goalie"), cb = $("cardb");
+      if (cb) {
+        cb.hidden = false;
+        cb.onclick = async () => {
+          const box = $("cardbox"); if (!box) return;
+          box.innerHTML = loading("Création de la carte…"); box.scrollIntoView({ block: "nearest" });
+          let rank = null;
+          try { const r = await api("players/rank", { name: gamertag }); const me = ((r && r.players) || []).find(x => String(x.name).toLowerCase() === gamertag.toLowerCase()); const k = me && (asGoalie ? me.gl : me.sk); if (k && k.rank) rank = k; } catch (e) {}
+          if (!$("cardbox")) return;
+          const f = v => num(v).toLocaleString(LOC);
+          const tl = trophyList(tctx), tGot = tl.filter(t => t.level > 0).length, tGold = tl.filter(t => t.level === 3).length;
+          showPlayerCard(box, { name: gamertag, club: clubName || "", posLabel: pos(pick(raw, ["favoritePosition"])), kind: asGoalie ? "gl" : "sk", rank, lead: asGoalie ? 2 : 3,
+            month: (() => { const md = tctx.month, me = md && md.me; if (!me || !me.registered) return ""; const r = monthLine(me, md.min).rank; return r ? L(`${nth(r)} au classement ${deMois(monthName(md.month))}`, `${nth(r)} in the ${monthName(md.month)} rankings`) : ""; })(),
+            trophies: tGot ? L(`${tGot} trophée${tGot > 1 ? "s" : ""}${tGold ? `, dont ${tGold} en or` : ""}`, `${tGot} troph${tGot > 1 ? "ies" : "y"}${tGold ? `, ${tGold} in gold` : ""}`) : "",
+            stats: asGoalie ? [[L("Parties", "Games"), f(g.gp)], [L("Victoires", "Wins"), f(g.w)], [L("% d'arrêts", "Save %"), g.svPct.toFixed(3)], [L("Moyenne", "GAA"), g.gaa.toFixed(2)], [L("Blanchissages", "Shutouts"), f(g.so)]]
+              : [[L("Parties", "Games"), f(s.gp)], [L("Buts", "Goals"), f(s.g)], [L("Passes", "Assists"), f(s.a)], [L("Points", "Points"), f(s.pts)], [L("Points par match", "Points per game"), s.ppg.toFixed(2)]] });
+        };
+      }
     } catch (err) { el.innerHTML = errorBox(err); }
   })();
 
@@ -1610,6 +1987,7 @@ async function viewPlayer(clubId, clubName, gamertag) {
         }
       });
       rows.sort((a, b) => num(b.m.timestamp) - num(a.m.timestamp));
+      tctx.games = rows.map(r => ({ p: r.p, win: num(pick(r.me, ["score"])) > num(pick(r.opp, ["score"])), ts: num(r.m.timestamp) })); drawTrophies();
       if (!rows.length) { el.innerHTML = `<p class="muted">Aucun match enregistré pour ce joueur avec ce club.</p>`; return; }
       const skR = rows.filter(r => r.p.position !== "goalie"), glR = rows.filter(r => r.p.position === "goalie");
       $("chart").innerHTML = glR.length > skR.length
@@ -1645,10 +2023,11 @@ const rankRowSeason = c => `<a class="row" href="${clubLink(c.id, c.name)}"><spa
 const rankState = { sk: "pts", gl: "svp", club: "", moreSk: false, moreGl: false, me: "" };   // tris et filtre gardés pendant la visite
 async function viewRanking(kind) {
   setTitle("Classement");
-  app.innerHTML = `<h1>Classement</h1><p class="sub">${kind === "joueurs" ? "Les meilleurs joueurs de World of Chel, parmi les clubs que ChelZone connaît." : "Les 100 meilleurs clubs selon EA."}</p>
-    <div class="tabs"><a href="#/classement"><button class="${kind === "saison" ? "on" : ""}">Classement de saison</button></a><a href="#/classement/clubs"><button class="${kind === "clubs" ? "on" : ""}">Cote des clubs</button></a><a href="#/classement/joueurs"><button class="${kind === "joueurs" ? "on" : ""}">Joueurs</button></a></div>
+  app.innerHTML = `<h1>Classement</h1><p class="sub">${kind === "mois" ? "Le classement des joueurs inscrits. Tout le monde repart à zéro le 1er du mois." : kind === "joueurs" ? "Les meilleurs joueurs de World of Chel, parmi les clubs que ChelZone connaît." : "Les 100 meilleurs clubs selon EA."}</p>
+    <div class="tabs"><a href="#/classement"><button class="${kind === "saison" ? "on" : ""}">Classement de saison</button></a><a href="#/classement/clubs"><button class="${kind === "clubs" ? "on" : ""}">Cote des clubs</button></a><a href="#/classement/joueurs"><button class="${kind === "joueurs" ? "on" : ""}">Joueurs</button></a><a href="#/classement/mois"><button class="${kind === "mois" ? "on" : ""}">Du mois</button></a></div>
     <div id="out">${loading("Chargement du classement…")}</div>`;
   const out = $("out");
+  if (kind === "mois") { drawMonthPage(out); return; }
   if (kind === "joueurs") {
     const SKS = [["pts", "Points"], ["g", "Buts"], ["a", "Passes"], ["ppg", "Points par match"]];
     const GLS = [["svp", "% d'arrêts"], ["w", "Victoires"], ["gaa", "Moyenne"], ["so", "Blanchissages"]];
@@ -1688,7 +2067,7 @@ async function viewRanking(kind) {
       } catch (err) { out.style.opacity = ""; out.innerHTML = errorBox(err); }
     };
     // Trouve ton rang : n'importe quel gamertag, même hors des 100 premiers.
-    const me = store.get("myplayer", null);
+    const me = store.obj("myplayer");
     out.insertAdjacentHTML("beforebegin", `<section class="rkbox"><h2>Trouve ton rang</h2><p>Écris ton gamertag pour savoir où tu te classes parmi tous les joueurs suivis.</p>
       <form id="rkf" class="search"><input type="text" id="rkq" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(rankState.me || (me && me.gamertag) || "")}" placeholder="Ton gamertag" aria-label="Ton gamertag"><button>Voir mon rang</button></form>
       <div id="rkout"></div></section>`);
@@ -1700,7 +2079,7 @@ async function viewRanking(kind) {
         const d = await api("players/rank", { name: q });
         if (!$("rkout")) return;
         const list = (d.players || []).slice(0, 5);
-        if (!list.length) { box.innerHTML = `<p class="muted" style="margin:12px 0 0">Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte.</p>`; return; }
+        if (!list.length) { box.innerHTML = `<p class="muted" style="margin:12px 0 0">${BASE_ON ? BASE_NONE : "Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte."}</p>`; return; }
         box.innerHTML = `<div class="rkres">` + list.map(p => `<div><div class="who" translate="no">${p.club_id ? `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>` : esc(p.name)}${p.club ? ` <span class="muted small" style="font-weight:400">${esc(p.club)}</span>` : ""}</div>` +
           (rankLines(p) || `<p class="muted small" style="margin:6px 0 0">${d.stored ? "Aucun match en club pour l'instant." : "Le rang n'est pas disponible pour le moment."}</p>`) + `</div>`).join("") + `</div>` +
           (d.totals ? `<p class="muted small" style="margin:12px 0 0">Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.</p>` : "");
@@ -1960,9 +2339,20 @@ function viewAlerts() {
 // =====================================================================
 //  PAGE : COMPARER
 // =====================================================================
+// Onglets communs aux deux pages de comparaison.
+const cmpTabs = which => `<div class="tabs"><a href="#/comparer"><button class="${which === "clubs" ? "on" : ""}">Clubs</button></a><a href="#/comparer-joueurs"><button class="${which === "joueurs" ? "on" : ""}">Joueurs</button></a></div>`;
+// Chance qu'un club batte l'autre, estimée à partir de leurs buts pour et contre (les deux doivent avoir joué au moins 5 matchs).
+function winChance(ca, cb) {
+  const p = c => (c.gp >= 5 && c.gf + c.ga > 0 ? (c.gf * c.gf) / (c.gf * c.gf + c.ga * c.ga) : null);
+  const a = p(ca), b = p(cb);
+  if (a === null || b === null || ca.stored || cb.stored) return null;
+  const d = a + b - 2 * a * b;
+  return d > 0 ? Math.max(5, Math.min(95, Math.round((a - a * b) / d * 100))) : 50;
+}
+
 function viewCompare(preA) {
   setTitle("Comparer deux clubs");
-  app.innerHTML = `<h1>Comparer deux clubs</h1><p class="sub">Écris le nom exact de chaque club.</p>
+  app.innerHTML = `<h1>Comparer</h1>${cmpTabs("clubs")}<p class="sub">Écris le nom exact de chaque club.</p>
     <form id="f" style="max-width:640px">
       <div class="search" style="margin-bottom:8px"><input type="text" id="a" placeholder="Premier club" value="${esc(preA || "")}" maxlength="40" aria-label="Premier club"></div>
       <div class="search"><input type="text" id="b" placeholder="Deuxième club" maxlength="40" aria-label="Deuxième club"><button>Comparer</button></div>
@@ -1977,17 +2367,24 @@ function viewCompare(preA) {
     try {
       const [ra, rb] = await Promise.all([api("clubs/search", { clubName: a }), api("clubs/search", { clubName: b })]);
       const ca = best(a, clubList(ra)), cb = best(b, clubList(rb));
-      if (!ca || !cb) { out.innerHTML = `<p class="muted">Aucun club ne s'appelle « ${esc(!ca ? a : b)} ».</p>`; return; }
+      if (!ca || !cb) { out.innerHTML = `<p class="muted">${BASE_ON ? BASE_NONE : `Aucun club ne s'appelle « ${esc(!ca ? a : b)} ».`}</p>`; return; }
+      const head = c => `<a href="${clubLink(c.id, c.name)}" style="display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--text)">${crest(c.id, c.name, 28)}${esc(c.name)}</a>`;
+      if (ca.stored || cb.stored) {            // EA ne répond pas : pas de fiche de saison à comparer
+        out.innerHTML = `<p class="muted" style="margin-top:14px">EA ne répond pas en ce moment : la fiche de saison de ces clubs n'est pas disponible, donc la comparaison non plus. Leurs matchs enregistrés restent visibles sur leur page.</p>
+          <div class="rows" style="margin-top:8px">${clubRow(ca)}${clubRow(cb)}</div>`;
+        return;
+      }
       // [libellé, clé, décimales, plus bas = meilleur]
       const rows = [["Parties jouées", "gp", 0], ["Victoires", "w", 0], ["Défaites", "l", 0, true], ["Défaites en prolongation", "otl", 0, true],
         ["% de victoires", "winPct", 1], ["Buts pour", "gf", 0], ["Buts contre", "ga", 0, true], ["Différentiel", "diff", 0],
         ["Buts pour par match", "gfpg", 2], ["Buts contre par match", "gapg", 2, true]];
-      const head = c => `<a href="${clubLink(c.id, c.name)}" style="display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--text)">${crest(c.id, c.name, 28)}${esc(c.name)}</a>`;
+      const wc = winChance(ca, cb);
       out.innerHTML = `<div class="wrap" style="margin-top:16px"><table class="cmp"><thead><tr><th>${head(ca)}</th><th></th><th>${head(cb)}</th></tr></thead><tbody>` +
+        (wc === null ? "" : `<tr><td class="${wc > 50 ? "best" : ""}">${wc} %</td><td>Chance de victoire estimée</td><td class="${wc < 50 ? "best" : ""}">${100 - wc} %</td></tr>`) +
         rows.map(r => {
           const x = ca[r[1]], y = cb[r[1]], aWin = r[3] ? x < y : x > y, bWin = r[3] ? y < x : y > x;
           return `<tr><td class="${aWin ? "best" : ""}">${fmt(x, r[2])}</td><td>${r[0]}</td><td class="${bWin ? "best" : ""}">${fmt(y, r[2])}</td></tr>`;
-        }).join("") + `</tbody></table></div><p class="muted small">En vert, le club qui a l'avantage sur chaque ligne.</p><div id="h2h"></div>`;
+        }).join("") + `</tbody></table></div><p class="muted small">En vert, le club qui a l'avantage sur chaque ligne.${wc === null ? "" : " La chance de victoire est une estimation de ChelZone, calculée avec les buts pour et contre de chaque club."}</p><div id="h2h"></div>`;
       // Face-à-face : les matchs enregistrés entre ces deux clubs.
       try {
         const h = await api("h2h", { a: ca.id, b: cb.id });
@@ -2004,6 +2401,67 @@ function viewCompare(preA) {
   };
 }
 
+// Comparer deux joueurs : leurs totaux EA côte à côte, et leur rang sur ChelZone.
+function viewComparePlayers(preA) {
+  setTitle("Comparer deux joueurs");
+  const mp = store.obj("myplayer");
+  app.innerHTML = `<h1>Comparer</h1>${cmpTabs("joueurs")}<p class="sub">Écris le gamertag exact de chaque joueur.</p>
+    <form id="f" style="max-width:640px">
+      <div class="search" style="margin-bottom:8px"><input type="text" id="a" placeholder="Premier joueur" value="${esc(preA || (mp && mp.gamertag) || "")}" maxlength="40" aria-label="Premier joueur" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+      <div class="search"><input type="text" id="b" placeholder="Deuxième joueur" maxlength="40" aria-label="Deuxième joueur" autocapitalize="off" autocomplete="off" spellcheck="false"><button>Comparer</button></div>
+    </form><div id="out"></div>`;
+  const out = $("out");
+  // Un joueur : ses totaux (EA, ou la base si EA ne répond pas) et son rang.
+  const load = async name => {
+    const [s, r] = await Promise.all([api("members/search", { memberName: name }), api("players/rank", { name }).catch(() => null)]);
+    const list = (s && s.members) || [];
+    // Le bon joueur : même nom exactement, sinon un nom qui commence pareil. Jamais « le premier venu ».
+    const low = name.toLowerCase(), m = list.find(x => String(x.name).toLowerCase() === low) || list.find(x => String(x.name).toLowerCase().startsWith(low));
+    if (!m) return null;
+    const info = ((r && r.players) || []).find(x => String(x.name).toLowerCase() === String(m.name).toLowerCase()) || {};
+    const g = num(pick(m, ["skgoals", "goals"])), a = num(pick(m, ["skassists", "assists"])), glgp = num(m.glgp), sv = num(m.glsavepct);
+    const skgp = num(m.lwgp) + num(m.rwgp) + num(m.cgp) + num(m.dgp) || num(m.skgp) || Math.max(0, num(m.gamesplayed) - glgp);
+    return { name: String(m.name), clubId: info.club_id || "", club: info.club || "", skgp, g, a, pts: g + a, ppg: skgp ? (g + a) / skgp : 0,
+      pm: num(pick(m, ["skplusmin", "plusmin"])), pim: num(pick(m, ["skpim", "pim"])), hits: num(pick(m, ["skhits", "hits"])),
+      glgp, svp: sv > 1 ? sv / 100 : sv, gaa: num(m.glgaa), so: num(m.glso),
+      skRank: info.sk && info.sk.rank ? info.sk : null, glRank: info.gl && info.gl.rank ? info.gl : null };
+  };
+  $("f").onsubmit = async e => {
+    e.preventDefault();
+    const a = $("a").value.trim(), b = $("b").value.trim();
+    if (a.length < 2 || b.length < 2) { out.innerHTML = `<p class="muted">Écris le gamertag des deux joueurs.</p>`; return; }
+    out.innerHTML = `<div style="margin-top:14px">${loading("Comparaison en cours…")}</div>`;
+    try {
+      const [pa, pb] = await Promise.all([load(a), load(b)]);
+      if (!$("out")) return;
+      if (!pa || !pb) { out.innerHTML = `<p class="muted" style="margin-top:14px">${BASE_ON ? BASE_NONE : `Aucun joueur trouvé pour « ${esc(!pa ? a : b)} ». Vérifie le gamertag exact.`}</p>`; return; }
+      const head = p => `<span style="display:inline-block;font-size:16px;color:var(--text)" translate="no">${p.clubId ? `<a href="${playerLink(p.clubId, p.club, p.name)}" style="color:var(--text)">${esc(p.name)}</a>` : esc(p.name)}${p.club ? `<br><span class="muted small">${esc(p.club)}</span>` : ""}</span>`;
+      const rk = r => (r ? (r.exact ? "" : "≈ ") + nth(r.rank) : "–");
+      // [libellé, valeur A, valeur B, texte A, texte B, plus bas = meilleur] ; une valeur absente ne gagne jamais
+      const line = (label, x, y, tx, ty, low) => {
+        const ok = x !== null && y !== null && x !== y, aWin = ok && (low ? x < y : x > y), bWin = ok && (low ? y < x : y > x);
+        return `<tr><td class="${aWin ? "best" : ""}">${tx}</td><td>${label}</td><td class="${bWin ? "best" : ""}">${ty}</td></tr>`;
+      };
+      const sec = t => `<tr><td colspan="3" style="text-align:center;color:var(--gold);font-weight:600;padding-top:14px">${t}</td></tr>`;
+      let body = "";
+      if (pa.skgp || pb.skgp) {
+        body += sec("Patineur") + [["Parties", "skgp", 0], ["Buts", "g", 0], ["Passes", "a", 0], ["Points", "pts", 0], ["Points par match", "ppg", 2], ["+/-", "pm", 0], ["Mises en échec", "hits", 0], ["Minutes de punition", "pim", 0, true]]
+          .map(r => line(r[0], pa.skgp ? pa[r[1]] : null, pb.skgp ? pb[r[1]] : null, pa.skgp ? fmt(pa[r[1]], r[2]) : "–", pb.skgp ? fmt(pb[r[1]], r[2]) : "–", r[3])).join("") +
+          line("Rang chez les patineurs", pa.skRank ? pa.skRank.rank : null, pb.skRank ? pb.skRank.rank : null, rk(pa.skRank), rk(pb.skRank), true);
+      }
+      if (pa.glgp || pb.glgp) {
+        body += sec("Gardien") + [["Parties", "glgp", 0], ["% d'arrêts", "svp", 3], ["Moyenne de buts alloués", "gaa", 2, true], ["Blanchissages", "so", 0]]
+          .map(r => line(r[0], pa.glgp ? pa[r[1]] : null, pb.glgp ? pb[r[1]] : null, pa.glgp ? fmt(pa[r[1]], r[2]) : "–", pb.glgp ? fmt(pb[r[1]], r[2]) : "–", r[3])).join("") +
+          line("Rang chez les gardiens", pa.glRank ? pa.glRank.rank : null, pb.glRank ? pb.glRank.rank : null, rk(pa.glRank), rk(pb.glRank), true);
+      }
+      out.innerHTML = body ? `<div class="wrap" style="margin-top:16px"><table class="cmp"><thead><tr><th>${head(pa)}</th><th></th><th>${head(pb)}</th></tr></thead><tbody>${body}</tbody></table></div>
+        <p class="muted small">En vert, le joueur qui a l'avantage sur chaque ligne. Ce sont les totaux de chaque joueur chez EA, tous clubs confondus. Le rang est celui du classement ChelZone.</p>`
+        : `<p class="muted" style="margin-top:14px">Ces deux joueurs n'ont pas encore de match en club.</p>`;
+    } catch (err) { out.innerHTML = errorBox(err); }
+  };
+  if ($("a").value.trim().length >= 2) $("b").focus();
+}
+
 // =====================================================================
 //  NAVIGATION
 // =====================================================================
@@ -2011,12 +2469,13 @@ const hashParts = () => location.hash.replace(/^#\/?/, "").split("/").map(p => {
 function updateNav() {
   const parts = hashParts();
   const lg = parts[0] === "ligues" || parts[0] === "ligue";
-  $("nav-home").classList.toggle("on", parts[0] !== "comparer" && parts[0] !== "classement" && parts[0] !== "dhl" && !lg);
+  const cmp = parts[0] === "comparer" || parts[0] === "comparer-joueurs";
+  $("nav-home").classList.toggle("on", !cmp && parts[0] !== "classement" && parts[0] !== "dhl" && !lg);
   $("nav-dhl").classList.toggle("on", parts[0] === "dhl");
   $("nav-rank").classList.toggle("on", parts[0] === "classement");
   $("nav-lg").classList.toggle("on", lg);
-  $("nav-cmp").classList.toggle("on", parts[0] === "comparer");
-  const mc = store.get("myclub", null), nm = $("nav-mine");
+  $("nav-cmp").classList.toggle("on", cmp);
+  const mc = store.obj("myclub"), nm = $("nav-mine");
   nm.hidden = !mc; nm.classList.remove("on");
   if (mc) { nm.href = clubLink(mc.id, mc.name); if (parts[0] === "club" && parts[1] === mc.id) { nm.classList.add("on"); $("nav-home").classList.remove("on"); } }
 }
@@ -2028,7 +2487,8 @@ function router() {
   if (parts[0] === "club" && parts[1]) viewClub(parts[1], parts[2] || "", parts[3] === "m" ? parts[4] : null, parts[3] === "m" ? parts[5] : null);
   else if (parts[0] === "joueur" && parts[1] && parts[3]) viewPlayer(parts[1], parts[2] || "", parts[3]);
   else if (parts[0] === "comparer") viewCompare(parts[1]);
-  else if (parts[0] === "classement") viewRanking(parts[1] === "clubs" ? "clubs" : parts[1] === "joueurs" ? "joueurs" : "saison");
+  else if (parts[0] === "comparer-joueurs") viewComparePlayers(parts[1]);
+  else if (parts[0] === "classement") viewRanking(parts[1] === "clubs" ? "clubs" : parts[1] === "joueurs" ? "joueurs" : parts[1] === "mois" ? "mois" : "saison");
   else if (parts[0] === "alertes") viewAlerts();
   else if (parts[0] === "dhl") viewDhl();
   else if (parts[0] === "a-propos") viewAbout();

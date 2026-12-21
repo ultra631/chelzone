@@ -1006,6 +1006,11 @@ function viewHome() {
         let seen = [];
         // club et rang de chaque joueur trouvé
         try { if (list.length) seen = ((await api("players/rank", { name: text })) || {}).players || []; } catch (e) {}
+        // Un seul joueur trouvé et son club est connu : on ouvre directement sa fiche complète (toutes ses stats et ses matchs).
+        if (list.length === 1) {
+          const gt = String(pick(list[0], ["name"], "")).toLowerCase(), info = seen.find(p => String(p.name).toLowerCase() === gt);
+          if (info && info.club_id) { location.hash = playerLink(info.club_id, info.club, info.name); return; }
+        }
         out.innerHTML = list.length ? playerSearchCards(list, seen)
           : `<p class="muted" style="margin-top:14px">${BASE_ON ? BASE_NONE : `Aucun joueur trouvé pour « ${esc(text)} ». Vérifie le gamertag exact.`}</p>`;
       }

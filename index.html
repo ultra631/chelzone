@@ -1665,6 +1665,9 @@ const deMois = name => (/^[aeiouhàâéèêîôû]/i.test(name) ? "d'" : "de ") 
 const noClub = c => !c || String(c) === "-";                 // joueur ajouté par son gamertag, sans club connu
 const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const monthTitle = key => L("Classement " + deMois(monthName(key)), capFirst(monthName(key)) + " rankings");
+// Avant le premier mois classé (réponse du Worker : started = false), on s'inscrit d'avance : le compteur part le 1er de ce mois-là.
+const monthPre = d => !!d && d.started === false && !!d.first;
+const firstDay = key => L("le 1er " + monthName(key), capFirst(monthName(key)) + " 1");
 const plur = (n, fr, en) => L(n + " " + fr + (n > 1 ? "s" : ""), n + " " + en + (n === 1 ? "" : "s"));
 // Une ligne qui résume le mois d'un joueur inscrit (me = réponse du Worker).
 function monthLine(me, min) {
@@ -1686,16 +1689,26 @@ async function drawMonthBox(box, clubId, gamertag, onData, again) {
   let d;
   try { d = await api("month", { name: gamertag, brief: 1 }); } catch (e) { return; }      // classement du mois indisponible : la fiche reste complète sans lui
   if (!box.isConnected) return;
-  const me = d.me || {}, title = monthTitle(d.month);
+  const pre = monthPre(d), me = d.me || {}, title = monthTitle(pre ? d.first : d.month);
   onData(d);
   if (!me.registered) {
-    box.innerHTML = `<section class="mbox"><div><h2>${esc(title)}</h2><p>${L(`Inscris ce joueur pour qu'il soit classé ce mois-ci. Son compteur part à l'inscription, puis il lui faut ${num(d.min)} parties pour être classé.`, `Sign this player up to be ranked this month. The count starts at sign-up, then ${num(d.min)} games are needed to be ranked.`)}</p><p class="merr" role="alert"></p></div><button type="button" id="mjoin">${L("Je participe", "Count me in")}</button></section>`;
+    const how = pre ? L(`Les inscriptions sont ouvertes. Le classement commence ${firstDay(d.first)} : seules les parties jouées à partir de cette date comptent, et il en faut ${num(d.min)} dans le mois pour être classé.`, `Sign-ups are open. The rankings start on ${firstDay(d.first)}: only games played from that date count, and ${num(d.min)} are needed in the month to be ranked.`)
+      : L(`Inscris ce joueur pour qu'il soit classé ce mois-ci. Son compteur part à l'inscription, puis il lui faut ${num(d.min)} parties pour être classé.`, `Sign this player up to be ranked this month. The count starts at sign-up, then ${num(d.min)} games are needed to be ranked.`);
+    box.innerHTML = `<section class="mbox"><div><h2>${esc(title)}</h2><p>${esc(how)}</p><p class="merr" role="alert"></p></div><button type="button" id="mjoin">${L("Je participe", "Count me in")}</button></section>`;
     const btn = box.querySelector("#mjoin");
     btn.onclick = async () => {
       btn.disabled = true; btn.textContent = L("Inscription…", "Signing up…");
-      try { await apiPost("month", { clubId: String(clubId), name: gamertag }); toast(L("Inscrit au classement du mois", "Signed up for this month")); drawMonthBox(box, clubId, gamertag, onData, true); }
-      catch (err) { btn.disabled = false; btn.textContent = L("Je participe", "Count me in"); box.querySelector(".merr").textContent = trExact(err.message); }
+      try {
+        const r = await apiPost("month", { clubId: String(clubId), name: gamertag });
+        // La liste des inscrits est refaite aux 10 minutes : en attendant, ce navigateur se souvient de l'inscription pour l'afficher tout de suite.
+        if (pre) store.set("mjust", [...store.list("mjust").filter(x => Date.now() - num(x.ts) < 900000 && String(x.name).toLowerCase() !== gamertag.toLowerCase()), { name: String((r && r.name) || gamertag), clubId: String(clubId), club: String((r && r.club) || ""), ts: Date.now() }].slice(-5));
+        toast(pre ? L("Inscrit pour " + monthName(d.first), "Signed up for " + capFirst(monthName(d.first))) : L("Inscrit au classement du mois", "Signed up for this month")); drawMonthBox(box, clubId, gamertag, onData, true);
+      } catch (err) { btn.disabled = false; btn.textContent = L("Je participe", "Count me in"); box.querySelector(".merr").textContent = trExact(err.message); }
     };
+    return;
+  }
+  if (pre) {
+    box.innerHTML = `<section class="mbox on"><div><h2>${esc(title)}</h2><p><b>${L("Inscrit.", "Signed up.")}</b> ${esc(L(`Le compteur part ${firstDay(d.first)}. Rien à refaire d'ici là.`, `The count starts on ${firstDay(d.first)}. Nothing else to do until then.`))}</p></div><a class="btn ghost" href="#/classement/mois">${L("Voir les inscrits", "See who signed up")}</a></section>`;
     return;
   }
   const line = monthLine(me, d.min);
@@ -1712,8 +1725,15 @@ async function drawMonthPage(out) {
   let d;
   try { d = await api("month"); } catch (err) { out.innerHTML = errorBox(err); return; }
   if (!out.isConnected) return;
-  const mine = store.obj("myplayer"), title = monthTitle(d.month);
+  const pre = monthPre(d), mine = store.obj("myplayer"), title = monthTitle(pre ? d.first : d.month);
   d.min = num(d.min);
+  // Inscrits d'avance : la liste du Worker, plus les inscriptions toutes récentes faites dans ce navigateur.
+  const early = (d.sk || []).slice();
+  if (pre) {
+    for (const j of store.list("mjust")) if (j.name && Date.now() - num(j.ts) < 900000 && !early.some(p => String(p.name).toLowerCase() === String(j.name).toLowerCase())) early.push({ name: String(j.name), clubId: String(j.clubId || ""), club: String(j.club || "") });
+    early.sort((a, b) => (String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1));
+    d.n = Math.max(num(d.n), early.length);
+  }
   const pl = p => `<a href="${playerLink(p.clubId, p.club, p.name)}">${esc(p.name)}</a>`;
   const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.clubId, p.club)}" class="muted">${esc(p.club || "–")}</a></td>`;
   const rk = p => (p.rank ? `<td><b>${p.rank}</b></td>` : `<td class="muted" title="${L("Pas encore classé", "Not ranked yet")}">–</td>`);
@@ -1736,17 +1756,21 @@ async function drawMonthPage(out) {
     const ws = d.winners.filter(w => w.month === m).sort((a, b) => a.rank - b.rank), sk = ws.filter(w => w.kind === "sk"), gl = ws.filter(w => w.kind === "gl");
     return `<div class="panel mpast"><h3>${esc(capFirst(monthName(m, true)))}</h3>${sk.length ? `<p class="k">Patineurs</p><ol>${sk.map(winLine).join("")}</ol>` : ""}${gl.length ? `<p class="k">Gardiens</p><ol>${gl.map(winLine).join("")}</ol>` : ""}</div>`;
   }).join("");
-  const updated = d.ts ? L(`Mise à jour du ${dateFr(Math.floor(num(d.ts) / 1000))}`, `Updated ${dateFr(Math.floor(num(d.ts) / 1000))}`) : "";
+  const updated = d.ts && !pre ? L(`Mise à jour du ${dateFr(Math.floor(num(d.ts) / 1000))}`, `Updated ${dateFr(Math.floor(num(d.ts) / 1000))}`) : "";
   out.innerHTML = `<section class="mhow"><h2>${esc(title)}</h2>
       <ul><li>${L("Seuls les joueurs inscrits sont classés. L'inscription se fait sur ta fiche de joueur, avec le bouton « Je participe ».", "Only signed-up players are ranked. Sign up on your player page with the “Count me in” button.")}</li>
-      <li>${L("Ton compteur part à ton inscription, puis repart à zéro le 1er de chaque mois.", "Your count starts when you sign up, then resets on the 1st of every month.")}</li>
+      <li>${pre ? esc(L(`Les inscriptions sont ouvertes dès maintenant. Le classement commence ${firstDay(d.first)} : seules les parties jouées à partir de cette date comptent. Ensuite, le compteur repart à zéro le 1er de chaque mois.`, `Sign-ups are open now. The rankings start on ${firstDay(d.first)}: only games played from that date count. After that, the count resets on the 1st of every month.`))
+        : L("Ton compteur part à ton inscription, puis repart à zéro le 1er de chaque mois.", "Your count starts when you sign up, then resets on the 1st of every month.")}</li>
       <li>${L(`Il faut ${d.min} parties dans le mois pour être classé. Les trois premiers gagnent le trophée Joueur du mois.`, `You need ${d.min} games in the month to be ranked. The top three win the Player of the month trophy.`)}</li>
       <li>${L("Égalité parfaite (mêmes points, mêmes buts, mêmes parties) : le rang est partagé.", "Perfect tie (same points, same goals, same games): the rank is shared.")}</li></ul>
       <div class="actions">${mine && mine.gamertag ? `<a class="btn" href="${playerLink(mine.clubId, mine.clubName, mine.gamertag)}">${L("Ouvrir ma fiche", "Open my page")}</a>` : `<a class="btn" href="#/">${L("Chercher ma fiche de joueur", "Find my player page")}</a>`}</div>
       <div id="mmine"></div></section>
     <p class="muted small">${esc(L(`${num(d.n)} joueur${num(d.n) > 1 ? "s" : ""} inscrit${num(d.n) > 1 ? "s" : ""}.`, `${num(d.n)} player${num(d.n) === 1 ? "" : "s"} signed up.`))} ${esc(updated)}</p>
-    <h2>Patineurs</h2>${table(d.sk || [], false)}
-    <h2>Gardiens</h2>${table(d.gl || [], true)}
+    ${pre ? `<h2>${L("Joueurs inscrits", "Signed-up players")}</h2>` + (early.length
+        ? `<div class="wrap"><table class="mtable"><thead><tr><th style="text-align:left">Joueur</th><th style="text-align:left">Club</th></tr></thead><tbody>${early.map(p => `<tr><td style="text-align:left">${pl(p)}</td><td style="text-align:left"><a href="${clubLink(p.clubId, p.club)}" class="muted">${esc(p.club || "–")}</a></td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="muted">${L("Personne n'est inscrit pour l'instant. Sois le premier !", "Nobody has signed up yet. Be the first!")}</p>`)
+      : `<h2>Patineurs</h2>${table(d.sk || [], false)}
+    <h2>Gardiens</h2>${table(d.gl || [], true)}`}
     ${past ? `<h2>${L("Joueurs du mois", "Players of the month")}</h2><div class="mpasts">${past}</div>` : ""}
     <details class="madmin"><summary>${L("Administration", "Admin")}</summary>
       <p class="muted small">${L("Retirer un joueur du classement du mois (code administrateur).", "Remove a player from the monthly rankings (admin code).")}</p>
@@ -1764,7 +1788,8 @@ async function drawMonthPage(out) {
     try {
       const r = await api("month", { name: mine.gamertag, brief: 1 }), me = r.me || {}, box = $("mmine");
       if (!box) return;
-      if (me.registered) { const line = monthLine(me, r.min); box.innerHTML = `<p class="mme"><b translate="no">${esc(mine.gamertag)}</b> : ${esc(line.what)}, ${esc(line.where)}.</p>`; }
+      if (me.registered && monthPre(r)) box.innerHTML = `<p class="mme"><b translate="no">${esc(mine.gamertag)}</b> ${esc(L(`est inscrit. Son compteur part ${firstDay(r.first)}.`, `is signed up. The count starts on ${firstDay(r.first)}.`))}</p>`;
+      else if (me.registered) { const line = monthLine(me, r.min); box.innerHTML = `<p class="mme"><b translate="no">${esc(mine.gamertag)}</b> : ${esc(line.what)}, ${esc(line.where)}.</p>`; }
       else box.innerHTML = `<p class="mme"><b translate="no">${esc(mine.gamertag)}</b> ${L("n'est pas encore inscrit.", "is not signed up yet.")}</p>`;
     } catch (e) {}
   }
@@ -1970,7 +1995,7 @@ async function viewPlayer(clubId, clubName, gamertag) {
           const f = v => num(v).toLocaleString(LOC);
           const tl = trophyList(tctx), tGot = tl.filter(t => t.level > 0).length, tGold = tl.filter(t => t.level === 3).length;
           showPlayerCard(box, { name: gamertag, club: clubName || "", posLabel: pos(pick(raw, ["favoritePosition"])), kind: asGoalie ? "gl" : "sk", rank, lead: asGoalie ? 2 : 3,
-            month: (() => { const md = tctx.month, me = md && md.me; if (!me || !me.registered) return ""; const r = monthLine(me, md.min).rank; return r ? L(`${nth(r)} au classement ${deMois(monthName(md.month))}`, `${nth(r)} in the ${monthName(md.month)} rankings`) : ""; })(),
+            month: (() => { const md = tctx.month, me = md && md.me; if (!me || !me.registered || monthPre(md)) return ""; const r = monthLine(me, md.min).rank; return r ? L(`${nth(r)} au classement ${deMois(monthName(md.month))}`, `${nth(r)} in the ${monthName(md.month)} rankings`) : ""; })(),
             trophies: tGot ? L(`${tGot} trophée${tGot > 1 ? "s" : ""}${tGold ? `, dont ${tGold} en or` : ""}`, `${tGot} troph${tGot > 1 ? "ies" : "y"}${tGold ? `, ${tGold} in gold` : ""}`) : "",
             stats: asGoalie ? [[L("Parties", "Games"), f(g.gp)], [L("Victoires", "Wins"), f(g.w)], [L("% d'arrêts", "Save %"), g.svPct.toFixed(3)], [L("Moyenne", "GAA"), g.gaa.toFixed(2)], [L("Blanchissages", "Shutouts"), f(g.so)]]
               : [[L("Parties", "Games"), f(s.gp)], [L("Buts", "Goals"), f(s.g)], [L("Passes", "Assists"), f(s.a)], [L("Points", "Points"), f(s.pts)], [L("Points par match", "Points per game"), s.ppg.toFixed(2)]] });

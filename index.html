@@ -298,6 +298,7 @@
   .t-bronze .lvl { color: #c08457; } .t-argent .lvl { color: #c9ccd3; } .t-or .lvl { color: var(--gold); }
   .t-none > div { opacity: .72; } .t-none .tbar i { background: #6b6f7c; }
   .t-bronze .tbar i { background: #c08457; } .t-argent .tbar i { background: #c9ccd3; } .t-or .tbar i { background: var(--gold); }
+  .rknote { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--gold); background: var(--panel2); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--muted); }
   .pcardimg { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 14px; border: 1px solid var(--line); margin-top: 16px; }
   #basebar { margin: 0; padding: 9px 16px; background: #2a2110; color: var(--gold); border-bottom: 1px solid #5a4a1c; font-size: 14.5px; text-align: center; }
   .rankcta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 16px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
@@ -2081,7 +2082,9 @@ async function viewRanking(kind) {
         const list = (d.players || []).slice(0, 5);
         if (!list.length) { box.innerHTML = `<p class="muted" style="margin:12px 0 0">${BASE_ON ? BASE_NONE : "Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte."}</p>`; return; }
         box.innerHTML = `<div class="rkres">` + list.map(p => `<div><div class="who" translate="no">${p.club_id ? `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>` : esc(p.name)}${p.club ? ` <span class="muted small" style="font-weight:400">${esc(p.club)}</span>` : ""}</div>` +
-          (rankLines(p) || `<p class="muted small" style="margin:6px 0 0">${d.stored ? "Aucun match en club pour l'instant." : "Le rang n'est pas disponible pour le moment."}</p>`) + `</div>`).join("") + `</div>` +
+          (rankLines(p) || `<p class="muted small" style="margin:6px 0 0">${d.stored ? "Aucun match en club pour l'instant." : "Le rang n'est pas disponible pour le moment."}</p>`) +
+          // Joueur trouvé chez EA, mais absent de notre base (son club n'a jamais été ouvert ici) : le rang est celui qu'il AURAIT, et il n'est pas dans le tableau.
+          (d.stored && !p.club_id && (p.sk || p.gl) ? `<p class="rknote">${L(`Ce joueur n'est pas encore dans le tableau plus bas : ChelZone ne connaît pas son club. C'est le rang qu'il aurait${p.sk && p.sk.rank ? ` avec ses ${num(p.sk.pts).toLocaleString(LOC)} points` : ""}. Pour l'ajouter, cherche son club dans l'onglet Recherche et ouvre sa fiche une fois.`, `This player is not in the table below yet: ChelZone doesn't know their club. This is the rank they would have${p.sk && p.sk.rank ? ` with ${num(p.sk.pts).toLocaleString(LOC)} points` : ""}. To add them, find their club in the Search tab and open its page once.`)}</p>` : "") + `</div>`).join("") + `</div>` +
           (d.totals ? `<p class="muted small" style="margin:12px 0 0">Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.</p>` : "");
       } catch (err) { if ($("rkout")) box.innerHTML = errorBox(err); }
     };

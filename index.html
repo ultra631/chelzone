@@ -298,6 +298,7 @@
   .t-bronze .lvl { color: #c08457; } .t-argent .lvl { color: #c9ccd3; } .t-or .lvl { color: var(--gold); }
   .t-none > div { opacity: .72; } .t-none .tbar i { background: #6b6f7c; }
   .t-bronze .tbar i { background: #c08457; } .t-argent .tbar i { background: #c9ccd3; } .t-or .tbar i { background: var(--gold); }
+  .loose { font-weight: 600; }
   .rknote { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--gold); background: var(--panel2); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--muted); }
   .pcardimg { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 14px; border: 1px solid var(--line); margin-top: 16px; }
   #basebar { margin: 0; padding: 9px 16px; background: #2a2110; color: var(--gold); border-bottom: 1px solid #5a4a1c; font-size: 14.5px; text-align: center; }
@@ -548,7 +549,7 @@ const EN = {
   "EA ne répond pas en ce moment, alors l'inscription ne peut pas se faire. Réessaie un peu plus tard.": "EA is not answering right now, so sign-up can't go through. Try again a bit later.",
   "EA ne trouve pas ce joueur dans ce club.": "EA can't find this player in this club.", "Tu as déjà inscrit 3 joueurs aujourd'hui. Réessaie demain.": "You already signed up 3 players today. Try again tomorrow.",
   "Le classement du mois est complet pour l'instant.": "The monthly rankings are full for now.", "Les inscriptions sont fermées pour aujourd'hui. Réessaie demain.": "Sign-ups are closed for today. Try again tomorrow.",
-  "L'inscription n'a pas pu être enregistrée": "Sign-up could not be saved", "Classement du mois indisponible": "Monthly rankings unavailable", "Voir le classement": "See the rankings", "Beaucoup d'inscriptions en ce moment. Réessaie dans une heure.": "Lots of sign-ups right now. Try again in an hour.", "Création de la carte…": "Creating the card…",
+  "L'inscription n'a pas pu être enregistrée": "Sign-up could not be saved", "Classement du mois indisponible": "Monthly rankings unavailable", "Voir le classement": "See the rankings", "Sans club": "No club", "Beaucoup d'inscriptions en ce moment. Réessaie dans une heure.": "Lots of sign-ups right now. Try again in an hour.", "Création de la carte…": "Creating the card…",
   "Partager la carte": "Share the card", "Télécharger l'image": "Download the image", "Colle l'image dans Discord pour montrer ton rang.": "Paste the image in Discord to show your rank.",
   "La carte n'a pas pu être créée sur cet appareil.": "The card could not be created on this device.", "Écris le gamertag exact de chaque joueur.": "Type the exact gamertag of each player.",
   "Premier joueur": "First player", "Deuxième joueur": "Second player", "Écris le gamertag des deux joueurs.": "Type both gamertags.", "Chance de victoire estimée": "Estimated win chance",
@@ -1058,8 +1059,8 @@ function viewHome() {
         $("hcount").hidden = false;
       }
       if (!$("ptop") || list.length < 3) return;
-      $("ptop").innerHTML = `<h2>Meilleurs pointeurs</h2><div class="rows">` + list.map((p, i) => `<a class="row" href="${playerLink(p.c, p.cn, p.n)}"><span class="rk">${i + 1}</span>${crest(p.c, p.cn, 34)}
-          <span class="nm" translate="no">${esc(p.n)}</span><span class="ex" translate="no">${esc(p.cn || "")}</span><span class="rec">${n(p.pts)} <small>PTS</small></span></a>`).join("") + `</div>
+      $("ptop").innerHTML = `<h2>Meilleurs pointeurs</h2><div class="rows">` + list.map((p, i) => `<a class="row" href="${noClub(p.c) ? "#/classement/joueurs" : playerLink(p.c, p.cn, p.n)}"><span class="rk">${i + 1}</span>${crest(p.c, p.cn, 34)}
+          <span class="nm" translate="no">${esc(p.n)}</span><span class="ex" translate="no">${noClub(p.c) ? L("Sans club", "No club") : esc(p.cn || "")}</span><span class="rec">${n(p.pts)} <small>PTS</small></span></a>`).join("") + `</div>
         <p class="small" style="margin:10px 0 0"><a href="#/classement/joueurs">Voir tout le classement</a></p>`;
     } catch (e) {}
   })();
@@ -1656,6 +1657,7 @@ function monthName(key, withYear) {
   return new Date(y, m - 1, 1).toLocaleDateString(LOC, withYear ? { month: "long", year: "numeric" } : { month: "long" });
 }
 const deMois = name => (/^[aeiouhàâéèêîôû]/i.test(name) ? "d'" : "de ") + name;       // « de décembre », « d'avril »
+const noClub = c => !c || String(c) === "-";                 // joueur ajouté par son gamertag, sans club connu
 const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const monthTitle = key => L("Classement " + deMois(monthName(key)), capFirst(monthName(key)) + " rankings");
 const plur = (n, fr, en) => L(n + " " + fr + (n > 1 ? "s" : ""), n + " " + en + (n === 1 ? "" : "s"));
@@ -2039,8 +2041,8 @@ async function viewRanking(kind) {
         const d = await api("players/top", st.club ? { sk: st.sk, gl: st.gl, club: st.club } : { sk: st.sk, gl: st.gl });
         if (!out.isConnected) return;                    // le visiteur a changé de page entre-temps
         if (!d.stored) { out.style.opacity = ""; out.innerHTML = `<div class="note">Le classement des joueurs demande la base de données du Worker.</div>`; return; }
-        const pl = p => `<a href="${playerLink(p.c, p.cn, p.n)}">${esc(p.n)}</a>`;
-        const cl = p => `<td style="text-align:left" class="hm"><a href="${clubLink(p.c, p.cn)}" class="muted">${esc(p.cn || "–")}</a></td>`;
+        const pl = p => (noClub(p.c) ? `<span class="loose">${esc(p.n)}</span>` : `<a href="${playerLink(p.c, p.cn, p.n)}">${esc(p.n)}</a>`);
+        const cl = p => (noClub(p.c) ? `<td style="text-align:left" class="hm muted">Sans club</td>` : `<td style="text-align:left" class="hm"><a href="${clubLink(p.c, p.cn)}" class="muted">${esc(p.cn || "–")}</a></td>`);
         const on = (k, cur) => k === cur ? ' class="lead"' : "";
         const chips = (list, cur, attr) => `<div class="tabs sorts">` + list.map(([k, label]) => `<button type="button" data-${attr}="${k}" class="${k === cur ? "on" : ""}">${label}</button>`).join("") + `</div>`;
         const sk = d.skaters || [], gl = d.goalies || [], m = d.meta;
@@ -2054,11 +2056,11 @@ async function viewRanking(kind) {
         out.style.opacity = "";
         out.innerHTML = `<p class="muted small">Totaux complets de chaque joueur chez EA, tous clubs confondus. ${note}</p>
           <h2>Patineurs</h2>${chips(SKS, st.sk, "sk")}${sk.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Joueur</th><th style="text-align:left" class="hm">Club</th><th class="hm">Pos</th><th>PJ</th><th>B</th><th>A</th><th>PTS</th><th>PTS/PJ</th><th>+/-</th><th>Tirs</th><th>MÉ</th></tr></thead><tbody>` +
-            skShow.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(p)}</td>${cl(p)}<td class="hm">${esc(pos(p.p))}</td><td>${p.gp}</td><td${on("g", st.sk)}>${p.g}</td><td${on("a", st.sk)}>${p.a}</td><td${on("pts", st.sk)}>${p.pts}</td><td${on("ppg", st.sk)}>${(p.pts / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${p.sh}</td><td>${p.ht}</td></tr>`).join("") + `</tbody></table></div>` +
+            skShow.map((p, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(p)}</td>${cl(p)}<td class="hm">${esc(pos(p.p))}</td><td>${p.gp}</td><td${on("g", st.sk)}>${p.g}</td><td${on("a", st.sk)}>${p.a}</td><td${on("pts", st.sk)}>${p.pts}</td><td${on("ppg", st.sk)}>${(p.pts / p.gp).toFixed(2)}</td><td>${p.pm > 0 ? "+" : ""}${p.pm}</td><td>${noClub(p.c) && !p.sh ? "–" : p.sh}</td><td>${p.ht}</td></tr>`).join("") + `</tbody></table></div>` +
             (sk.length > skShow.length ? `<div class="actions"><button type="button" class="ghost" id="moresk">Afficher la suite</button></div>` : "")
             : `<p class="muted">${empty}</p>`}
           <h2>Gardiens</h2>${chips(GLS, st.gl, "gl")}${gl.length ? `<div class="wrap"><table><thead><tr><th>Rang</th><th style="text-align:left">Gardien</th><th style="text-align:left" class="hm">Club</th><th>PJ</th><th>V</th><th>D</th><th>DP</th><th>% arr.</th><th>Moy.</th><th>BL</th></tr></thead><tbody>` +
-            glShow.map((g, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(g)}</td>${cl(g)}<td>${g.gp}</td><td${on("w", st.gl)}>${g.w}</td><td>${g.l}</td><td>${g.ot}</td><td${on("svp", st.gl)}>${(g.sv / g.sh).toFixed(3)}</td><td${on("gaa", st.gl)}>${num(g.gaa).toFixed(2)}</td><td${on("so", st.gl)}>${g.so}</td></tr>`).join("") + `</tbody></table></div>` +
+            glShow.map((g, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${pl(g)}</td>${cl(g)}<td>${g.gp}</td><td${on("w", st.gl)}>${noClub(g.c) ? "–" : g.w}</td><td>${noClub(g.c) ? "–" : g.l}</td><td>${noClub(g.c) ? "–" : g.ot}</td><td${on("svp", st.gl)}>${(g.sv / g.sh).toFixed(3)}</td><td${on("gaa", st.gl)}>${num(g.gaa).toFixed(2)}</td><td${on("so", st.gl)}>${g.so}</td></tr>`).join("") + `</tbody></table></div>` +
             (gl.length > glShow.length ? `<div class="actions"><button type="button" class="ghost" id="moregl">Afficher la suite</button></div>` : "")
             : `<p class="muted">${empty}</p>`}`;
         out.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { st.sk = b.dataset.sk; draw(); });
@@ -2083,8 +2085,10 @@ async function viewRanking(kind) {
         if (!list.length) { box.innerHTML = `<p class="muted" style="margin:12px 0 0">${BASE_ON ? BASE_NONE : "Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte."}</p>`; return; }
         box.innerHTML = `<div class="rkres">` + list.map(p => `<div><div class="who" translate="no">${p.club_id ? `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>` : esc(p.name)}${p.club ? ` <span class="muted small" style="font-weight:400">${esc(p.club)}</span>` : ""}</div>` +
           (rankLines(p) || `<p class="muted small" style="margin:6px 0 0">${d.stored ? "Aucun match en club pour l'instant." : "Le rang n'est pas disponible pour le moment."}</p>`) +
-          // Joueur trouvé chez EA, mais absent de notre base (son club n'a jamais été ouvert ici) : le rang est celui qu'il AURAIT, et il n'est pas dans le tableau.
-          (d.stored && !p.club_id && (p.sk || p.gl) ? `<p class="rknote">${L(`Ce joueur n'est pas encore dans le tableau plus bas : ChelZone ne connaît pas son club. C'est le rang qu'il aurait${p.sk && p.sk.rank ? ` avec ses ${num(p.sk.pts).toLocaleString(LOC)} points` : ""}. Pour l'ajouter, cherche son club dans l'onglet Recherche et ouvre sa fiche une fois.`, `This player is not in the table below yet: ChelZone doesn't know their club. This is the rank they would have${p.sk && p.sk.rank ? ` with ${num(p.sk.pts).toLocaleString(LOC)} points` : ""}. To add them, find their club in the Search tab and open its page once.`)}</p>` : "") + `</div>`).join("") + `</div>` +
+          // Joueur trouvé chez EA sans club connu de ChelZone : il vient d'être ajouté au classement (ou y était déjà, « sans club »).
+          (p.added ? `<p class="rknote">${L("Ajouté au classement. Il apparaîtra dans le tableau plus bas d'ici une dizaine de minutes, sans club affiché.", "Added to the rankings. They will show in the table below within about ten minutes, with no club shown.")}</p>`
+            : p.loose ? `<p class="rknote">${L("Ce joueur est au classement sans club affiché : ChelZone ne connaît pas son club.", "This player is ranked with no club shown: ChelZone doesn't know their club.")}</p>`
+            : d.stored && !p.club_id && (p.sk || p.gl) && !(p.sk && p.sk.need && !p.gl) ? `<p class="rknote">${L("Ce joueur n'a pas pu être ajouté au tableau pour l'instant. Réessaie dans quelques minutes.", "This player could not be added to the table for now. Try again in a few minutes.")}</p>` : "") + `</div>`).join("") + `</div>` +
           (d.totals ? `<p class="muted small" style="margin:12px 0 0">Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.</p>` : "");
       } catch (err) { if ($("rkout")) box.innerHTML = errorBox(err); }
     };

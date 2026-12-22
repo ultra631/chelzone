@@ -209,7 +209,11 @@
   .steps { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: st; display: grid; gap: 10px; }
   .steps li { counter-increment: st; display: grid; grid-template-columns: 40px 1fr; gap: 2px 14px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 14px; background: var(--panel); }
   .steps li::before { content: counter(st); grid-row: span 2; font-family: var(--display); font-size: 46px; font-weight: 700; line-height: 1; color: var(--gold); }
-  .steps b { font-family: var(--display); font-size: 23px; font-weight: 700; line-height: 1.15; } .steps span { grid-column: 2; color: var(--muted); }
+  .steps li > b { font-family: var(--display); font-size: 23px; font-weight: 700; line-height: 1.15; } .steps li > span { grid-column: 2; color: var(--muted); }
+  .demo { margin: 14px 0 4px; padding: 14px; border: 1px dashed #3a3e4e; border-radius: 14px; background: #0a0b10; } .steps .demo { grid-column: 1 / -1; margin-bottom: 0; }
+  .demo .shot { pointer-events: none; user-select: none; } .demo .shot p, .demo .shot small { line-height: 1.4; } .demo figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .demo .hl { outline: 2px solid var(--red); outline-offset: 3px; } .demo .search input { min-width: 0; flex: 1; } .demo .mbox .btn { flex: none; }
+  .dhead b { display: block; font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.1; } .dhead span { color: var(--muted); font-size: 14px; }
   .hnote { padding: 12px 16px; border: 1px solid #5a4a1c; border-radius: 14px; background: rgba(240,199,94,.07); }
   .tiers { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 14px; font-size: 14px; font-weight: 600; } .tiers span { border: 0; background: none; } .tiers span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: currentColor; }
   .faq details { padding: 13px 0; border-bottom: 1px solid var(--line); } .faq summary { cursor: pointer; font-weight: 600; } .faq details p { margin: 8px 0 2px; color: var(--muted); }
@@ -596,8 +600,8 @@ const EN = {
   "Le code administrateur n'est pas encore configuré dans le Worker (variable secrète ADMIN_CODE)": "The admin code is not set up in the Worker yet (ADMIN_CODE secret variable)",
   "Les meilleurs joueurs de World of Chel, parmi les clubs que ChelZone connaît.": "The best World of Chel players, among the clubs ChelZone knows.",
   "Totaux complets de chaque joueur chez EA, tous clubs confondus.": "Each player's full EA totals, across all their clubs.",
-  "Le classement se prépare. Les premiers joueurs arrivent dans une dizaine de minutes.": "The ranking is being built. The first players will show up in about ten minutes.",
-  "De nouveaux clubs s'ajoutent toutes les 10 minutes.": "New clubs are added every 10 minutes.",
+  "Le classement se prépare. Les premiers joueurs arrivent à la prochaine mise à jour.": "The ranking is being built. The first players will show up at the next update.",
+  "De nouveaux clubs s'ajoutent à chaque mise à jour.": "New clubs are added with every update.",
   "Aucun joueur classé pour l'instant.": "No ranked players yet.", "Aucun joueur classé dans ces clubs pour l'instant.": "No ranked players in these clubs yet.",
   "Ligue officielle de ChelZone": "ChelZone's official league", "La ligue World of Chel derrière ChelZone.": "The World of Chel league behind ChelZone.",
   "La prochaine saison commence à la fin de janvier.": "The next season starts in late January.",
@@ -620,7 +624,7 @@ const EN = {
   "Aide": "Help", "Nouveau ici ? Vois comment ça marche": "New here? See how it works", "À propos": "About", "Signaler un bogue": "Report a bug", "À propos de ChelZone": "About ChelZone",
   "ChelZone affiche les stats des clubs et des joueurs de World of Chel (EASHL) sur PS5 et Xbox Series.": "ChelZone shows club and player stats for World of Chel (EASHL) on PS5 and Xbox Series.",
   "Le site est fait par la": "The site is made by the", "D'où viennent les chiffres": "Where the numbers come from",
-  "Tous les chiffres viennent des données publiques d'EA. Le site les relit toutes les 10 minutes et garde l'historique des matchs des clubs consultés.": "All numbers come from EA's public data. The site re-reads them every 10 minutes and keeps the game history of the clubs people look up.",
+  "Tous les chiffres viennent des données publiques d'EA. Le site les relit régulièrement, au moins une fois par jour, et garde l'historique des matchs des clubs consultés.": "All numbers come from EA's public data. The site re-reads them regularly, at least once a day, and keeps the game history of the clubs viewed.",
   "Le classement des joueurs couvre les clubs que ChelZone connaît : les meilleurs clubs d'EA, les clubs consultés ici et leurs adversaires. Il faut 20 matchs pour y figurer.": "The player ranking covers the clubs ChelZone knows: EA's top clubs, the clubs looked up here and their opponents. A player needs 20 games to appear.",
   "Ta vie privée": "Your privacy",
   "Aucun compte, aucun mot de passe, aucune publicité. Tes favoris, ton club et tes clubs consultés restent sur ton appareil. Les gamertags et les stats affichés sont des données publiques d'EA.": "No account, no password, no ads. Your favourites, your club and your recently viewed clubs stay on your device. The gamertags and stats shown are EA's public data.",
@@ -948,7 +952,7 @@ async function viewAbout() {
   app.innerHTML = `<div class="about"><h1>À propos de ChelZone</h1>
     <p>ChelZone affiche les stats des clubs et des joueurs de World of Chel (EASHL) sur PS5 et Xbox Series. <span>Le site est fait par la</span> <a href="#/dhl" translate="no">${esc(LEAGUE.name)}</a>.</p>
     <h2>D'où viennent les chiffres</h2>
-    <p>Tous les chiffres viennent des données publiques d'EA. Le site les relit toutes les 10 minutes et garde l'historique des matchs des clubs consultés.</p>
+    <p>Tous les chiffres viennent des données publiques d'EA. Le site les relit régulièrement, au moins une fois par jour, et garde l'historique des matchs des clubs consultés.</p>
     <p>Le classement des joueurs couvre les clubs que ChelZone connaît : les meilleurs clubs d'EA, les clubs consultés ici et leurs adversaires. Il faut 20 matchs pour y figurer.</p>
     <p class="muted" id="abstate"></p>
     <h2>Ta vie privée</h2>
@@ -977,20 +981,43 @@ async function viewHelp() {
     [L("Je ne trouve pas mon joueur.", "I can't find my player."),
       L("Écris ton gamertag exact, avec les espaces, les tirets et les traits de soulignement. Si ça ne marche pas, cherche ton club, puis ouvre l'onglet « Joueurs » : ta fiche y est.", "Type your exact gamertag, with its spaces, dashes and underscores. If that fails, search for your club and open the “Players” tab: your page is there.")],
     [L("Mes stats ne sont pas à jour.", "My stats are not up to date."),
-      L("EA publie les chiffres après chaque match et ChelZone les relit aux 10 minutes environ. Rouvre ta fiche un peu plus tard. Si un bandeau dit qu'EA ne répond pas, le site montre les dernières données enregistrées en attendant.", "EA publishes the numbers after each game and ChelZone re-reads them about every 10 minutes. Open your page again a bit later. If a banner says EA is not responding, the site shows the last saved data in the meantime.")],
+      L("EA publie les chiffres après chaque match. ChelZone les relit régulièrement : souvent quelques minutes après, et au moins une fois par jour. Si tes chiffres n'ont pas bougé, ils arrivent à la prochaine mise à jour. Si un bandeau dit qu'EA ne répond pas, le site montre les dernières données enregistrées en attendant.", "EA publishes the numbers after each game. ChelZone re-reads them regularly: often a few minutes later, and at least once a day. If your numbers have not moved, they arrive with the next update. If a banner says EA is not responding, the site shows the last saved data in the meantime.")],
     [L("Je ne suis pas dans le classement des joueurs.", "I'm not in the player rankings."),
-      L("Il faut 20 matchs pour y figurer. Si tu les as, écris ton gamertag dans « Trouve ton rang » sur la page du classement : tu es ajouté, et tu apparais dans le tableau une dizaine de minutes plus tard.", "You need 20 games to be listed. If you have them, type your gamertag in “Find your rank” on the rankings page: you get added, and you show up in the table about ten minutes later.")],
+      L("Il faut 20 matchs pour y figurer. Si tu les as, écris ton gamertag dans « Trouve ton rang » sur la page du classement : tu es ajouté, et tu apparais dans le tableau à la prochaine mise à jour.", "You need 20 games to be listed. If you have them, type your gamertag in “Find your rank” on the rankings page: you get added, and you show up in the table at the next update.")],
     [L("Pourquoi mon rang commence par « ≈ » ?", "Why does my rank start with “≈”?"),
       L("Les 100 premiers ont un rang exact. Plus loin, le rang est une estimation très proche.", "The top 100 have an exact rank. Further down, the rank is a very close estimate.")],
     [L("Il manque des matchs dans l'historique de mon club.", "Some games are missing from my club's history."),
       L("EA ne garde que les derniers matchs d'un club. ChelZone les enregistre à partir de la première visite de la fiche du club, puis l'historique s'allonge tout seul. Les matchs joués avant ne peuvent pas être récupérés.", "EA only keeps a club's latest games. ChelZone starts recording them the first time the club page is visited, then the history grows on its own. Games played before that cannot be recovered.")],
     [L("Je suis inscrit au classement du mois, mais je n'ai pas de rang.", "I signed up for the monthly rankings but I have no rank."),
-      L("Il faut 10 parties jouées dans le mois pour être classé. Ta fiche te dit combien il en manque. La liste est refaite aux 10 minutes environ.", "You need 10 games played in the month to be ranked. Your page tells you how many are left. The list is rebuilt about every 10 minutes.")],
+      L("Il faut 10 parties jouées dans le mois pour être classé. Ta fiche te dit combien il en manque. Ton rang apparaît à la mise à jour qui suit ta 10e partie.", "You need 10 games played in the month to be ranked. Your page tells you how many are left. Your rank shows up at the update after your 10th game.")],
     [L("Est-ce qu'il faut un compte ? Est-ce que c'est payant ?", "Do I need an account? Does it cost anything?"),
       L("Non. Aucun compte, aucun mot de passe, aucune publicité. Ton joueur, ton club et tes favoris restent sur ton appareil.", "No. No account, no password, no ads. Your player, your club and your favourites stay on your device.")],
+    [L("Comment mettre ChelZone sur l'écran d'accueil de mon téléphone ?", "How do I put ChelZone on my phone's home screen?"),
+      L("Sur Android, ouvre le menu de Chrome (les trois points) et choisis « Ajouter à l'écran d'accueil ». Si le bouton « Installer l'application » apparaît tout en bas du site, il fait la même chose. Sur iPhone, ouvre le site dans Safari, appuie sur le bouton Partager, puis sur « Sur l'écran d'accueil ».", "On Android, open the Chrome menu (the three dots) and choose “Add to Home screen”. If the “Install the app” button shows at the very bottom of the site, it does the same thing. On iPhone, open the site in Safari, tap the Share button, then “Add to Home Screen”.")],
     [L("Comment passer le site en anglais ?", "How do I switch the site to French?"),
       L("Appuie sur le bouton « EN » en haut de la page. Le même bouton ramène le français.", "Tap the “FR” button at the top of the page. The same button brings English back.")],
   ];
+  const GT = L("TonGamertag", "YourGamertag"), CLUB = L("Ton club", "Your club");
+  const tap = L("Encadré en rouge : l'endroit où appuyer.", "Framed in red: where to tap.");
+  const demo = (inner, cap) => `<figure class="demo"><div class="shot" aria-hidden="true" inert>${inner}</div><figcaption>${cap}</figcaption></figure>`;
+  const dBtn = (t, cls) => `<button type="button" tabindex="-1" class="${cls || ""}">${t}</button>`;
+  const dSearch = demo(`<div class="seg"><button type="button" tabindex="-1">Club</button><button type="button" tabindex="-1" class="on hl">${L("Joueur", "Player")}</button></div>
+      <div class="search"><input type="text" value="${GT}" readonly tabindex="-1">${dBtn(L("Chercher", "Search"))}</div>`, L("La page Recherche, réglée sur « Joueur ». ", "The Search page, set to “Player”. ") + tap);
+  const dMe = demo(`<div class="dhead"><b>${GT}</b><span>${L("Joueur de", "Player for")} ${CLUB}</span></div>
+      <div class="actions" style="margin-top:10px">${dBtn(L("Créer ma carte à partager", "Create my share card"))}${dBtn(L("C'est moi", "That's me"), "ghost hl")}${dBtn(L("Copier le lien", "Copy link"), "ghost")}</div>`, L("Le haut de ta fiche de joueur. ", "The top of your player page. ") + tap);
+  const dJoin = demo(`<section class="mbox" style="margin:0"><div><h2>${L("Classement du mois", "Monthly rankings")}</h2><p>${L("Inscris ce joueur pour qu'il soit classé ce mois-ci.", "Sign this player up to be ranked this month.")}</p></div>${dBtn(L("Je participe", "Count me in"), "hl")}</section>`,
+    L("La boîte du classement du mois, plus bas sur ta fiche. ", "The monthly rankings box, further down your page. ") + tap);
+  const dJoined = demo(`<section class="mbox on" style="margin:0"><div><h2>${L("Classement du mois", "Monthly rankings")}</h2><p><b>${L("Inscrit.", "Signed up.")}</b> ${L("14 points en 6 parties, encore 4 parties pour être classé.", "14 points in 6 games, 4 games to go before being ranked.")}</p></div><span class="btn ghost">${L("Voir le classement", "See the rankings")}</span></section>`,
+    L("Une fois inscrit, la même boîte suit ta progression.", "Once you are signed up, the same box tracks your progress."));
+  const dClub = demo(`<div class="dhead"><b>${CLUB}</b><span>${L("Division 3, 48 victoires, 30 défaites", "Division 3, 48 wins, 30 losses")}</span></div>
+      <div class="actions" style="margin:10px 0 12px">${dBtn(L("Définir comme mon club", "Set as my club"), "ghost hl")}${dBtn(L("☆ Ajouter à mes clubs", "☆ Add to my clubs"), "ghost")}</div>
+      <div class="tabs" style="margin:0">${dBtn("Club", "on")}${dBtn(L("Joueurs (12)", "Players (12)"))}${dBtn(L("Matchs", "Games"))}</div>`, L("Le haut d'une fiche de club : les boutons, puis les trois onglets.", "The top of a club page: the buttons, then the three tabs."));
+  const dRank = demo(`<div class="rkbox" style="margin:0"><div class="search"><input type="text" value="${GT}" readonly tabindex="-1">${dBtn(L("Voir mon rang", "See my rank"))}</div>
+      <div class="rkres"><div><div class="who">${GT} <span class="muted small" style="font-weight:400">${CLUB}</span></div>${rankLines({ name: GT, sk: { gp: 140, pts: 310, rank: 152, of: 14000, exact: false } }) || ""}</div></div></div>`,
+    L("« Trouve ton rang », sur la page Classement, onglet Joueurs.", "“Find your rank”, on the Rankings page, Players tab."));
+  const dTro = demo(`<div class="trophies" style="margin:0"><div class="trophy t-or">${MEDAL}<div><b>${L("Pointeur", "Point getter")}</b><span class="lvl">${L("Or", "Gold")}</span><small>${L("1 620 points en carrière", "1,620 career points")}</small><div class="tbar"><i style="width:62%"></i></div><small class="next">${L("Encore 380 points pour le platine", "380 more points for platinum")}</small></div></div>
+      <div class="trophy t-none">${MEDAL}<div><b>${L("Sur une lancée", "On a roll")}</b><span class="lvl">${L("À débloquer", "Locked")}</span><small>${L("2 victoires de suite au mieux", "Best run: 2 straight wins")}</small><div class="tbar"><i style="width:66%"></i></div><small class="next">${L("Encore 1 victoire de suite pour le bronze", "1 more straight win for bronze")}</small></div></div></div>`,
+    L("Un trophée gagné et un trophée à débloquer. La barre montre le chemin vers le niveau suivant.", "One trophy earned and one still locked. The bar shows the way to the next level."));
   app.innerHTML = `<div class="help">
     <h1>${L("Comment ça marche", "How it works")}</h1>
     <p class="sub">${L("Trouve tes stats de World of Chel, suis ton club et vise les trophées. Tout se fait sans compte, sur PS5 et Xbox Series.", "Find your World of Chel stats, follow your club and go for the trophies. No account needed, on PS5 and Xbox Series.")}</p>
@@ -998,9 +1025,9 @@ async function viewHelp() {
 
     <h2 id="h-debut">${L("Commencer en 3 étapes", "Get started in 3 steps")}</h2>
     <ol class="steps">
-      <li><b>${L("Trouve ta fiche", "Find your page")}</b><span>${L("Sur la page Recherche, choisis « Joueur » et écris ton gamertag exact : ta fiche complète s'ouvre. Tu peux aussi choisir « Club » et écrire le nom de ton club.", "On the Search page, pick “Player” and type your exact gamertag: your full page opens. You can also pick “Club” and type your club's name.")}</span></li>
-      <li><b>${L("Dis au site que c'est toi", "Tell the site it's you")}</b><span>${L("Sur ta fiche, appuie sur « C'est moi ». Sur la fiche de ton club, appuie sur « Définir comme mon club » : un raccourci « Mon club » apparaît dans le menu.", "On your page, tap “That's me”. On your club's page, tap “Set as my club”: a “My club” shortcut appears in the menu.")}</span></li>
-      <li><b>${L("Entre dans le classement du mois", "Join the monthly rankings")}</b><span>${L("Toujours sur ta fiche, appuie sur « Je participe ». C'est tout : tes parties comptent toutes seules.", "Still on your page, tap “Count me in”. That's all: your games count on their own.")}</span></li>
+      <li><b>${L("Trouve ta fiche", "Find your page")}</b><span>${L("Sur la page Recherche, choisis « Joueur » et écris ton gamertag exact : ta fiche complète s'ouvre. Tu peux aussi choisir « Club » et écrire le nom de ton club.", "On the Search page, pick “Player” and type your exact gamertag: your full page opens. You can also pick “Club” and type your club's name.")}</span>${dSearch}</li>
+      <li><b>${L("Dis au site que c'est toi", "Tell the site it's you")}</b><span>${L("Sur ta fiche, appuie sur « C'est moi ». Sur la fiche de ton club, appuie sur « Définir comme mon club » : un raccourci « Mon club » apparaît dans le menu.", "On your page, tap “That's me”. On your club's page, tap “Set as my club”: a “My club” shortcut appears in the menu.")}</span>${dMe}</li>
+      <li><b>${L("Entre dans le classement du mois", "Join the monthly rankings")}</b><span>${L("Toujours sur ta fiche, appuie sur « Je participe ». C'est tout : tes parties comptent toutes seules.", "Still on your page, tap “Count me in”. That's all: your games count on their own.")}</span>${dJoin}</li>
     </ol>
     <div class="actions"><a class="btn" href="#/">${L("Chercher ma fiche", "Find my page")}</a></div>
 
@@ -1014,6 +1041,7 @@ async function viewHelp() {
     <p class="muted">${L("Tu n'as pas de club ? Ta recherche montre quand même tes stats principales, et tu peux figurer au classement des joueurs avec la mention « Sans club ».", "No club? Your search still shows your main stats, and you can be listed in the player rankings as “No club”.")}</p>
 
     <h2 id="h-club">${L("La fiche d'un club", "A club's page")}</h2>
+    ${dClub}
     <ul>
       <li>${L("<b>Onglet Club</b> : la fiche de saison, la division et les résultats.", "<b>Club tab</b>: the season record, the division and the results.")}</li>
       <li>${L("<b>Onglet Joueurs</b> : les stats de chaque membre. Appuie sur un nom pour ouvrir sa fiche.", "<b>Players tab</b>: every member's stats. Tap a name to open that player's page.")}</li>
@@ -1028,6 +1056,7 @@ async function viewHelp() {
       <li>${L("<b>Joueurs</b> : les meilleurs patineurs et gardiens parmi les clubs que ChelZone connaît. Il faut 20 matchs pour y figurer. Tu peux changer le tri (points, buts, passes, victoires et plus).", "<b>Players</b>: the best skaters and goalies among the clubs ChelZone knows. You need 20 games to be listed. You can change the sort (points, goals, assists, wins and more).")}</li>
       <li>${L("<b>Trouve ton rang</b> : sur la page Joueurs, écris ton gamertag pour voir ta place parmi tout le monde, même loin du top 100.", "<b>Find your rank</b>: on the Players page, type your gamertag to see where you stand among everyone, even far from the top 100.")}</li>
     </ul>
+    ${dRank}
 
     <h2 id="h-mois">${L("Le classement du mois", "The monthly rankings")}</h2>
     <p id="hmonth" class="hnote" hidden></p>
@@ -1038,11 +1067,13 @@ async function viewHelp() {
       <li>${L("Les patineurs sont classés par points, les gardiens par victoires.", "Skaters are ranked by points, goalies by wins.")}</li>
       <li>${L("Les trois premiers gagnent le trophée Joueur du mois ou Gardien du mois, qui reste sur leur fiche. Égalité parfaite : le rang est partagé.", "The top three win the Player of the month or Goalie of the month trophy, which stays on their page. Perfect tie: the rank is shared.")}</li>
     </ul>
+    ${dJoined}
     <div class="actions"><a class="btn ghost" href="#/classement/mois">${L("Voir le classement du mois", "See the monthly rankings")}</a></div>
 
     <h2 id="h-trophees">${L("Les trophées", "The trophies")}</h2>
     <p>${L("Ils se débloquent tout seuls avec tes stats EA : rien à réclamer. Chaque trophée a six niveaux, et la barre montre ce qu'il te manque pour le prochain.", "They unlock on their own from your EA stats: nothing to claim. Every trophy has six levels, and the bar shows what you still need for the next one.")}</p>
     ${tierLegend()}
+    ${dTro}
     <ul>
       <li>${L("<b>Trophées de carrière</b> : points, buts, passes, tours du chapeau, mises en échec, victoires et blanchissages de gardien, parties jouées.", "<b>Career trophies</b>: points, goals, assists, hat tricks, hits, goalie wins and shutouts, games played.")}</li>
       <li>${L("<b>Exploits de match</b> : match de 5 points, match de 4 passes, série de victoires et autres. Ils comptent seulement les matchs que ChelZone a enregistrés avec ton club.", "<b>Game feats</b>: 5-point game, 4-assist game, winning streak and others. They only count the games ChelZone has recorded with your club.")}</li>
@@ -1056,7 +1087,7 @@ async function viewHelp() {
     </ul>
 
     <h2 id="h-maj">${L("D'où viennent les chiffres", "Where the numbers come from")}</h2>
-    <p>${L("Tout vient des données publiques d'EA. ChelZone les relit aux 10 minutes environ et garde l'historique des matchs.", "Everything comes from EA's public data. ChelZone re-reads it about every 10 minutes and keeps the game history.")}</p>
+    <p>${L("Tout vient des données publiques d'EA. ChelZone les relit régulièrement, au moins une fois par jour et souvent bien plus, puis garde l'historique des matchs. Tes chiffres peuvent donc avoir un peu de retard après un match.", "Everything comes from EA's public data. ChelZone re-reads it regularly, at least once a day and often much more, then keeps the game history. So your numbers can lag a little after a game.")}</p>
     <p>${L("Si EA ne répond pas, un bandeau te le dit et le site affiche les dernières données enregistrées. Rien n'est perdu : tout se remet à jour dès qu'EA revient.", "If EA is not responding, a banner tells you and the site shows the last saved data. Nothing is lost: everything updates again as soon as EA is back.")}</p>
 
     <h2 id="h-faq">${L("Questions fréquentes", "Common questions")}</h2>
@@ -2218,9 +2249,9 @@ async function viewRanking(kind) {
         const skShow = st.moreSk ? sk : sk.slice(0, 50), glShow = st.moreGl ? gl : gl.slice(0, 25);
         let note;
         if (st.club) note = `<span>${num(d.matched)} club${num(d.matched) > 1 ? "s" : ""} dont le nom commence par « ${esc(st.club)} ».</span> <span>Minimum de ${num(d.min)} matchs.</span>`;
-        else if (!m) note = `<span>Le classement se prépare. Les premiers joueurs arrivent dans une dizaine de minutes.</span>`;
+        else if (!m) note = `<span>Le classement se prépare. Les premiers joueurs arrivent à la prochaine mise à jour.</span>`;
         else note = `<span>${num(m.players)} joueur${num(m.players) > 1 ? "s" : ""} dans ${num(m.scanned)} club${num(m.scanned) > 1 ? "s" : ""}.</span> <span>Minimum de ${num(d.min)} matchs.</span> <span>Dernière mise à jour : ${esc(dateFr(Math.floor(num(m.ts) / 1000)))}</span>`
-          + (num(m.scanned) < num(m.clubs) ? ` <span>De nouveaux clubs s'ajoutent toutes les 10 minutes.</span>` : "");
+          + (num(m.scanned) < num(m.clubs) ? ` <span>De nouveaux clubs s'ajoutent à chaque mise à jour.</span>` : "");
         const empty = st.club ? "Aucun joueur classé dans ces clubs pour l'instant." : "Aucun joueur classé pour l'instant.";
         out.style.opacity = "";
         out.innerHTML = `<p class="muted small">Totaux complets de chaque joueur chez EA, tous clubs confondus. ${note}</p>
@@ -2255,7 +2286,7 @@ async function viewRanking(kind) {
         box.innerHTML = `<div class="rkres">` + list.map(p => `<div><div class="who" translate="no">${p.club_id ? `<a href="${playerLink(p.club_id, p.club, p.name)}">${esc(p.name)}</a>` : esc(p.name)}${p.club ? ` <span class="muted small" style="font-weight:400">${esc(p.club)}</span>` : ""}</div>` +
           (rankLines(p) || `<p class="muted small" style="margin:6px 0 0">${d.stored ? "Aucun match en club pour l'instant." : "Le rang n'est pas disponible pour le moment."}</p>`) +
           // Joueur trouvé chez EA sans club connu de ChelZone : il vient d'être ajouté au classement (ou y était déjà, « sans club »).
-          (p.added ? `<p class="rknote">${L("Ajouté au classement. Il apparaîtra dans le tableau plus bas d'ici une dizaine de minutes, sans club affiché.", "Added to the rankings. They will show in the table below within about ten minutes, with no club shown.")}</p>`
+          (p.added ? `<p class="rknote">${L("Ajouté au classement. Il apparaîtra dans le tableau plus bas à la prochaine mise à jour, sans club affiché.", "Added to the rankings. They will show in the table below at the next update, with no club shown.")}</p>`
             : p.loose ? `<p class="rknote">${L("Ce joueur est au classement sans club affiché : ChelZone ne connaît pas son club.", "This player is ranked with no club shown: ChelZone doesn't know their club.")}</p>`
             : d.stored && !p.club_id && (p.sk || p.gl) && !(p.sk && p.sk.need && !p.gl) ? `<p class="rknote">${L("Ce joueur n'a pas pu être ajouté au tableau pour l'instant. Réessaie dans quelques minutes.", "This player could not be added to the table for now. Try again in a few minutes.")}</p>` : "") + `</div>`).join("") + `</div>` +
           (d.totals ? `<p class="muted small" style="margin:12px 0 0">Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.</p>` : "");

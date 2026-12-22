@@ -1333,7 +1333,10 @@ const SK_ADV = [
 ];
 const GL_COLS = [["name", "Gardien", 0], ["gp", "PJ", 0], ["w", "V", 0], ["l", "D", 0], ["svPct", "% arr.", 3], ["gaa", "Moy.", 2], ["so", "BL", 0]];
 
+// EA n'envoie parfois qu'un résumé d'un joueur (25 champs au lieu de 310) : pas de victoires de gardien, pas de tirs, pas de stats avancées.
+const isSummary = m => !!m && m.glwins === undefined && m.skgp === undefined && m.record === undefined && m.skshots === undefined && m.shots === undefined;
 function memberRows(data) {
+  const has = (m, keys) => keys.some(k => m[k] !== undefined && m[k] !== null && m[k] !== "");
   const list = (data && (data.members || data)) || [];
   const arr = Array.isArray(list) ? list : Object.values(list);
   const sk = [], gl = [];
@@ -1348,7 +1351,7 @@ function memberRows(data) {
       const pts = num(pick(m, ["points", "skpoints"])) || g + a;
       sk.push({ name, pos: pos(pick(m, ["favoritePosition", "position"])), gp, g, a, pts, ppg: gp ? pts / gp : 0,
         pm: num(pick(m, ["plusmin", "skplusmin"])), pim: num(pick(m, ["pim", "skpim"])),
-        shots: num(pick(m, ["shots", "skshots"])), hits: num(pick(m, ["hits", "skhits"])),
+        shots: has(m, ["shots", "skshots"]) ? num(pick(m, ["shots", "skshots"])) : null, hits: num(pick(m, ["hits", "skhits"])),
         passPct: num(pick(m, ["passpct", "skpasspct"])),
         hat: (v => (v === undefined || v === null || v === "" ? null : num(v)))(m.skhattricks ?? m.hattricks),      // tours du chapeau en carrière, quand EA les donne
         gwg: num(pick(m, ["gwg", "skgwg"])), ppgl: num(pick(m, ["ppg", "skppg"])), shotPct: num(pick(m, ["shotpct", "skshotpct"])) || (num(pick(m, ["shots", "skshots"])) ? g / num(pick(m, ["shots", "skshots"])) * 100 : 0), fop: num(pick(m, ["fop", "skfop"])),
@@ -1357,7 +1360,7 @@ function memberRows(data) {
     }
     if (glgp > 0) {
       const sv = num(pick(m, ["glsavepct"]));
-      gl.push({ name, gp: glgp, w: num(pick(m, ["glwins"])), l: num(pick(m, ["gllosses"])),
+      gl.push({ name, gp: glgp, w: has(m, ["glwins"]) ? num(m.glwins) : null, l: has(m, ["gllosses"]) ? num(m.gllosses) : null,
         svPct: sv > 1 ? sv / 100 : sv, gaa: num(pick(m, ["glgaa"])), so: num(pick(m, ["glso"])), raw: m });
     }
   }
@@ -1993,7 +1996,7 @@ function trophyList(ctx) {
     if (s.gp >= 50) add("Machine à points", "Point machine", s.ppg, [1, 1.5, 2, 2.5, 3.25, 4], "{n} points par match", "{n} points per game", "points par match", "points per game", 2);
   }
   if (g) {
-    add("Cerbère", "Gatekeeper", g.w, [10, 50, 150, 250, 400, 600], "{n} victoire|victoires devant le filet", "{n} win|wins in net", "victoire|victoires", "win|wins");
+    if (g.w !== null && g.w !== undefined) add("Cerbère", "Gatekeeper", g.w, [10, 50, 150, 250, 400, 600], "{n} victoire|victoires devant le filet", "{n} win|wins in net", "victoire|victoires", "win|wins");
     add("Porte fermée", "Door shut", g.so, [1, 10, 25, 50, 75, 125], "{n} blanchissage|blanchissages en carrière", "{n} career shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
     if (g.gp >= 50) add("Le Mur", "The Wall", g.svPct, [0.7, 0.74, 0.77, 0.8, 0.82, 0.84], "Taux d'arrêts de {n}", "Save percentage of {n}", "de taux d'arrêts", "save percentage", 3);
   }
@@ -2149,9 +2152,10 @@ async function viewPlayer(clubId, clubName, gamertag) {
       let html = `<div class="facts" style="margin:0 0 6px">${proName ? `<span>Nom du joueur <b translate="no">${esc(proName)}</b></span>` : ""}
         <span>Position préférée <b>${pos(pick(raw, ["favoritePosition"]))}</b></span>${posList.map(p => `<span>${p[0]} <b>${num(p[1])} parties</b></span>`).join("")}</div>`;
       const skHtml = s ? `<h3>Patineur</h3>` + tiles([["Parties", s.gp], ["Buts", s.g], ["Passes", s.a], ["Points", s.pts], ["Points par match", s.ppg.toFixed(2)],
-        ["+/-", s.pm], ["Min. de punition", s.pim], ["Tirs", s.shots], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
-      const glHtml = g ? `<h3>Gardien</h3>` + tiles([["Parties", g.gp], ["Victoires", g.w], ["Défaites", g.l], ["% d'arrêts", g.svPct.toFixed(3)], ["Moyenne", g.gaa.toFixed(2)], ["Blanchissages", g.so]]) : "";
-      el.innerHTML = html + (pick(raw, ["favoritePosition"]) === "goalie" ? glHtml + skHtml : skHtml + glHtml) + playerDetails(raw, !!s, !!g);
+        ["+/-", s.pm], ["Min. de punition", s.pim], ["Tirs", s.shots ?? "–"], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
+      const glHtml = g ? `<h3>Gardien</h3>` + tiles([["Parties", g.gp], ["Victoires", g.w ?? "–"], ["Défaites", g.l ?? "–"], ["% d'arrêts", g.svPct.toFixed(3)], ["Moyenne", g.gaa.toFixed(2)], ["Blanchissages", g.so]]) : "";
+      const short = isSummary(raw) ? `<p class="rknote" style="margin:0 0 12px">${L("EA n'envoie qu'un résumé des stats de ce joueur en ce moment. Les cases marquées « – » et les stats détaillées reviendront dès qu'EA les renverra. Les chiffres affichés sont exacts.", "EA is only sending a summary of this player's stats right now. The boxes marked “–” and the detailed stats will come back as soon as EA sends them again. The numbers shown are accurate.")}</p>` : "";
+      el.innerHTML = html + short + (pick(raw, ["favoritePosition"]) === "goalie" ? glHtml + skHtml : skHtml + glHtml) + playerDetails(raw, !!s, !!g);
       // Carte à partager : le rôle principal du joueur, ses 5 chiffres clés et son rang.
       const asGoalie = !!g && (!s || pick(raw, ["favoritePosition"]) === "goalie"), cb = $("cardb");
       if (cb) {
@@ -2167,7 +2171,7 @@ async function viewPlayer(clubId, clubName, gamertag) {
           showPlayerCard(box, { name: gamertag, club: clubName || "", posLabel: pos(pick(raw, ["favoritePosition"])), kind: asGoalie ? "gl" : "sk", rank, lead: asGoalie ? 2 : 3,
             month: (() => { const md = tctx.month, me = md && md.me; if (!me || !me.registered || monthPre(md)) return ""; const r = monthLine(me, md.min).rank; return r ? L(`${nth(r)} au classement ${deMois(monthName(md.month))}`, `${nth(r)} in the ${monthName(md.month)} rankings`) : ""; })(),
             trophies: tGot ? L(`${tGot} trophée${tGot > 1 ? "s" : ""}${tBest}`, `${tGot} troph${tGot > 1 ? "ies" : "y"}${tBest}`) : "",
-            stats: asGoalie ? [[L("Parties", "Games"), f(g.gp)], [L("Victoires", "Wins"), f(g.w)], [L("% d'arrêts", "Save %"), g.svPct.toFixed(3)], [L("Moyenne", "GAA"), g.gaa.toFixed(2)], [L("Blanchissages", "Shutouts"), f(g.so)]]
+            stats: asGoalie ? [[L("Parties", "Games"), f(g.gp)], (g.w === null || g.w === undefined ? [L("Arrêts", "Saves"), f(raw.glsaves)] : [L("Victoires", "Wins"), f(g.w)]), [L("% d'arrêts", "Save %"), g.svPct.toFixed(3)], [L("Moyenne", "GAA"), g.gaa.toFixed(2)], [L("Blanchissages", "Shutouts"), f(g.so)]]
               : [[L("Parties", "Games"), f(s.gp)], [L("Buts", "Goals"), f(s.g)], [L("Passes", "Assists"), f(s.a)], [L("Points", "Points"), f(s.pts)], [L("Points par match", "Points per game"), s.ppg.toFixed(2)]] });
         };
       }

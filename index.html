@@ -204,6 +204,16 @@
   .rkbox h2 { margin: 0 0 4px; font-size: 24px; } .rkbox p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
   .rkbox .search { margin: 0; } .rkbox .search input { font-size: 16px; padding: 11px 14px; }
   .rkres { margin-top: 14px; display: grid; gap: 12px; } .rkres .who { font-weight: 700; font-size: 18px; }
+  .help { max-width: 760px; } .help h2 { margin-top: 38px; scroll-margin-top: 120px; } .help p, .help li { line-height: 1.6; } .help ul { padding-left: 20px; margin: 8px 0; } .help li { margin: 7px 0; }
+  .help .muted { color: var(--muted); } .hnav { margin: 18px 0 0; } .hnav button { color: var(--text); }
+  .steps { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: st; display: grid; gap: 10px; }
+  .steps li { counter-increment: st; display: grid; grid-template-columns: 40px 1fr; gap: 2px 14px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 14px; background: var(--panel); }
+  .steps li::before { content: counter(st); grid-row: span 2; font-family: var(--display); font-size: 46px; font-weight: 700; line-height: 1; color: var(--gold); }
+  .steps b { font-family: var(--display); font-size: 23px; font-weight: 700; line-height: 1.15; } .steps span { grid-column: 2; color: var(--muted); }
+  .hnote { padding: 12px 16px; border: 1px solid #5a4a1c; border-radius: 14px; background: rgba(240,199,94,.07); }
+  .tiers { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 14px; font-size: 14px; font-weight: 600; } .tiers span { border: 0; background: none; } .tiers span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+  .faq details { padding: 13px 0; border-bottom: 1px solid var(--line); } .faq summary { cursor: pointer; font-weight: 600; } .faq details p { margin: 8px 0 2px; color: var(--muted); }
+  .helplink { margin: 8px 0 0; font-size: 15px; }
   .about { max-width: 720px; } .about h2 { margin-top: 30px; } .about p { color: var(--text); line-height: 1.6; } .about .muted { color: var(--muted); }
   footer .flinks { margin-top: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; } footer .flinks a { color: var(--link); }
   @media (max-width: 560px) { .rkbox .search { flex-wrap: wrap; } .rkbox .search input { flex: 1 1 100%; } }
@@ -370,7 +380,7 @@
 <main id="app"></main>
 <footer><a class="footlg" href="#/dhl"><img id="footlogo" alt="" width="26" height="30"><span><span>Un site de la</span> <b translate="no">Dynasty Hockey League</b></span></a>
   <span id="foot">Site indépendant, non affilié à Electronic Arts. Données publiques EASHL.</span>
-  <div class="flinks"><a href="#/a-propos">À propos</a><a id="buglink" href="#/a-propos" target="_blank" rel="noopener">Signaler un bogue</a></div>
+  <div class="flinks"><a href="#/aide">Aide</a><a href="#/a-propos">À propos</a><a id="buglink" href="#/a-propos" target="_blank" rel="noopener">Signaler un bogue</a></div>
   <div><button class="ghost" id="install" hidden style="margin-top:12px">Installer l'application</button></div></footer>
 <div id="toast"></div><div id="tip" role="status"></div>
 
@@ -524,7 +534,7 @@ const EN = {
   // Joueur
   "Joueur de": "Player for", "C'est moi": "That's me", "✓ C'est moi": "✓ That's me", "Ton joueur est enregistré": "Your player is saved", "Joueur retiré": "Player removed",
   "Nom du joueur": "Player name", "Position préférée": "Favourite position", "Parties jouées": "Games played", "Parties": "Games", "Buts": "Goals",
-  "Points par match": "Points per game", "Punitions": "Penalty min.", "% de passe": "Pass %", "Défaites en prolongation": "Overtime losses",
+  "Points par match": "Points per game", "Punitions": "Penalty min.", "Min. de punition": "Penalty min.", "Bilan": "Overall", "Matchs non terminés": "Unfinished games", "% de passe": "Pass %", "Défaites en prolongation": "Overtime losses",
   "Moyenne": "GAA", "Blanchissages": "Shutouts", "Buts accordés": "Goals against", "Tirs reçus": "Shots against",
   "Ce joueur n'est pas un membre actuel du club (invité ou ancien membre). Ses matchs enregistrés sont plus bas.": "This player is not a current member of the club (guest or former member). Their recorded games are below.",
   "Attaque": "Offence", "Buts gagnants": "Game-winning goals", "Buts en avantage numérique": "Power-play goals", "Buts en désavantage numérique": "Short-handed goals",
@@ -607,7 +617,7 @@ const EN = {
   "Aucun joueur trouvé avec ce gamertag. Vérifie l'orthographe exacte.": "No player found with that gamertag. Check the exact spelling.",
   "Aucun match en club pour l'instant.": "No club games yet.", "Le rang n'est pas disponible pour le moment.": "The rank is not available right now.",
   "Rang par points chez les patineurs et par % d'arrêts chez les gardiens. Au-delà des 100 premiers, c'est une estimation.": "Ranked by points for skaters and by save % for goalies. Beyond the top 100, it is an estimate.",
-  "À propos": "About", "Signaler un bogue": "Report a bug", "À propos de ChelZone": "About ChelZone",
+  "Aide": "Help", "Nouveau ici ? Vois comment ça marche": "New here? See how it works", "À propos": "About", "Signaler un bogue": "Report a bug", "À propos de ChelZone": "About ChelZone",
   "ChelZone affiche les stats des clubs et des joueurs de World of Chel (EASHL) sur PS5 et Xbox Series.": "ChelZone shows club and player stats for World of Chel (EASHL) on PS5 and Xbox Series.",
   "Le site est fait par la": "The site is made by the", "D'où viennent les chiffres": "Where the numbers come from",
   "Tous les chiffres viennent des données publiques d'EA. Le site les relit toutes les 10 minutes et garde l'historique des matchs des clubs consultés.": "All numbers come from EA's public data. The site re-reads them every 10 minutes and keeps the game history of the clubs people look up.",
@@ -692,7 +702,7 @@ function trString(text, isAttr) {
   return text.replace(core, () => out);
 }
 // Données venant d'EA (noms de clubs, gamertags) : jamais traduites.
-const NO_TR = 'a[href^="#/club/"], a[href^="#/joueur/"], a[href^="#/ligue/"], [translate="no"], .row:not(.kv) > .nm, .cn, .latest .t > span, .clubhead h1';
+const NO_TR = 'a[href^="#/club/"], a[href^="#/joueur/"], a[href^="#/ligue/"], [translate="no"], .help, .help *, .row:not(.kv) > .nm, .cn, .latest .t > span, .clubhead h1';
 const WLD = { V: "W", D: "L", DP: "OTL", B: "G" };
 function trNode(n) {
   const el = n.parentElement;
@@ -954,6 +964,117 @@ async function viewAbout() {
   } catch (e) {}
 }
 
+// =====================================================================
+//  AIDE : comment le site fonctionne, pour les joueurs
+// =====================================================================
+// Les six paliers de trophée, chacun dans sa couleur.
+const tierLegend = () => `<p class="tiers" translate="no">${TROPHY_TIERS.map(t => `<span class="t-${t[0]}" translate="no">${L(t[1], t[2])}</span>`).join("")}</p>`;
+async function viewHelp() {
+  setTitle(L("Comment ça marche", "How it works"));
+  const S = [["h-debut", L("Commencer", "Getting started")], ["h-joueur", L("Fiche de joueur", "Player page")], ["h-club", L("Fiche de club", "Club page")], ["h-rang", L("Classements", "Rankings")],
+    ["h-mois", L("Classement du mois", "Monthly rankings")], ["h-trophees", L("Trophées", "Trophies")], ["h-plus", L("Comparer et ligues", "Compare and leagues")], ["h-maj", L("Mises à jour", "Updates")], ["h-faq", L("Questions", "Questions")]];
+  const faq = [
+    [L("Je ne trouve pas mon joueur.", "I can't find my player."),
+      L("Écris ton gamertag exact, avec les espaces, les tirets et les traits de soulignement. Si ça ne marche pas, cherche ton club, puis ouvre l'onglet « Joueurs » : ta fiche y est.", "Type your exact gamertag, with its spaces, dashes and underscores. If that fails, search for your club and open the “Players” tab: your page is there.")],
+    [L("Mes stats ne sont pas à jour.", "My stats are not up to date."),
+      L("EA publie les chiffres après chaque match et ChelZone les relit aux 10 minutes environ. Rouvre ta fiche un peu plus tard. Si un bandeau dit qu'EA ne répond pas, le site montre les dernières données enregistrées en attendant.", "EA publishes the numbers after each game and ChelZone re-reads them about every 10 minutes. Open your page again a bit later. If a banner says EA is not responding, the site shows the last saved data in the meantime.")],
+    [L("Je ne suis pas dans le classement des joueurs.", "I'm not in the player rankings."),
+      L("Il faut 20 matchs pour y figurer. Si tu les as, écris ton gamertag dans « Trouve ton rang » sur la page du classement : tu es ajouté, et tu apparais dans le tableau une dizaine de minutes plus tard.", "You need 20 games to be listed. If you have them, type your gamertag in “Find your rank” on the rankings page: you get added, and you show up in the table about ten minutes later.")],
+    [L("Pourquoi mon rang commence par « ≈ » ?", "Why does my rank start with “≈”?"),
+      L("Les 100 premiers ont un rang exact. Plus loin, le rang est une estimation très proche.", "The top 100 have an exact rank. Further down, the rank is a very close estimate.")],
+    [L("Il manque des matchs dans l'historique de mon club.", "Some games are missing from my club's history."),
+      L("EA ne garde que les derniers matchs d'un club. ChelZone les enregistre à partir de la première visite de la fiche du club, puis l'historique s'allonge tout seul. Les matchs joués avant ne peuvent pas être récupérés.", "EA only keeps a club's latest games. ChelZone starts recording them the first time the club page is visited, then the history grows on its own. Games played before that cannot be recovered.")],
+    [L("Je suis inscrit au classement du mois, mais je n'ai pas de rang.", "I signed up for the monthly rankings but I have no rank."),
+      L("Il faut 10 parties jouées dans le mois pour être classé. Ta fiche te dit combien il en manque. La liste est refaite aux 10 minutes environ.", "You need 10 games played in the month to be ranked. Your page tells you how many are left. The list is rebuilt about every 10 minutes.")],
+    [L("Est-ce qu'il faut un compte ? Est-ce que c'est payant ?", "Do I need an account? Does it cost anything?"),
+      L("Non. Aucun compte, aucun mot de passe, aucune publicité. Ton joueur, ton club et tes favoris restent sur ton appareil.", "No. No account, no password, no ads. Your player, your club and your favourites stay on your device.")],
+    [L("Comment passer le site en anglais ?", "How do I switch the site to French?"),
+      L("Appuie sur le bouton « EN » en haut de la page. Le même bouton ramène le français.", "Tap the “FR” button at the top of the page. The same button brings English back.")],
+  ];
+  app.innerHTML = `<div class="help">
+    <h1>${L("Comment ça marche", "How it works")}</h1>
+    <p class="sub">${L("Trouve tes stats de World of Chel, suis ton club et vise les trophées. Tout se fait sans compte, sur PS5 et Xbox Series.", "Find your World of Chel stats, follow your club and go for the trophies. No account needed, on PS5 and Xbox Series.")}</p>
+    <div class="tabs hnav">${S.map(s => `<button type="button" data-go="${s[0]}">${s[1]}</button>`).join("")}</div>
+
+    <h2 id="h-debut">${L("Commencer en 3 étapes", "Get started in 3 steps")}</h2>
+    <ol class="steps">
+      <li><b>${L("Trouve ta fiche", "Find your page")}</b><span>${L("Sur la page Recherche, choisis « Joueur » et écris ton gamertag exact : ta fiche complète s'ouvre. Tu peux aussi choisir « Club » et écrire le nom de ton club.", "On the Search page, pick “Player” and type your exact gamertag: your full page opens. You can also pick “Club” and type your club's name.")}</span></li>
+      <li><b>${L("Dis au site que c'est toi", "Tell the site it's you")}</b><span>${L("Sur ta fiche, appuie sur « C'est moi ». Sur la fiche de ton club, appuie sur « Définir comme mon club » : un raccourci « Mon club » apparaît dans le menu.", "On your page, tap “That's me”. On your club's page, tap “Set as my club”: a “My club” shortcut appears in the menu.")}</span></li>
+      <li><b>${L("Entre dans le classement du mois", "Join the monthly rankings")}</b><span>${L("Toujours sur ta fiche, appuie sur « Je participe ». C'est tout : tes parties comptent toutes seules.", "Still on your page, tap “Count me in”. That's all: your games count on their own.")}</span></li>
+    </ol>
+    <div class="actions"><a class="btn" href="#/">${L("Chercher ma fiche", "Find my page")}</a></div>
+
+    <h2 id="h-joueur">${L("Ta fiche de joueur", "Your player page")}</h2>
+    <ul>
+      <li>${L("<b>Tes stats EA</b> de patineur et de gardien, avec le détail (tirs, mises en échec, passes, mises en jeu et plus).", "<b>Your EA stats</b> as a skater and as a goalie, with the details (shots, hits, passes, faceoffs and more).")}</li>
+      <li>${L("<b>Tes matchs avec ce club</b>, parmi ceux que ChelZone a enregistrés.", "<b>Your games with this club</b>, among those ChelZone has recorded.")}</li>
+      <li>${L("<b>Tes trophées</b> et ta place au classement du mois.", "<b>Your trophies</b> and your spot in the monthly rankings.")}</li>
+      <li>${L("<b>Ta carte à partager</b> : le bouton « Créer ma carte à partager » fabrique une image avec tes chiffres, à envoyer sur Discord ou ailleurs.", "<b>Your share card</b>: the “Create my share card” button makes a picture with your numbers, ready to post on Discord or anywhere else.")}</li>
+    </ul>
+    <p class="muted">${L("Tu n'as pas de club ? Ta recherche montre quand même tes stats principales, et tu peux figurer au classement des joueurs avec la mention « Sans club ».", "No club? Your search still shows your main stats, and you can be listed in the player rankings as “No club”.")}</p>
+
+    <h2 id="h-club">${L("La fiche d'un club", "A club's page")}</h2>
+    <ul>
+      <li>${L("<b>Onglet Club</b> : la fiche de saison, la division et les résultats.", "<b>Club tab</b>: the season record, the division and the results.")}</li>
+      <li>${L("<b>Onglet Joueurs</b> : les stats de chaque membre. Appuie sur un nom pour ouvrir sa fiche.", "<b>Players tab</b>: every member's stats. Tap a name to open that player's page.")}</li>
+      <li>${L("<b>Onglet Matchs</b> : l'historique en saison, en séries et en matchs privés. Appuie sur un match pour voir le détail joueur par joueur.", "<b>Games tab</b>: the history for season, playoff and private games. Tap a game to see the player-by-player details.")}</li>
+      <li>${L("<b>Les boutons</b> : « Ajouter à mes clubs » le garde à l'accueil, « Copier le lien » sert à le partager, « Comparer à un autre club » ouvre la comparaison.", "<b>The buttons</b>: “Add to my clubs” keeps it on the home page, “Copy link” lets you share it, “Compare with another club” opens the comparison.")}</li>
+    </ul>
+
+    <h2 id="h-rang">${L("Les classements", "The rankings")}</h2>
+    <ul>
+      <li>${L("<b>Classement de saison</b> : les 100 meilleurs clubs selon EA, d'après les points accumulés au fil des saisons.", "<b>Season rankings</b>: the top 100 clubs according to EA, by points earned over the seasons.")}</li>
+      <li>${L("<b>Cote des clubs</b> : les clubs classés selon leur cote, calculée par EA à partir des résultats.", "<b>Club rating</b>: clubs ranked by their rating, calculated by EA from results.")}</li>
+      <li>${L("<b>Joueurs</b> : les meilleurs patineurs et gardiens parmi les clubs que ChelZone connaît. Il faut 20 matchs pour y figurer. Tu peux changer le tri (points, buts, passes, victoires et plus).", "<b>Players</b>: the best skaters and goalies among the clubs ChelZone knows. You need 20 games to be listed. You can change the sort (points, goals, assists, wins and more).")}</li>
+      <li>${L("<b>Trouve ton rang</b> : sur la page Joueurs, écris ton gamertag pour voir ta place parmi tout le monde, même loin du top 100.", "<b>Find your rank</b>: on the Players page, type your gamertag to see where you stand among everyone, even far from the top 100.")}</li>
+    </ul>
+
+    <h2 id="h-mois">${L("Le classement du mois", "The monthly rankings")}</h2>
+    <p id="hmonth" class="hnote" hidden></p>
+    <ul>
+      <li>${L("Seuls les joueurs inscrits sont classés. L'inscription se fait sur ta fiche, avec « Je participe ».", "Only signed-up players are ranked. Sign up on your page with “Count me in”.")}</li>
+      <li>${L("Ton compteur part à ton inscription, puis repart à zéro le 1er de chaque mois (heure du Québec). Tu restes inscrit d'un mois à l'autre.", "Your count starts when you sign up, then resets on the 1st of every month (Quebec time). You stay signed up from month to month.")}</li>
+      <li>${L("Il faut 10 parties dans le mois pour être classé.", "You need 10 games in the month to be ranked.")}</li>
+      <li>${L("Les patineurs sont classés par points, les gardiens par victoires.", "Skaters are ranked by points, goalies by wins.")}</li>
+      <li>${L("Les trois premiers gagnent le trophée Joueur du mois ou Gardien du mois, qui reste sur leur fiche. Égalité parfaite : le rang est partagé.", "The top three win the Player of the month or Goalie of the month trophy, which stays on their page. Perfect tie: the rank is shared.")}</li>
+    </ul>
+    <div class="actions"><a class="btn ghost" href="#/classement/mois">${L("Voir le classement du mois", "See the monthly rankings")}</a></div>
+
+    <h2 id="h-trophees">${L("Les trophées", "The trophies")}</h2>
+    <p>${L("Ils se débloquent tout seuls avec tes stats EA : rien à réclamer. Chaque trophée a six niveaux, et la barre montre ce qu'il te manque pour le prochain.", "They unlock on their own from your EA stats: nothing to claim. Every trophy has six levels, and the bar shows what you still need for the next one.")}</p>
+    ${tierLegend()}
+    <ul>
+      <li>${L("<b>Trophées de carrière</b> : points, buts, passes, tours du chapeau, mises en échec, victoires et blanchissages de gardien, parties jouées.", "<b>Career trophies</b>: points, goals, assists, hat tricks, hits, goalie wins and shutouts, games played.")}</li>
+      <li>${L("<b>Exploits de match</b> : match de 5 points, match de 4 passes, série de victoires et autres. Ils comptent seulement les matchs que ChelZone a enregistrés avec ton club.", "<b>Game feats</b>: 5-point game, 4-assist game, winning streak and others. They only count the games ChelZone has recorded with your club.")}</li>
+      <li>${L("<b>Titres du mois</b> : gagnés au classement du mois.", "<b>Monthly titles</b>: won in the monthly rankings.")}</li>
+    </ul>
+
+    <h2 id="h-plus">${L("Comparer et ligues", "Compare and leagues")}</h2>
+    <ul>
+      <li>${L("<b>Comparer</b> : mets deux clubs ou deux joueurs côte à côte pour voir qui mène dans chaque stat.", "<b>Compare</b>: put two clubs or two players side by side to see who leads in each stat.")}</li>
+      <li>${L("<b>Ligues</b> : une ligue regroupe des clubs et calcule son propre classement à partir de leurs matchs entre eux. Pour l'instant, seule l'équipe de ChelZone peut en créer.", "<b>Leagues</b>: a league groups clubs and builds its own standings from the games they play against each other. For now, only the ChelZone team can create one.")}</li>
+    </ul>
+
+    <h2 id="h-maj">${L("D'où viennent les chiffres", "Where the numbers come from")}</h2>
+    <p>${L("Tout vient des données publiques d'EA. ChelZone les relit aux 10 minutes environ et garde l'historique des matchs.", "Everything comes from EA's public data. ChelZone re-reads it about every 10 minutes and keeps the game history.")}</p>
+    <p>${L("Si EA ne répond pas, un bandeau te le dit et le site affiche les dernières données enregistrées. Rien n'est perdu : tout se remet à jour dès qu'EA revient.", "If EA is not responding, a banner tells you and the site shows the last saved data. Nothing is lost: everything updates again as soon as EA is back.")}</p>
+
+    <h2 id="h-faq">${L("Questions fréquentes", "Common questions")}</h2>
+    <div class="faq">${faq.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>
+
+    <h2>${L("Encore bloqué ?", "Still stuck?")}</h2>
+    <p>${L("Écris-nous sur le Discord de la ligue. Dis-nous la page, ce que tu as fait et ce que tu as vu : une capture d'écran aide beaucoup.", "Write to us on the league's Discord. Tell us the page, what you did and what you saw: a screenshot helps a lot.")}</p>
+    <div class="actions"><a class="btn" href="${esc(LEAGUE.discord)}" target="_blank" rel="noopener">${L("Ouvrir le Discord", "Open Discord")}</a><a class="btn ghost" href="#/a-propos">${L("À propos de ChelZone", "About ChelZone")}</a></div>
+  </div>`;
+  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  app.querySelectorAll(".hnav button").forEach(b => b.onclick = () => { const el = $(b.dataset.go); if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
+  // Tant que le premier classement du mois n'a pas commencé, on dit quand il commence.
+  try {
+    const d = await api("month"), el = $("hmonth");
+    if (el && monthPre(d)) { el.textContent = L(`Le premier classement est celui ${deMois(monthName(d.first))}. Tu peux déjà t'inscrire : seules les parties jouées à partir du 1er ${monthName(d.first)} compteront.`, `The first rankings are for ${capFirst(monthName(d.first))}. You can sign up now: only games played from ${firstDay(d.first)} will count.`); el.hidden = false; }
+  } catch (e) {}
+}
+
 function viewHome() {
   setTitle("Stats EASHL / World of Chel");
   let mode = store.get("mode", "club");
@@ -961,6 +1082,7 @@ function viewHome() {
   app.innerHTML = `
     <div class="home-title"><h1>Trouve un club ou un joueur de Chel</h1>
       <p class="sub">Fiches de club, matchs détaillés et classement des joueurs.</p>
+      <p class="helplink"><a href="#/aide">Nouveau ici ? Vois comment ça marche</a></p>
       <p class="count" id="hcount" translate="no" hidden></p></div>
     <div class="rink">
       <span class="bl l"></span><span class="bl r"></span><span class="circle"></span>
@@ -1151,7 +1273,7 @@ function playerSearchCards(list, seen) {
     const sv = num(m.glsavepct), saves = num(m.glsaves), ga = num(m.glga);
     const posList = [["AG", m.lwgp], ["C", m.cgp], ["AD", m.rwgp], ["D", m.dgp], ["G", m.glgp]].filter(p => num(p[1]) > 0);
     const skater = skgp || g || a ? `<h3>Patineur</h3>` + tiles([["Parties", skgp || "–"], ["Buts", g], ["Passes", a], ["Points", g + a],
-      ["Points par match", skgp ? ((g + a) / skgp).toFixed(2) : "–"], ["+/-", fmt(pick(m, ["skplusmin", "plusmin"]))], ["Punitions", fmt(pick(m, ["skpim", "pim"]))], ["Mises en échec", fmt(pick(m, ["skhits", "hits"]))]]) : "";
+      ["Points par match", skgp ? ((g + a) / skgp).toFixed(2) : "–"], ["+/-", fmt(pick(m, ["skplusmin", "plusmin"]))], ["Min. de punition", fmt(pick(m, ["skpim", "pim"]))], ["Mises en échec", fmt(pick(m, ["skhits", "hits"]))]]) : "";
     const goalie = glgp ? `<h3>Gardien</h3>` + tiles([["Parties", glgp], ["Arrêts", saves], ["Buts contre", ga], ["Tirs reçus", saves + ga],
       ["% d'arrêts", (sv > 1 ? sv / 100 : sv).toFixed(3)], ["Moyenne", num(m.glgaa).toFixed(2)], ["Blanchissages", fmt(m.glso)]]) : "";
     return `<div class="pcard">
@@ -1197,6 +1319,7 @@ function memberRows(data) {
         pm: num(pick(m, ["plusmin", "skplusmin"])), pim: num(pick(m, ["pim", "skpim"])),
         shots: num(pick(m, ["shots", "skshots"])), hits: num(pick(m, ["hits", "skhits"])),
         passPct: num(pick(m, ["passpct", "skpasspct"])),
+        hat: (v => (v === undefined || v === null || v === "" ? null : num(v)))(m.skhattricks ?? m.hattricks),      // tours du chapeau en carrière, quand EA les donne
         gwg: num(pick(m, ["gwg", "skgwg"])), ppgl: num(pick(m, ["ppg", "skppg"])), shotPct: num(pick(m, ["shotpct", "skshotpct"])) || (num(pick(m, ["shots", "skshots"])) ? g / num(pick(m, ["shots", "skshots"])) * 100 : 0), fop: num(pick(m, ["fop", "skfop"])),
         take: num(pick(m, ["takeaways", "sktakeaways"])), give: num(pick(m, ["giveaways", "skgiveaways"])), intc: num(pick(m, ["interceptions", "skinterceptions"])),
         bs: num(pick(m, ["bs", "skbs"])), toi: gp ? Math.round(num(pick(m, ["sktoi", "toi"])) / gp) : 0, adv: m.takeaways !== undefined || m.sktakeaways !== undefined, raw: m });
@@ -1648,8 +1771,10 @@ function playerDetails(r, isSk, isGl) {
       ["Buts en échappée", frac("brkgoals", "breakaways", "breakawaypct")], ["Tirs par match", has("shotspg") ? num(r.shotspg).toFixed(1) : ""], ["% de tirs cadrés", has("shotonnetpct") ? num(r.shotonnetpct).toFixed(1) : ""], ["Déviations", r.deflections]]);
     html += statList("Jeu", [["Passes réussies", frac("passes", "passattempts", "passpct")], ["Mises au jeu gagnées", has("fow") && has("fol") ? `${num(r.fow)}-${num(r.fol)}${has("fop") ? ` (${num(r.fop).toFixed(1)} %)` : ""}` : ""],
       ["Récupérations", r.takeaways], ["Revirements", r.giveaways], ["Interceptions", r.interceptions], ["Tirs bloqués", r.bs], ["Feintes réussies", frac("dekesmade", "dekes")], ["Punitions provoquées", r.penaltiesdrawn]]);
-    html += statList("Avec le club", [["Fiche de ses matchs", r.record], ["% de victoires comme patineur", has("skwinpct") ? num(r.skwinpct) + " %" : ""],
-      ["Temps de glace par match", has("sktoi") && gp ? Math.round(num(r.sktoi) / gp) + " min" : ""], ["Matchs quittés avant la fin", r.playerDNF]]);
+    html += statList("Bilan", [["Fiche de ses matchs", r.record], ["% de victoires comme patineur", has("skwinpct") ? num(r.skwinpct) + " %" : ""],
+      ["Temps de glace par match", has("sktoi") && gp ? Math.round(num(r.sktoi) / gp) + L(" min sur 60", " min of 60") : ""],
+      // Matchs commencés mais pas terminés (départ ou déconnexion) : c'est l'écart entre les parties jouées et les parties complétées chez EA.
+      ["Matchs non terminés", has("playerQuitDisc") ? r.playerQuitDisc : has("gamesplayed") && has("gamesCompleted") ? Math.max(0, num(r.gamesplayed) - num(r.gamesCompleted)) : r.playerDNF]]);
   }
   if (isGl) html += statList("Détail du gardien", [["Tirs reçus", r.glshots], ["Arrêts", r.glsaves], ["Buts accordés", r.glga], ["Fiche comme gardien", r.glrecord],
     ["Arrêts sur échappée", frac("glbrksaves", "glbrkshots", "glbrksavepct")], ["Tirs de pénalité arrêtés", frac("glpensaves", "glpenshots")], ["Périodes blanchies", r.glsoperiods], ["Harponnages", r.glpokechecks]]);
@@ -1833,6 +1958,7 @@ function trophyList(ctx) {
     add("Fabricant de jeux", "Playmaker", s.a, [50, 250, 500, 1000, 1750, 2500], "{n} passe|passes en carrière", "{n} career assist|assists", "passe|passes", "assist|assists");
     add("Bulldozer", "Bulldozer", s.hits, [100, 500, 1500, 3000, 5000, 8000], "{n} mise|mises en échec", "{n} hit|hits", "mise|mises en échec", "hit|hits");
     add("Du bon bord", "On the right side", s.pm, [25, 100, 250, 500, 1000, 2500], "Différentiel de {n}", "Plus/minus of {n}", "de différentiel", "plus/minus");
+    if (s.hat !== null && s.hat !== undefined) add("Tour du chapeau", "Hat trick", s.hat, [1, 10, 25, 100, 250, 500], "{n} tour|tours du chapeau en carrière", "{n} career hat trick|tricks", "tour|tours du chapeau", "hat trick|tricks");
     if (s.gp >= 50) add("Machine à points", "Point machine", s.ppg, [1, 1.5, 2, 2.5, 3.25, 4], "{n} points par match", "{n} points per game", "points par match", "points per game", 2);
   }
   if (g) {
@@ -1845,7 +1971,7 @@ function trophyList(ctx) {
     const sk = games.filter(x => x.p.position !== "goalie"), gk = games.filter(x => x.p.position === "goalie");
     const count = (list, test) => list.filter(x => test(x.p, x)).length;
     if (sk.length || s) {
-      add("Tour du chapeau", "Hat trick", count(sk, p => num(p.skgoals) >= 3), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 3 buts ou plus", "{n} game|games with 3+ goals", "match|matchs de 3 buts", "3-goal game|games");
+      if (!s || s.hat === null || s.hat === undefined) add("Tour du chapeau", "Hat trick", count(sk, p => num(p.skgoals) >= 3), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 3 buts ou plus", "{n} game|games with 3+ goals", "match|matchs de 3 buts", "3-goal game|games");
       add("Soirée de feu", "On fire", count(sk, p => num(p.skgoals) + num(p.skassists) >= 5), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 5 points ou plus", "{n} game|games with 5+ points", "match|matchs de 5 points", "5-point game|games");
       add("Sur la palette", "Tape to tape", count(sk, p => num(p.skassists) >= 4), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 4 passes ou plus", "{n} game|games with 4+ assists", "match|matchs de 4 passes", "4-assist game|games");
       add("Démolisseur", "Wrecking ball", count(sk, p => num(p.skhits) >= 8), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 8 mises en échec ou plus", "{n} game|games with 8+ hits", "match|matchs de 8 mises en échec", "8-hit game|games");
@@ -1872,7 +1998,8 @@ function trophiesHtml(ctx) {
     next: w.kind === "gl" ? L(`${plur(num(w.w), "victoire", "win")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.w), "victoire", "win")} in ${plur(num(w.gp), "partie", "game")}`) : L(`${plur(num(w.pts), "point", "point")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.pts), "point", "point")} in ${plur(num(w.gp), "partie", "game")}`), pct: 100 })).filter(t => t.level >= 1 && t.level <= 3);
   list.unshift(...titles);
   return `<h2>Trophées</h2>
-    <p class="sub" style="margin-top:0">${L(`${got} sur ${list.length - titles.length} débloqués${best}. Ils se gagnent tout seuls avec tes stats EA.`, `${got} of ${list.length - titles.length} unlocked${best}. They unlock on their own from your EA stats.`)}</p>
+    <p class="sub" style="margin-top:0">${L(`${got} sur ${list.length - titles.length} débloqués${best}. Ils se gagnent tout seuls avec tes stats EA.`, `${got} of ${list.length - titles.length} unlocked${best}. They unlock on their own from your EA stats.`)} <a href="#/aide">${L("Comment ça marche", "How it works")}</a></p>
+    ${tierLegend()}
     <div class="trophies" translate="no">` + list.map(t => {
       const tier = t.level ? TROPHY_TIERS[t.level - 1] : null;
       return `<div class="trophy ${tier ? "t-" + tier[0] : "t-none"}${t.title ? " t-title" : ""}">${MEDAL}<div><b>${esc(t.name)}</b>${tier ? `<span class="lvl">${L(tier[1], tier[2])}</span>` : `<span class="lvl">${L("À débloquer", "Locked")}</span>`}
@@ -1991,7 +2118,7 @@ async function viewPlayer(clubId, clubName, gamertag) {
       let html = `<div class="facts" style="margin:0 0 6px">${proName ? `<span>Nom du joueur <b translate="no">${esc(proName)}</b></span>` : ""}
         <span>Position préférée <b>${pos(pick(raw, ["favoritePosition"]))}</b></span>${posList.map(p => `<span>${p[0]} <b>${num(p[1])} parties</b></span>`).join("")}</div>`;
       const skHtml = s ? `<h3>Patineur</h3>` + tiles([["Parties", s.gp], ["Buts", s.g], ["Passes", s.a], ["Points", s.pts], ["Points par match", s.ppg.toFixed(2)],
-        ["+/-", s.pm], ["Punitions", s.pim], ["Tirs", s.shots], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
+        ["+/-", s.pm], ["Min. de punition", s.pim], ["Tirs", s.shots], ["% de tir", s.shots ? (s.g / s.shots * 100).toFixed(1) : "–"], ["Mises en échec", s.hits], ["% de passe", s.passPct ? s.passPct.toFixed(1) : "–"]]) : "";
       const glHtml = g ? `<h3>Gardien</h3>` + tiles([["Parties", g.gp], ["Victoires", g.w], ["Défaites", g.l], ["% d'arrêts", g.svPct.toFixed(3)], ["Moyenne", g.gaa.toFixed(2)], ["Blanchissages", g.so]]) : "";
       el.innerHTML = html + (pick(raw, ["favoritePosition"]) === "goalie" ? glHtml + skHtml : skHtml + glHtml) + playerDetails(raw, !!s, !!g);
       // Carte à partager : le rôle principal du joueur, ses 5 chiffres clés et son rang.
@@ -2519,7 +2646,7 @@ function updateNav() {
   const parts = hashParts();
   const lg = parts[0] === "ligues" || parts[0] === "ligue";
   const cmp = parts[0] === "comparer" || parts[0] === "comparer-joueurs";
-  $("nav-home").classList.toggle("on", !cmp && parts[0] !== "classement" && parts[0] !== "dhl" && !lg);
+  $("nav-home").classList.toggle("on", !cmp && parts[0] !== "aide" && parts[0] !== "classement" && parts[0] !== "dhl" && !lg);
   $("nav-dhl").classList.toggle("on", parts[0] === "dhl");
   $("nav-rank").classList.toggle("on", parts[0] === "classement");
   $("nav-lg").classList.toggle("on", lg);
@@ -2541,6 +2668,7 @@ function router() {
   else if (parts[0] === "alertes") viewAlerts();
   else if (parts[0] === "dhl") viewDhl();
   else if (parts[0] === "a-propos") viewAbout();
+  else if (parts[0] === "aide") viewHelp();
   else if (parts[0] === "ligues") viewLeagues();
   else if (parts[0] === "ligue" && parts[1] === "nouvelle") viewLeagueForm(null);
   else if (parts[0] === "ligue" && parts[1] && parts[2] === "modifier") viewLeagueForm(parts[1]);

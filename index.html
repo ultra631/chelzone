@@ -295,6 +295,9 @@
   .trophy small { display: block; color: var(--muted); font-size: 14px; } .trophy .next { font-size: 13px; }
   .tbar { height: 5px; border-radius: 3px; background: var(--panel2); margin: 7px 0 5px; overflow: hidden; } .tbar i { display: block; height: 100%; background: currentColor; }
   .t-bronze { color: #c08457; } .t-argent { color: #c9ccd3; } .t-or { color: var(--gold); border-color: #5a4a1c; }
+  .t-platine { color: #7fe3d2; border-color: #1f5b53; } .t-diamant { color: #7db9ff; border-color: #24467a; } .t-legende { color: #ff5a6e; border-color: #7a1f2c; background: linear-gradient(180deg, rgba(229,25,55,.09), transparent 70%), var(--panel); }
+  .t-platine .lvl { color: #7fe3d2; } .t-diamant .lvl { color: #7db9ff; } .t-legende .lvl { color: #ff5a6e; }
+  .t-platine .tbar i { background: #7fe3d2; } .t-diamant .tbar i { background: #7db9ff; } .t-legende .tbar i { background: #ff5a6e; }
   .t-bronze .lvl { color: #c08457; } .t-argent .lvl { color: #c9ccd3; } .t-or .lvl { color: var(--gold); }
   .t-none > div { opacity: .72; } .t-none .tbar i { background: #6b6f7c; }
   .t-bronze .tbar i { background: #c08457; } .t-argent .tbar i { background: #c9ccd3; } .t-or .tbar i { background: var(--gold); }
@@ -1798,9 +1801,18 @@ async function drawMonthPage(out) {
 // =====================================================================
 //  TROPHÉES : débloqués automatiquement par les stats EA du joueur
 // =====================================================================
-const TROPHY_TIERS = [["bronze", "Bronze", "Bronze"], ["argent", "Argent", "Silver"], ["or", "Or", "Gold"]];
+// Paliers, du plus bas au plus haut : [classe CSS, nom, nom anglais, « pour … », « dont N … », anglais de « dont N … »]
+const TROPHY_TIERS = [["bronze", "Bronze", "Bronze", "le bronze", "", ""], ["argent", "Argent", "Silver", "l'argent", "", ""], ["or", "Or", "Gold", "l'or", "en or", "in gold"],
+  ["platine", "Platine", "Platinum", "le platine", "en platine", "in platinum"], ["diamant", "Diamant", "Diamond", "le diamant", "en diamant", "in diamond"], ["legende", "Légende", "Legend", "le niveau Légende", "au niveau Légende", "at Legend level"]];
+// « dont 2 en diamant » : le plus haut palier atteint (à partir de l'or) et combien de trophées y sont.
+function trophyBest(list) {
+  const top = Math.max(0, ...list.filter(t => !t.title).map(t => t.level));
+  if (top < 3) return "";
+  const n = list.filter(t => !t.title && t.level === top).length, tier = TROPHY_TIERS[top - 1];
+  return L(`, dont ${n} ${tier[4]}`, `, ${n} ${tier[5]}`);
+}
 // ctx = { s: totaux de patineur, g: totaux de gardien, games: [{ p, win, ts }] ou null tant que les matchs ne sont pas chargés }
-// Renvoie [{ name, have (texte), val, steps, level (0 à 3), next (texte), pct (vers le palier suivant) }]
+// Renvoie [{ name, have (texte), val, steps, level (0 à 6), next (texte), pct (vers le palier suivant) }]
 function trophyList(ctx) {
   const { s, g, games } = ctx, out = [], EN_ON = L("fr", "en") === "en";
   // « match|matchs » : la bonne forme selon le nombre (en français, 0 et 1 sont au singulier)
@@ -1808,7 +1820,7 @@ function trophyList(ctx) {
   const add = (fr, en, val, steps, haveFr, haveEn, unitFr, unitEn, dec) => {
     let level = 0; while (level < steps.length && val >= steps[level]) level++;
     const nextStep = steps[level], tier = TROPHY_TIERS[level], f = v => (dec ? num(v).toFixed(dec) : num(v).toLocaleString(LOC));
-    const tierFr = tier && (tier[1] === "Or" ? "l'or" : tier[1] === "Argent" ? "l'argent" : "le bronze"), left = nextStep - val;
+    const tierFr = tier && tier[3], left = nextStep - val;
     const next = level >= steps.length ? L("Niveau maximum atteint", "Top level reached")
       : dec ? L(`Atteins ${f(nextStep)} ${unitFr} pour ${tierFr}`, `Reach ${f(nextStep)} ${unitEn} for ${tier[2].toLowerCase()}`)
         : L(`Encore ${f(left)} ${pl(unitFr, left)} pour ${tierFr}`, `${f(left)} more ${pl(unitEn, left)} for ${tier[2].toLowerCase()}`);
@@ -1816,34 +1828,34 @@ function trophyList(ctx) {
     out.push({ name: L(fr, en), have: pl(L(haveFr, haveEn), val).replace("{n}", f(val)), level, next, pct: level >= steps.length ? 100 : Math.max(0, Math.min(100, (val - base) / (nextStep - base) * 100)) });
   };
   if (s) {
-    add("Pointeur", "Point getter", s.pts, [100, 500, 1000], "{n} point|points en carrière", "{n} career point|points", "point|points", "point|points");
-    add("Franc-tireur", "Sniper", s.g, [50, 250, 500], "{n} but|buts en carrière", "{n} career goal|goals", "but|buts", "goal|goals");
-    add("Fabricant de jeux", "Playmaker", s.a, [50, 250, 500], "{n} passe|passes en carrière", "{n} career assist|assists", "passe|passes", "assist|assists");
-    add("Bulldozer", "Bulldozer", s.hits, [100, 500, 1500], "{n} mise|mises en échec", "{n} hit|hits", "mise|mises en échec", "hit|hits");
-    add("Du bon bord", "On the right side", s.pm, [25, 100, 250], "Différentiel de {n}", "Plus/minus of {n}", "de différentiel", "plus/minus");
-    if (s.gp >= 50) add("Machine à points", "Point machine", s.ppg, [1, 1.5, 2], "{n} points par match", "{n} points per game", "points par match", "points per game", 2);
+    add("Pointeur", "Point getter", s.pts, [100, 500, 1000, 2000, 3500, 5000], "{n} point|points en carrière", "{n} career point|points", "point|points", "point|points");
+    add("Franc-tireur", "Sniper", s.g, [50, 250, 500, 1000, 1750, 2500], "{n} but|buts en carrière", "{n} career goal|goals", "but|buts", "goal|goals");
+    add("Fabricant de jeux", "Playmaker", s.a, [50, 250, 500, 1000, 1750, 2500], "{n} passe|passes en carrière", "{n} career assist|assists", "passe|passes", "assist|assists");
+    add("Bulldozer", "Bulldozer", s.hits, [100, 500, 1500, 3000, 5000, 8000], "{n} mise|mises en échec", "{n} hit|hits", "mise|mises en échec", "hit|hits");
+    add("Du bon bord", "On the right side", s.pm, [25, 100, 250, 500, 1000, 2500], "Différentiel de {n}", "Plus/minus of {n}", "de différentiel", "plus/minus");
+    if (s.gp >= 50) add("Machine à points", "Point machine", s.ppg, [1, 1.5, 2, 2.5, 3.25, 4], "{n} points par match", "{n} points per game", "points par match", "points per game", 2);
   }
   if (g) {
-    add("Cerbère", "Gatekeeper", g.w, [10, 50, 150], "{n} victoire|victoires devant le filet", "{n} win|wins in net", "victoire|victoires", "win|wins");
-    add("Porte fermée", "Door shut", g.so, [1, 10, 25], "{n} blanchissage|blanchissages en carrière", "{n} career shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
-    if (g.gp >= 50) add("Le Mur", "The Wall", g.svPct, [0.75, 0.8, 0.85], "Taux d'arrêts de {n}", "Save percentage of {n}", "de taux d'arrêts", "save percentage", 3);
+    add("Cerbère", "Gatekeeper", g.w, [10, 50, 150, 250, 400, 600], "{n} victoire|victoires devant le filet", "{n} win|wins in net", "victoire|victoires", "win|wins");
+    add("Porte fermée", "Door shut", g.so, [1, 10, 25, 50, 75, 125], "{n} blanchissage|blanchissages en carrière", "{n} career shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
+    if (g.gp >= 50) add("Le Mur", "The Wall", g.svPct, [0.7, 0.74, 0.77, 0.8, 0.82, 0.84], "Taux d'arrêts de {n}", "Save percentage of {n}", "de taux d'arrêts", "save percentage", 3);
   }
-  if (s || g) add("Vétéran", "Veteran", (s ? s.gp : 0) + (g ? g.gp : 0), [100, 500, 1000], "{n} partie|parties jouée|jouées", "{n} game|games played", "partie|parties", "game|games");
+  if (s || g) add("Vétéran", "Veteran", (s ? s.gp : 0) + (g ? g.gp : 0), [100, 500, 1000, 1500, 2000, 2500], "{n} partie|parties jouée|jouées", "{n} game|games played", "partie|parties", "game|games");
   if (games) {                                         // exploits de match, dans les matchs enregistrés avec ce club
     const sk = games.filter(x => x.p.position !== "goalie"), gk = games.filter(x => x.p.position === "goalie");
     const count = (list, test) => list.filter(x => test(x.p, x)).length;
     if (sk.length || s) {
-      add("Tour du chapeau", "Hat trick", count(sk, p => num(p.skgoals) >= 3), [1, 5, 15], "{n} match|matchs de 3 buts ou plus", "{n} game|games with 3+ goals", "match|matchs de 3 buts", "3-goal game|games");
-      add("Soirée de feu", "On fire", count(sk, p => num(p.skgoals) + num(p.skassists) >= 5), [1, 5, 15], "{n} match|matchs de 5 points ou plus", "{n} game|games with 5+ points", "match|matchs de 5 points", "5-point game|games");
-      add("Sur la palette", "Tape to tape", count(sk, p => num(p.skassists) >= 4), [1, 5, 15], "{n} match|matchs de 4 passes ou plus", "{n} game|games with 4+ assists", "match|matchs de 4 passes", "4-assist game|games");
-      add("Démolisseur", "Wrecking ball", count(sk, p => num(p.skhits) >= 8), [1, 5, 15], "{n} match|matchs de 8 mises en échec ou plus", "{n} game|games with 8+ hits", "match|matchs de 8 mises en échec", "8-hit game|games");
+      add("Tour du chapeau", "Hat trick", count(sk, p => num(p.skgoals) >= 3), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 3 buts ou plus", "{n} game|games with 3+ goals", "match|matchs de 3 buts", "3-goal game|games");
+      add("Soirée de feu", "On fire", count(sk, p => num(p.skgoals) + num(p.skassists) >= 5), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 5 points ou plus", "{n} game|games with 5+ points", "match|matchs de 5 points", "5-point game|games");
+      add("Sur la palette", "Tape to tape", count(sk, p => num(p.skassists) >= 4), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 4 passes ou plus", "{n} game|games with 4+ assists", "match|matchs de 4 passes", "4-assist game|games");
+      add("Démolisseur", "Wrecking ball", count(sk, p => num(p.skhits) >= 8), [1, 5, 15, 30, 60, 100], "{n} match|matchs de 8 mises en échec ou plus", "{n} game|games with 8+ hits", "match|matchs de 8 mises en échec", "8-hit game|games");
     }
     if (gk.length || g) {
-      add("Mur de briques", "Brick wall", count(gk, (p, x) => num(p.glsaves) >= 25 && x.win), [1, 5, 15], "{n} victoire|victoires avec 25 arrêts ou plus", "{n} win|wins with 25+ saves", "victoire|victoires de 25 arrêts", "25-save win|wins");
-      add("Jeu blanc", "Clean sheet", count(gk, p => num(p.glga) === 0 && num(p.glshots) >= 8), [1, 5, 15], "{n} blanchissage|blanchissages enregistré|enregistrés", "{n} recorded shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
+      add("Mur de briques", "Brick wall", count(gk, (p, x) => num(p.glsaves) >= 25 && x.win), [1, 5, 15, 30, 60, 100], "{n} victoire|victoires avec 25 arrêts ou plus", "{n} win|wins with 25+ saves", "victoire|victoires de 25 arrêts", "25-save win|wins");
+      add("Jeu blanc", "Clean sheet", count(gk, p => num(p.glga) === 0 && num(p.glshots) >= 8), [1, 5, 15, 30, 60, 100], "{n} blanchissage|blanchissages enregistré|enregistrés", "{n} recorded shutout|shutouts", "blanchissage|blanchissages", "shutout|shutouts");
     }
     let best = 0, run = 0; for (const x of games.slice().sort((a, b) => a.ts - b.ts)) { run = x.win ? run + 1 : 0; if (run > best) best = run; }
-    add("Sur une lancée", "On a roll", best, [3, 5, 10], "{n} victoire|victoires de suite au mieux", "Best run: {n} straight win|wins", "victoire|victoires de suite", "straight win|wins");
+    add("Sur une lancée", "On a roll", best, [3, 5, 10, 15, 20, 25], "{n} victoire|victoires de suite au mieux", "Best run: {n} straight win|wins", "victoire|victoires de suite", "straight win|wins");
   }
   return out;
 }
@@ -1851,7 +1863,7 @@ const MEDAL = `<svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true
 function trophiesHtml(ctx) {
   const list = trophyList(ctx);
   if (!list.length) return "";
-  const got = list.filter(t => t.level > 0).length, gold = list.filter(t => t.level === 3).length;
+  const got = list.filter(t => t.level > 0).length, best = trophyBest(list);
   list.sort((a, b) => b.level - a.level || b.pct - a.pct);
   // Titres du classement du mois (1er = or, 2e = argent, 3e = bronze), devant les autres trophées.
   const titles = (ctx.wins || []).slice().sort((a, b) => (a.month < b.month ? 1 : -1)).map(w => ({
@@ -1860,7 +1872,7 @@ function trophiesHtml(ctx) {
     next: w.kind === "gl" ? L(`${plur(num(w.w), "victoire", "win")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.w), "victoire", "win")} in ${plur(num(w.gp), "partie", "game")}`) : L(`${plur(num(w.pts), "point", "point")} en ${plur(num(w.gp), "partie", "game")}`, `${plur(num(w.pts), "point", "point")} in ${plur(num(w.gp), "partie", "game")}`), pct: 100 })).filter(t => t.level >= 1 && t.level <= 3);
   list.unshift(...titles);
   return `<h2>Trophées</h2>
-    <p class="sub" style="margin-top:0">${L(`${got} sur ${list.length - titles.length} débloqués${gold ? `, dont ${gold} en or` : ""}. Ils se gagnent tout seuls avec tes stats EA.`, `${got} of ${list.length - titles.length} unlocked${gold ? `, ${gold} in gold` : ""}. They unlock on their own from your EA stats.`)}</p>
+    <p class="sub" style="margin-top:0">${L(`${got} sur ${list.length - titles.length} débloqués${best}. Ils se gagnent tout seuls avec tes stats EA.`, `${got} of ${list.length - titles.length} unlocked${best}. They unlock on their own from your EA stats.`)}</p>
     <div class="trophies" translate="no">` + list.map(t => {
       const tier = t.level ? TROPHY_TIERS[t.level - 1] : null;
       return `<div class="trophy ${tier ? "t-" + tier[0] : "t-none"}${t.title ? " t-title" : ""}">${MEDAL}<div><b>${esc(t.name)}</b>${tier ? `<span class="lvl">${L(tier[1], tier[2])}</span>` : `<span class="lvl">${L("À débloquer", "Locked")}</span>`}
@@ -1993,10 +2005,10 @@ async function viewPlayer(clubId, clubName, gamertag) {
           try { const r = await api("players/rank", { name: gamertag }); const me = ((r && r.players) || []).find(x => String(x.name).toLowerCase() === gamertag.toLowerCase()); const k = me && (asGoalie ? me.gl : me.sk); if (k && k.rank) rank = k; } catch (e) {}
           if (!$("cardbox")) return;
           const f = v => num(v).toLocaleString(LOC);
-          const tl = trophyList(tctx), tGot = tl.filter(t => t.level > 0).length, tGold = tl.filter(t => t.level === 3).length;
+          const tl = trophyList(tctx), tGot = tl.filter(t => t.level > 0).length, tBest = trophyBest(tl);
           showPlayerCard(box, { name: gamertag, club: clubName || "", posLabel: pos(pick(raw, ["favoritePosition"])), kind: asGoalie ? "gl" : "sk", rank, lead: asGoalie ? 2 : 3,
             month: (() => { const md = tctx.month, me = md && md.me; if (!me || !me.registered || monthPre(md)) return ""; const r = monthLine(me, md.min).rank; return r ? L(`${nth(r)} au classement ${deMois(monthName(md.month))}`, `${nth(r)} in the ${monthName(md.month)} rankings`) : ""; })(),
-            trophies: tGot ? L(`${tGot} trophée${tGot > 1 ? "s" : ""}${tGold ? `, dont ${tGold} en or` : ""}`, `${tGot} troph${tGot > 1 ? "ies" : "y"}${tGold ? `, ${tGold} in gold` : ""}`) : "",
+            trophies: tGot ? L(`${tGot} trophée${tGot > 1 ? "s" : ""}${tBest}`, `${tGot} troph${tGot > 1 ? "ies" : "y"}${tBest}`) : "",
             stats: asGoalie ? [[L("Parties", "Games"), f(g.gp)], [L("Victoires", "Wins"), f(g.w)], [L("% d'arrêts", "Save %"), g.svPct.toFixed(3)], [L("Moyenne", "GAA"), g.gaa.toFixed(2)], [L("Blanchissages", "Shutouts"), f(g.so)]]
               : [[L("Parties", "Games"), f(s.gp)], [L("Buts", "Goals"), f(s.g)], [L("Passes", "Assists"), f(s.a)], [L("Points", "Points"), f(s.pts)], [L("Points par match", "Points per game"), s.ppg.toFixed(2)]] });
         };

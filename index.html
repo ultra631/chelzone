@@ -627,7 +627,7 @@ const EN = {
   "Tous les chiffres viennent des données publiques d'EA. Le site les relit régulièrement, au moins une fois par jour, et garde l'historique des matchs des clubs consultés.": "All numbers come from EA's public data. The site re-reads them regularly, at least once a day, and keeps the game history of the clubs viewed.",
   "Le classement des joueurs couvre les clubs que ChelZone connaît : les meilleurs clubs d'EA, les clubs consultés ici et leurs adversaires. Il faut 20 matchs pour y figurer.": "The player ranking covers the clubs ChelZone knows: EA's top clubs, the clubs looked up here and their opponents. A player needs 20 games to appear.",
   "Ta vie privée": "Your privacy",
-  "Aucun compte, aucun mot de passe, aucune publicité. Tes favoris, ton club et tes clubs consultés restent sur ton appareil. Les gamertags et les stats affichés sont des données publiques d'EA.": "No account, no password, no ads. Your favourites, your club and your recently viewed clubs stay on your device. The gamertags and stats shown are EA's public data.",
+  "Aucun compte, aucun mot de passe, aucune publicité. Tes favoris, ton club et tes clubs consultés restent sur ton appareil. Les gamertags et les stats affichés sont des données publiques d'EA.": "No account, no password, no ads. Your favourites, your club and your recently viewed clubs stay on your device. The gamertags and stats shown are EA's public data.", "Le site compte ses visites avec un outil sans témoin (cookie), qui ne suit personne d'un site à l'autre.": "The site counts its visits with a cookie-free tool that does not follow anyone from one site to another.",
   "Un problème ou une idée ?": "A problem or an idea?",
   "Écris-nous sur le Discord de la ligue. Dis-nous la page, ce que tu as fait et ce que tu as vu : une capture d'écran aide beaucoup.": "Write to us on the league's Discord. Tell us the page, what you did and what you saw: a screenshot helps a lot.",
   "Site indépendant, non affilié à Electronic Arts.": "Independent site, not affiliated with Electronic Arts.",
@@ -957,6 +957,7 @@ async function viewAbout() {
     <p class="muted" id="abstate"></p>
     <h2>Ta vie privée</h2>
     <p>Aucun compte, aucun mot de passe, aucune publicité. Tes favoris, ton club et tes clubs consultés restent sur ton appareil. Les gamertags et les stats affichés sont des données publiques d'EA.</p>
+    <p>Le site compte ses visites avec un outil sans témoin (cookie), qui ne suit personne d'un site à l'autre.</p>
     <h2>Un problème ou une idée ?</h2>
     <p>Écris-nous sur le Discord de la ligue. Dis-nous la page, ce que tu as fait et ce que tu as vu : une capture d'écran aide beaucoup.</p>
     <div class="actions"><a class="btn" href="${esc(LEAGUE.discord)}" target="_blank" rel="noopener">Signaler un bogue</a><a class="btn ghost" href="${esc(LEAGUE.site)}" target="_blank" rel="noopener">Site de la ligue</a></div>
@@ -2721,5 +2722,7 @@ $("buglink").href = LEAGUE.discord;
 window.addEventListener("hashchange", router);
 router();
 </script>
+<!-- Compteur de visites (Cloudflare Web Analytics) : sans témoin (cookie), ne suit personne d'un site à l'autre -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "18416c4c713f44b1882a5656431deac0"}'></script>
 </body>
 </html>
